@@ -21,7 +21,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
         { name: 'JavaScript: DOM, eventi, fetch', free: true },
         { name: 'TypeScript: tipi, interfacce, generics', free: false },
         { name: 'Strumenti: Vite, ESLint, Prettier', free: false },
-        { name: 'Debugging e DevTools avanzati', free: true },
+        { name: 'Debug con i DevTools', free: true },
       ],
     },
     {
@@ -36,7 +36,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Design System & CSS Avanzato',
+      title: 'Design system e CSS avanzato',
       lessons: [
         { name: 'Tailwind: utility-first workflow', free: true },
         { name: 'Design tokens e temi dinamici', free: false },
@@ -46,7 +46,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Testing & Qualità',
+      title: 'Test e qualità',
       lessons: [
         { name: 'Unit test con Vitest', free: false },
         { name: 'Integration test con Testing Library', free: false },
@@ -56,19 +56,19 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Progetti & Portfolio',
+      title: 'Progetti e portfolio',
       lessons: [
         { name: 'Progetto: dashboard interattiva', free: false },
         { name: 'Progetto: app e-commerce', free: false },
         { name: 'Progetto: blog con CMS headless', free: false },
         { name: 'Deploy e CI/CD', free: false },
-        { name: 'Review & ottimizzazione portfolio', free: false },
+        { name: 'Revisione del portfolio', free: false },
       ],
     },
   ],
   backend: [
     {
-      title: 'Fondamenti Backend',
+      title: 'Fondamenti del backend',
       lessons: [
         { name: 'Node.js: runtime, moduli, stream', free: true },
         { name: 'API REST con Express', free: true },
@@ -79,7 +79,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'API & Architettura',
+      title: 'API e architettura',
       lessons: [
         { name: 'GraphQL vs REST: quando e perché', free: true },
         { name: 'Validazione e testing API', free: false },
@@ -90,7 +90,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Database & Data Modeling',
+      title: 'Database e modellazione dei dati',
       lessons: [
         { name: 'Modellazione dati: ERD e normalizzazione', free: true },
         { name: 'Migrazioni e seeding', free: false },
@@ -100,7 +100,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Testing & Sicurezza Backend',
+      title: 'Test e sicurezza',
       lessons: [
         { name: 'Test unitari con Jest', free: false },
         { name: 'Test di integrazione e supertest', free: false },
@@ -110,7 +110,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'DevOps & Deploy',
+      title: 'DevOps e deploy',
       lessons: [
         { name: 'Docker per sviluppatori', free: true },
         { name: 'CI/CD con GitHub Actions', free: false },
@@ -122,7 +122,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
   ],
   fullstack: [
     {
-      title: 'Fullstack Foundations',
+      title: 'Basi fullstack',
       lessons: [
         { name: 'Architettura fullstack: pattern e scelte', free: true },
         { name: 'Next.js come fullstack framework', free: true },
@@ -143,7 +143,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Backend & Infrastruttura',
+      title: 'Backend e infrastruttura',
       lessons: [
         { name: 'Microservizi vs monolite', free: false },
         { name: 'Sistema di code e job queue', free: false },
@@ -153,7 +153,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Database & Auth Avanzato',
+      title: 'Database e autenticazione avanzati',
       lessons: [
         { name: 'PostgreSQL: trigger, funzioni, window', free: false },
         { name: 'Redis: sessioni, code, caching', free: false },
@@ -163,7 +163,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Progetto Capstone',
+      title: 'Progetto finale',
       lessons: [
         { name: 'Pianificazione e architettura', free: false },
         { name: 'Implementazione fullstack', free: false },
@@ -175,7 +175,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
   ],
   mobile: [
     {
-      title: 'React Native Basics',
+      title: 'Basi di React Native',
       lessons: [
         { name: 'Setup e primo progetto', free: true },
         { name: 'Componenti nativi e styling', free: true },
@@ -196,7 +196,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Advanced Mobile Features',
+      title: 'Funzioni avanzate',
       lessons: [
         { name: 'Animazioni con Reanimated', free: false },
         { name: 'Offline-first con WatermelonDB', free: false },
@@ -206,10 +206,10 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Production & Deploy',
+      title: 'Test e pubblicazione',
       lessons: [
         { name: 'Test su device reali e simulatori', free: false },
-        { name: 'CodePush e aggiornamenti OTA', free: false },
+        { name: 'Aggiornamenti OTA con EAS Update', free: false },
         { name: 'Pubblicazione su App Store', free: false },
         { name: 'Pubblicazione su Play Store', free: false },
         { name: 'Monetizzazione e analytics', free: false },
@@ -219,7 +219,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
   ],
   devops: [
     {
-      title: 'Container & Orchestrazione',
+      title: 'Container e orchestrazione',
       lessons: [
         { name: 'Docker: immagini, container, compose', free: true },
         { name: 'Dockerfile multi-stage', free: true },
@@ -230,7 +230,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'CI/CD & Cloud',
+      title: 'CI/CD e cloud',
       lessons: [
         { name: 'Pipeline CI/CD da zero', free: true },
         { name: 'GitHub Actions avanzato', free: false },
@@ -240,7 +240,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Infrastructure & Monitoring',
+      title: 'Infrastruttura e monitoraggio',
       lessons: [
         { name: 'Monitoring: Prometheus, Grafana', free: false },
         { name: 'Logging centralizzato: Loki, ELK', free: false },
@@ -250,7 +250,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Security & Compliance',
+      title: 'Sicurezza e compliance',
       lessons: [
         { name: 'Container security: Trivy, Falco', free: false },
         { name: 'Secret management: Vault, SOPS', free: false },
@@ -262,7 +262,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
   ],
   'ai-ml': [
     {
-      title: 'Python ML Stack',
+      title: 'Python per il machine learning',
       lessons: [
         { name: 'Python per data science', free: true },
         { name: 'Pandas, NumPy, scikit-learn', free: true },
@@ -273,17 +273,17 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'LLM & Generative AI',
+      title: 'LLM e AI generativa',
       lessons: [
         { name: 'LLM: OpenAI, Claude, open-source', free: false },
-        { name: 'Prompt engineering avanzato', free: true },
+        { name: 'Scrivere prompt efficaci', free: true },
         { name: 'RAG e vector database', free: false },
         { name: 'Fine-tuning modelli open-source', free: false },
         { name: 'Multimodal AI: immagini, audio', free: false },
       ],
     },
     {
-      title: 'AI Agents & Deploy',
+      title: 'Agenti AI e deploy',
       lessons: [
         { name: 'LangChain e AI agents', free: true },
         { name: 'Tool calling e function calling', free: false },
@@ -293,19 +293,19 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'MLOps & Production',
+      title: 'MLOps e produzione',
       lessons: [
         { name: 'MLflow: experiment tracking', free: false },
         { name: 'Feature store e versioning', free: false },
         { name: 'Model monitoring e drift', free: false },
         { name: 'A/B testing per ML models', free: false },
-        { name: 'Responsible AI e bias detection', free: false },
+        { name: 'AI responsabile e bias nei modelli', free: false },
       ],
     },
   ],
   'data-science': [
     {
-      title: 'Analisi & Visualizzazione',
+      title: 'Analisi e visualizzazione',
       lessons: [
         { name: 'SQL avanzato per analytics', free: true },
         { name: 'Python: pandas, matplotlib, seaborn', free: true },
@@ -326,7 +326,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Advanced Analytics',
+      title: 'Analisi avanzata',
       lessons: [
         { name: 'Machine learning supervisionato', free: false },
         { name: 'Feature selection e riduzione', free: false },
@@ -348,7 +348,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
   ],
   cybersecurity: [
     {
-      title: 'Fondamenti Security',
+      title: 'Fondamenti di sicurezza',
       lessons: [
         { name: 'Network security fundamentals', free: true },
         { name: 'Ethical hacking: metodologia', free: true },
@@ -369,7 +369,7 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Application Security',
+      title: 'Sicurezza delle applicazioni',
       lessons: [
         { name: 'Secure coding practices', free: false },
         { name: 'SAST, DAST, SCA tools', free: false },
@@ -380,12 +380,12 @@ const PATH_MODULES: Record<string, { title: string; lessons: { name: string; fre
       ],
     },
     {
-      title: 'Governance & Compliance',
+      title: 'Governance e compliance',
       lessons: [
         { name: 'GDPR: implementazione pratica', free: false },
         { name: 'SOC 2, ISO 27001 framework', free: false },
         { name: 'DPIA e risk assessment', free: false },
-        { name: 'Security awareness training', free: false },
+        { name: 'Formazione sulla sicurezza per il team', free: false },
         { name: 'Audit: preparazione e gestione', free: false },
       ],
     },
@@ -408,7 +408,6 @@ const colorMap: Record<string, string> = {
   blue: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
   purple: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
   emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  cyan: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
   pink: 'bg-pink-500/10 text-pink-400 border-pink-500/20',
   yellow: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
   red: 'bg-red-500/10 text-red-400 border-red-500/20',
@@ -570,12 +569,12 @@ const PathSlugPage: React.FC = () => {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { skill: 'Problem Solving', desc: 'Impara a scomporre problemi complessi in soluzioni modulari e manutenibili.' },
-            { skill: 'Clean Code', desc: 'Scrivi codice leggibile, testabile e che altri sviluppatori possano capire.' },
-            { skill: 'Architettura Software', desc: 'Progetta sistemi scalabili usando pattern e best practice del settore.' },
-            { skill: 'DevOps & Deploy', desc: 'Container, CI/CD e cloud: porta il tuo codice in produzione con sicurezza.' },
-            { skill: 'Team Collaboration', desc: 'Git, code review e metodologie agili per lavorare in team professionali.' },
-            { skill: 'Career Readiness', desc: 'CV, colloqui tecnici e personal branding per il mondo del lavoro.' },
+            { skill: 'Risolvere problemi', desc: 'Spezzare un problema grande in parti piccole che riesci a scrivere e a provare.' },
+            { skill: 'Codice leggibile', desc: 'Scrivere codice che tra sei mesi capisci ancora, tu e chi lavora con te.' },
+            { skill: 'Architettura', desc: 'Dividere un progetto in parti con compiti chiari, senza complicarlo più del necessario.' },
+            { skill: 'Deploy', desc: 'Container, CI/CD e cloud: portare il codice in produzione e capire cosa succede quando qualcosa si rompe.' },
+            { skill: 'Lavoro in team', desc: 'Git, code review e pull request, come si usano nei progetti veri.' },
+            { skill: 'Il tuo progetto', desc: 'Usare quello che impari per costruire la tua startup, con le call 1:1 dell\'abbonamento.' },
           ].map((item, i) => (
             <motion.div
               key={i}
@@ -599,7 +598,7 @@ const PathSlugPage: React.FC = () => {
             { value: path.duration, label: 'Durata' },
             { value: `${path.courses}`, label: 'Corsi' },
             { value: `${freeCount}`, label: 'Lezioni gratuite' },
-            { value: '1:1', label: 'Mentoring' },
+            { value: '1:1', label: 'Call a settimana' },
           ].map((stat, i) => (
             <motion.div
               key={i}
@@ -623,10 +622,10 @@ const PathSlugPage: React.FC = () => {
         </h2>
         <div className="space-y-4">
           {[
-            { q: 'Quanto tempo devo dedicare ogni settimana?', a: 'Consigliamo almeno 10-15 ore a settimana per completare il percorso nei tempi previsti. Puoi studiare al tuo ritmo, ma la costanza è la chiave.' },
-            { q: 'Servono conoscenze pregresse?', a: 'Dipende dal percorso. Alcuni partono da zero, altri richiedono basi di programmazione. Controlla i requisiti specifici di ogni percorso.' },
-            { q: 'Come funziona il mentoring 1:1?', a: 'Ogni membro ha sessioni settimanali con un mentor senior per code review, chiarimenti e career advice personalizzato.' },
-            { q: 'Posso cambiare percorso durante il programma?', a: 'Sì, sei flessibile. Puoi passare da un percorso all\'altro in base ai tuoi interessi e obiettivi di carriera.' },
+            { q: 'Quanto tempo devo dedicare ogni settimana?', a: 'Dipende da quanto tempo hai. La durata indicata è una stima: puoi andare più veloce o più piano. Aiuta più studiare un po\' ogni giorno che fare tante ore solo nel weekend.' },
+            { q: 'Servono conoscenze pregresse?', a: 'Dipende dal percorso. Alcuni partono da zero, altri danno per scontate le basi di programmazione. Ogni corso indica cosa serve sapere prima.' },
+            { q: 'Come funzionano le call 1:1?', a: 'Con l\'abbonamento hai una videocall 1:1 a settimana con Gabriele Forestieri, il founder di Stackup Room, e una call di gruppo riservata agli abbonati. Puoi usarle per il percorso e per la startup che stai costruendo.' },
+            { q: 'Posso cambiare percorso?', a: 'Sì. Con l\'abbonamento hai accesso a tutti i percorsi e puoi passare da uno all\'altro quando vuoi.' },
           ].map((faq, i) => (
             <motion.div
               key={i}
@@ -649,10 +648,10 @@ const PathSlugPage: React.FC = () => {
             <Lock size={24} />
           </div>
           <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight">
-            Sblocca il percorso {path.title} completo
+            Il percorso {path.title} completo
           </h2>
           <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
-            Accedi a tutte le {totalCount} lezioni, progetti e mentoring 1:1 diventando membro di Stackup Room.
+            Tutte le {totalCount} lezioni sono incluse nell&apos;<Link href="/abbonamento" className="text-orange-300 hover:text-orange-200 underline underline-offset-4">abbonamento Stackup Room</Link>, insieme alle call 1:1 con il founder.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link

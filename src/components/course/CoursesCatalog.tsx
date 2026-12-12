@@ -54,13 +54,13 @@ const SECTION_CONFIG: Record<
     icon: "●",
   },
   Framework: {
-    title: "Framework & Librerie",
-    description: "Impara i tool che userai ogni giorno in produzione.",
+    title: "Framework e librerie",
+    description: "Gli strumenti che si usano tutti i giorni nei progetti veri.",
     icon: "◆",
   },
   Competenze: {
-    title: "Competenze Avanzate",
-    description: "Backend, tipizzazione e skill da sviluppatore completo.",
+    title: "Competenze avanzate",
+    description: "Backend, TypeScript, database e strumenti di lavoro.",
     icon: "■",
   },
 };
@@ -236,7 +236,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
         {!isEnrolled && locked && (
           <div className="absolute bottom-3 right-3">
             <div className="px-3.5 py-1.5 bg-orange-500/20 text-orange-300 font-semibold text-xs shadow-xl rounded-lg">
-              Solo Membri
+              Solo membri
             </div>
           </div>
         )}
@@ -292,7 +292,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
               }}
               className="flex-1 py-3.5 bg-black text-white border border-zinc-800 font-bold text-sm text-center hover:border-orange-300 hover:text-orange-300 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Sblocca con Room</span>
+              <span>Sblocca con la Room</span>
               <ArrowRight size={14} />
             </button>
           ) : (
@@ -304,7 +304,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
               }}
               className="flex-1 py-3.5 bg-orange-600 text-white font-bold text-sm text-center hover:bg-orange-500 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Inizia Gratis</span>
+              <span>Inizia gratis</span>
               <ArrowRight size={14} />
             </button>
           )}
@@ -343,20 +343,17 @@ const CoursesCatalog: React.FC = () => {
   useEffect(() => {
     if (searchParams?.get("success") === "true") {
       refreshUser?.();
-      toast.success("Pagamento completato con successo!", {
+      toast.success("Pagamento completato.", {
         duration: 5000,
-        icon: "🎉",
       });
     }
   }, [searchParams, refreshUser]);
 
   const features: string[] = [
-    "Video lezioni on-demand",
-    "Esercitazioni pratiche",
-    "Supporto didattico e community",
+    "Teoria breve con esempi",
+    "20 esercizi per corso",
+    "Un checkpoint a fine sezione",
     "Certificato di completamento",
-    "Accesso ai contenuti acquistati",
-    "Progetti reali",
   ];
 
   const getIcon = (iconName: string): React.ComponentType<{ size?: number }> =>
@@ -412,13 +409,13 @@ const CoursesCatalog: React.FC = () => {
       <section className="relative max-w-3xl">
         <div className="absolute inset-0 bg-orange-500/5 blur-3xl -z-10" />
         <div>
-          <Badge>Il Metodo Stackup</Badge>
+          <Badge>Come sono fatti i corsi</Badge>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-jakarta font-semibold text-white mb-6 leading-[0.9] tracking-tight">
-            Più della teoria, <br />
-            <span className="text-orange-400">risultati reali.</span>
+            Teoria breve, <br />
+            <span className="text-orange-400">molti esercizi.</span>
           </h2>
           <p className="text-lg text-zinc-400 font-medium leading-relaxed mb-8 max-w-xl">
-            Ogni corso è costruito con focus su pratica e progetti reali: solo ciò che serve per lavorare con metodo professionale.
+            Ogni corso ha cinque sezioni. In ognuna leggi una spiegazione breve e fai quattro esercizi: l&apos;ultimo è un checkpoint che mette insieme quello che hai visto.
           </p>
           <div className="grid grid-cols-2 gap-4">
             {features.map((feat, i) => (
@@ -435,10 +432,10 @@ const CoursesCatalog: React.FC = () => {
         <section>
           <div className="flex flex-col items-center mb-10 text-center">
             <h2 className="text-2xl sm:text-3xl font-jakarta font-semibold text-white tracking-tight">
-              Esplora il Catalogo
+              Il catalogo
             </h2>
             <p className="text-zinc-500 font-medium text-sm mt-2">
-              Ogni corso ha lezioni gratuite. Sblocca tutto con Stackup Room.
+              Alcuni corsi sono gratuiti, gli altri sono inclusi nell&apos;abbonamento Stackup Room.
             </p>
             <div className="w-12 h-1 bg-orange-500/50 rounded-full mt-4"></div>
           </div>
@@ -447,7 +444,7 @@ const CoursesCatalog: React.FC = () => {
               Nessun corso disponibile al momento.
             </p>
             <p className="text-zinc-400 text-sm mt-2">
-              I corsi saranno pubblicati a breve. Torna a trovarci!
+              Riprova tra qualche minuto.
             </p>
           </div>
         </section>
@@ -512,32 +509,37 @@ const CoursesCatalog: React.FC = () => {
         <div className="relative z-10 max-w-2xl mx-auto space-y-6">
           <Badge>Stackup Room</Badge>
           <h2 className="text-3xl sm:text-4xl font-jakarta font-semibold text-white tracking-tight">
-            Sblocca <span className="text-orange-400">tutti i corsi.</span>
+            Tutti i corsi, <span className="text-orange-400">con l&apos;abbonamento.</span>
           </h2>
           <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
-            Ogni corso ha una parte gratuita per iniziare subito. Diventa membro
-            di Stackup Room per accedere a lezioni complete, progetti in
-            produzione e mentoring 1:1.
+            Alcuni corsi sono gratuiti. Con l&apos;abbonamento Stackup Room li
+            sblocchi tutti e hai anche le call 1:1 con il founder.{" "}
+            <Link
+              href="/abbonamento"
+              className="text-orange-300 hover:text-orange-200 underline underline-offset-4"
+            >
+              Cosa include l&apos;abbonamento
+            </Link>
           </p>
           <div className="grid grid-cols-3 gap-6 max-w-md mx-auto pt-4">
             <div className="text-center">
               <div className="text-2xl font-semibold text-white">
-                {courses.length}+
+                {courses.length}
               </div>
               <div className="text-[10px] text-zinc-500 font-bold">
                 Corsi
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-semibold text-white">100%</div>
+              <div className="text-2xl font-semibold text-white">20</div>
               <div className="text-[10px] text-zinc-500 font-bold">
-                Hands-on
+                Esercizi per corso
               </div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-semibold text-white">1:1</div>
               <div className="text-[10px] text-zinc-500 font-bold">
-                Mentoring
+                Call a settimana
               </div>
             </div>
           </div>
@@ -552,7 +554,7 @@ const CoursesCatalog: React.FC = () => {
               href="/paths"
               className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl inline-flex items-center gap-2"
             >
-              Esplora i percorsi <ArrowRight size={16} />
+              Vedi i percorsi <ArrowRight size={16} />
             </Link>
           </div>
         </div>

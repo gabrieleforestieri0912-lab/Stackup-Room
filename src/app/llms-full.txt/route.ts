@@ -19,11 +19,11 @@ export async function GET() {
   out.push('');
   out.push('## Chi siamo');
   out.push('');
-  out.push('Stackup Room è una piattaforma di formazione in programmazione in lingua italiana fondata da Gabriele Forestieri. L\'approccio è project-based: ogni corso porta lo studente a costruire un progetto reale e deployabile, con esercizi guidati, checkpoint di verifica, materiali di supporto e mentoring 1:1. Non è una raccolta di tutorial: è un metodo strutturato per trasformare principianti e intermedi in sviluppatori pronti per il mondo del lavoro.');
+  out.push('Stackup Room è una piattaforma di formazione in programmazione in lingua italiana fondata da Gabriele Forestieri. L\'approccio è project-based: ogni corso porta lo studente a costruire un progetto reale e deployabile, con esercizi guidati, checkpoint di verifica e materiali di supporto. Gli abbonati hanno una videochiamata 1 a 1 settimanale con il founder, una videochiamata di gruppo e supporto 1 a 1 per costruire la propria startup.');
   out.push('');
   out.push('### Cosa rende Stackup Room diversa');
   out.push('');
-  out.push('- Mentorship 1:1 con sviluppatori senior');
+  out.push('- Videochiamata 1 a 1 settimanale e videochiamata di gruppo per gli abbonati');
   out.push('- Progetti reali che finiscono in produzione e nel portfolio');
   out.push('- Esercizi con checkpoint pratici, non solo quiz teorici');
   out.push('- Materiali per modulo: repo starter/soluzione, cheat sheet, documentazione ufficiale');
@@ -94,7 +94,7 @@ export async function GET() {
   }
   out.push('## Accesso');
   out.push('');
-  out.push(`La registrazione è gratuita: [registrati qui](${base}/register). L'abbonamento Stackup Room sblocca tutti i corsi, i percorsi completi, le risorse premium e il mentoring 1:1.`);
+  out.push(`La registrazione è gratuita: [registrati qui](${base}/register). L'abbonamento Stackup Room sblocca tutti i corsi, i percorsi completi, la community e le videochiamate 1 a 1 settimanali. Dettagli: ${base}/abbonamento.`);
   out.push('');
   out.push(`Versione sintetica: ${base}/llms.txt`);
 

@@ -4,13 +4,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import {
-  Rocket, Zap, Globe, Layout, Map,
-  Lock, Clock, Tag, ArrowRight,
-  Terminal, Search, Sparkles, BookOpen, Star, Target, Users,
-} from 'lucide-react';
+import { Clock, Tag, ArrowRight, Info } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import { RESOURCE_HUBS, ALL_RESOURCES } from '@/data/landingData';
+import { AI_SKILLS } from '@/data/aiSkillsData';
 
 const ResourcesPage: React.FC = () => {
   const siteUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://stackup.academy').replace(/\/$/, '');
@@ -50,12 +47,12 @@ const ResourcesPage: React.FC = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <Badge small>Resource Hub</Badge>
+          <Badge small>Risorse</Badge>
           <h1 className="max-w-5xl text-balance text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tight text-white mb-6">
-            Centro Risorse
+            Centro risorse
           </h1>
           <p className="text-lg text-zinc-400 font-medium leading-relaxed max-w-lg">
-            Template, guide, checklist e strumenti organizzati per macro-argomento.
+            Guide, checklist e kit pratici, divisi per argomento.
           </p>
         </motion.div>
 
@@ -70,7 +67,7 @@ const ResourcesPage: React.FC = () => {
           {[
             { value: `${RESOURCE_HUBS.length}`, label: 'Hub tematici' },
             { value: `${ALL_RESOURCES.length}`, label: 'Risorse totali' },
-            { value: `${ALL_RESOURCES.filter(r => r.free).length}`, label: 'Gratuite' },
+            { value: `${AI_SKILLS.length}`, label: 'Schede skill AI' },
             { value: '5-30', label: 'Minuti per risorsa' },
           ].map((stat, i) => (
             <div key={i} className="p-5 bg-black/40 border border-zinc-800 rounded-xl text-center">
@@ -113,45 +110,17 @@ const ResourcesPage: React.FC = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12"
         >
-          <Badge small>AI Skills</Badge>
+          <Badge small>Skill AI</Badge>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
-            Agent Skills Installabili
+            Skill per agenti AI
           </h2>
           <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4 max-w-xl mx-auto">
-            Skill AI pronte all'uso per automatizzare il tuo workflow.
+            Schede che descrivono alcune skill per agenti AI. Per ora non c'&egrave; niente da scaricare.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6 max-w-3xl mx-auto mb-20">
-          {[
-            {
-              icon: Terminal,
-              category: 'AGENT SKILL BUNDLE',
-              title: 'Trasforma il tuo SaaS in Agent Interfaces',
-              desc: 'Converti il tuo SaaS in una CLI, server MCP o API surface per agenti AI.',
-              tags: ['CLI skill', 'MCP skill', 'API skill'],
-              href: '/ai-skills/saas-agent-interfaces',
-              memberNote: 'Skill installabile inclusa per i membri',
-            },
-            {
-              icon: Search,
-              category: 'CUSTOMER DISCOVERY',
-              title: 'Reddit Research Skill',
-              desc: 'Trova thread Reddit rilevanti e prepara bozze di risposta che i founder possono revisionare.',
-              tags: ['Agent skill', 'Search workflow', 'Reply drafts'],
-              href: '/ai-skills/reddit-research',
-              memberNote: 'Skill installabile inclusa per i membri',
-            },
-            {
-              icon: Sparkles,
-              category: 'CREATIVE MARKETING',
-              title: 'Higgsfield UGC Generator Skill',
-              desc: 'Crea bozze di prompt UGC realistici per demo, clip e annunci organici.',
-              tags: ['Agent skill', 'Prompt generator', 'UGC patterns'],
-              href: '/ai-skills/ugc-generator',
-              memberNote: 'Skill installabile inclusa per i membri',
-            },
-          ].map((card, i) => {
+          {AI_SKILLS.map((card, i) => {
             const Icon = card.icon;
             return (
               <motion.div
@@ -184,14 +153,14 @@ const ResourcesPage: React.FC = () => {
                 </div>
                 <div className="flex items-center justify-between mt-auto pt-4 border-t border-zinc-800">
                   <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 font-bold">
-                    <Lock size={12} />
+                    <Info size={12} />
                     {card.memberNote}
                   </span>
                   <Link
                     href={card.href}
                     className="text-sm font-semibold text-white hover:text-orange-400 transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60 rounded-lg"
                   >
-                    Anteprima →
+                    Leggi la scheda <ArrowRight size={14} />
                   </Link>
                 </div>
               </motion.div>
@@ -209,12 +178,12 @@ const ResourcesPage: React.FC = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12"
         >
-          <Badge small>Tutte le Risorse</Badge>
+          <Badge small>Tutte le risorse</Badge>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
-            Toolkit completo
+            Guide, checklist e kit
           </h2>
           <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4 max-w-xl mx-auto">
-            {ALL_RESOURCES.length} risorse pronte all'uso. Filtra per quello che ti serve.
+            {ALL_RESOURCES.length} risorse da leggere e applicare al tuo progetto.
           </p>
         </motion.div>
 
@@ -254,9 +223,8 @@ const ResourcesPage: React.FC = () => {
                   {res.free ? (
                     <span className="text-[10px] font-semibold text-emerald-400">Gratuita</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-500">
-                      <Lock size={10} />
-                      Anteprima riservata
+                    <span className="text-[10px] font-semibold text-zinc-500">
+                      Kit operativo
                     </span>
                   )}
                 </div>

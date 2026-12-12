@@ -74,7 +74,7 @@ const GuideSlugPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-4 mt-6 text-sm text-zinc-500 font-bold">
           <span className="flex items-center gap-1.5">
             <BookOpen size={16} />
-            {guide.steps.length} step operativi
+            {guide.steps.length} passi
           </span>
           <span className="flex items-center gap-1.5">
             <Clock size={16} />
@@ -115,7 +115,7 @@ const GuideSlugPage: React.FC = () => {
       <section className="mb-12">
         <div className="bg-red-500/5 border border-red-500/20 p-6 sm:p-8 rounded-2xl">
           <h2 className="text-lg font-semibold text-white mb-5 flex items-center gap-2">
-            <AlertTriangle size={18} className="text-red-400" /> Errori che vedo sempre
+            <AlertTriangle size={18} className="text-red-400" /> Errori comuni
           </h2>
           <ul className="space-y-2.5">
             {guide.mistakes.map((m, i) => (
@@ -153,14 +153,15 @@ const GuideSlugPage: React.FC = () => {
             Mettila in pratica nella Room.
           </h2>
           <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
-            Planner giornaliero, streak di shipping, coach AI e altri founder che stanno facendo lo stesso percorso.
+            Planner, standup quotidiani, coach AI, community e una call 1:1 a settimana con Gabriele, il founder.
+            I dettagli sono nella pagina dell&apos;abbonamento.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
-              href="/register"
+              href="/abbonamento"
               className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-colors inline-flex items-center gap-2 rounded-xl"
             >
-              Entra in Stackup Room <ArrowRight size={16} />
+              Vedi l&apos;abbonamento <ArrowRight size={16} />
             </Link>
             <Link
               href="/guide"

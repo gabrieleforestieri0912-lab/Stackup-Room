@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './supabase-admin';
+import { COURSES_DATA } from '@/data/landingData';
 
 export const SITE_NAME = 'Stackup Room';
 export const SITE_TAGLINE =
@@ -50,28 +51,8 @@ export async function getPublishedCourses(): Promise<CourseMeta[]> {
 }
 
 function fallbackCourses(): CourseMeta[] {
-  // Slugs statici noti (usati anche dal catalogo /courses)
-  const staticSlugs: { slug: string; title: string; description: string }[] = [
-    { slug: 'python-mastery', title: 'Python Mastery', description: 'Da zero a developer backend: Django, FastAPI, database e deployment.' },
-    { slug: 'java-enterprise', title: 'Java Enterprise', description: 'Programmazione OOP solida e architetture enterprise con Java e Spring Boot.' },
-    { slug: 'javascript-pro', title: 'JavaScript Pro', description: "Domina l'ecosistema JS per costruire logica frontend e backend robusta." },
-    { slug: 'html-strutturale', title: 'HTML Strutturale', description: 'Padroneggia la semantica del web per creare interfacce accessibili e solide.' },
-    { slug: 'css-moderno', title: 'CSS Moderno', description: 'Layout moderni, animazioni e design system con Flexbox, Grid e CSS avanzato.' },
-    { slug: 'typescript-mastery', title: 'TypeScript Mastery', description: 'Tipizzazione avanzata, generics e pattern moderni per codice JS robusto.' },
-    { slug: 'node-express-api', title: 'Node.js & Express API', description: 'Backend JavaScript con Node.js, Express, middleware e API RESTful.' },
-    { slug: 'react-modern-frontend', title: 'React & Modern Frontend', description: 'Componenti, hooks, state management e pattern avanzati per UI moderne.' },
-    { slug: 'nextjs-fullstack-pro', title: 'Next.js Fullstack Pro', description: 'Fullstack con Next.js: App Router, Server Components, API e deploy.' },
-    { slug: 'angular-enterprise', title: 'Angular Enterprise', description: 'Applicazioni enterprise con Angular: componenti, routing e state management.' },
-    { slug: 'tailwind-css', title: 'Tailwind CSS', description: 'Utility-first CSS framework per costruire interfacce moderne rapidamente.' },
-    { slug: 'chrome-extensions', title: 'Chrome Extensions', description: 'Crea estensioni Chrome: da utility a add-on complessi con API e servizi.' },
-    { slug: 'landing-page-design', title: 'Landing Page Design', description: 'Design e sviluppo di landing page ad alta conversione con Next.js e Tailwind.' },
-    { slug: 'nextjs-saas', title: 'Next.js SaaS Starter', description: 'Costruisci una web app SaaS completa: auth, pagamenti, dashboard e deploy.' },
-    { slug: 'go-backend', title: 'Go Backend', description: 'Backend performanti con Go: API REST, concorrenza, database e microservizi.' },
-    { slug: 'docker-devops', title: 'Docker & DevOps', description: 'Containerizzazione, CI/CD e orchestrazione per ambienti di produzione moderni.' },
-    { slug: 'sql-database', title: 'SQL & Database Design', description: 'Progetta database relazionali solidi: modellazione, query, indici e performance.' },
-    { slug: 'git-github', title: 'Git & GitHub', description: 'Controllo versione e collaborazione professionale con Git e GitHub.' },
-  ];
-  return staticSlugs;
+  // Stessi corsi e descrizioni del catalogo /courses (unica fonte: landingData).
+  return COURSES_DATA.map((c) => ({ slug: c.id, title: c.title, description: c.description ?? '' }));
 }
 
 /* ============================================================

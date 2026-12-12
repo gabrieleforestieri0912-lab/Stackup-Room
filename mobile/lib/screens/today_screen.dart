@@ -207,7 +207,7 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
           const SizedBox(height: 16),
 
-          // Streak: ember/gold come sul web (il teal resta per le azioni)
+          // Streak: ember/gold come sul web (l'arancione primario resta per le azioni)
           SectionCard(
             kicker: 'Streak',
             child: Column(
@@ -228,7 +228,7 @@ class _TodayScreenState extends State<TodayScreen> {
                         Icons.local_fire_department_outlined,
                         size: 22,
                         color: state.streak.todayDone
-                            ? RoomTheme.inkOnTeal
+                            ? RoomTheme.inkOnPrimary
                             : RoomTheme.ember,
                       ),
                     ),
@@ -359,7 +359,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
                       activeColor: RoomTheme.room,
-                      checkColor: RoomTheme.inkOnTeal,
+                      checkColor: RoomTheme.inkOnPrimary,
                       title: Text(
                         t.title,
                         style: TextStyle(

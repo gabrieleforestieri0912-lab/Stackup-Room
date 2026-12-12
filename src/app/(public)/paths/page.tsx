@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Lock, ArrowRight, Clock, BookOpen, Star, Code, Terminal, Database, Smartphone, Cloud, Brain, BarChart, Shield, CheckCircle, Users, TrendingUp } from "lucide-react";
 import Badge from "@/components/ui/Badge";
-import { PATHS } from "@/data/landingData";
+import { PATHS, COURSES_DATA } from "@/data/landingData";
 
 const pathMeta: Record<string, { icon: React.ElementType; tech: string }> = {
   frontend: { icon: Code, tech: "html5" },
@@ -23,7 +23,6 @@ const colorMap: Record<string, { bg: string; text: string; border: string; subtl
   blue: { bg: "bg-blue-500/15", text: "text-blue-400", border: "border-blue-500/20", subtle: "bg-blue-500/5" },
   purple: { bg: "bg-purple-500/15", text: "text-purple-400", border: "border-purple-500/20", subtle: "bg-purple-500/5" },
   emerald: { bg: "bg-emerald-500/15", text: "text-emerald-400", border: "border-emerald-500/20", subtle: "bg-emerald-500/5" },
-  cyan: { bg: "bg-cyan-500/15", text: "text-cyan-400", border: "border-cyan-500/20", subtle: "bg-cyan-500/5" },
   pink: { bg: "bg-pink-500/15", text: "text-pink-400", border: "border-pink-500/20", subtle: "bg-pink-500/5" },
   yellow: { bg: "bg-yellow-500/15", text: "text-yellow-400", border: "border-yellow-500/20", subtle: "bg-yellow-500/5" },
   red: { bg: "bg-red-500/15", text: "text-red-400", border: "border-red-500/20", subtle: "bg-red-500/5" },
@@ -63,13 +62,16 @@ const PathsPage = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="text-center mb-16"
           >
-            <Badge small>Percorsi di Carriera</Badge>
+            <Badge small>Percorsi</Badge>
             <h1 className="max-w-5xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl mt-4 mb-4 mx-auto">
               Scegli il tuo{" "}
               percorso
             </h1>
             <p className="text-zinc-400 font-medium text-base sm:text-lg max-w-xl mx-auto">
-              Ogni percorso include lezioni gratuite per iniziare subito. Sblocca tutto diventando membro di Stackup Room.
+              Ogni percorso ha qualche lezione gratuita. Il resto è incluso nell&apos;<Link href="/abbonamento" className="text-orange-300 hover:text-orange-200 underline underline-offset-4">
+                abbonamento Stackup Room
+              </Link>
+              .
             </p>
           </motion.div>
 
@@ -168,10 +170,10 @@ const PathsPage = () => {
             className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16"
           >
             {[
-              { value: '8', label: 'Percorsi' },
-              { value: '18', label: 'Corsi' },
-              { value: '100%', label: 'Hands-on' },
-              { value: '1:1', label: 'Mentoring' },
+              { value: `${PATHS.length}`, label: 'Percorsi' },
+              { value: `${COURSES_DATA.length}`, label: 'Corsi' },
+              { value: '20', label: 'Esercizi per corso' },
+              { value: '1:1', label: 'Call a settimana' },
             ].map((stat, i) => (
               <div key={i} className="p-6 bg-black/40 border border-zinc-800 rounded-xl text-center">
                 <div className="text-2xl sm:text-3xl font-semibold text-white">{stat.value}</div>
@@ -189,13 +191,13 @@ const PathsPage = () => {
             className="mt-16"
           >
             <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight text-center mb-8">
-              Perché scegliere un percorso Stackup
+              Cosa trovi in un percorso
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
               {[
-                { icon: CheckCircle, title: 'Curriculum strutturato', desc: 'Ogni percorso è progettato da senior engineer per portarti da dove sei a dove vuoi arrivare.' },
-                { icon: Users, title: 'Mentoring 1:1', desc: 'Sessioni settimanali con mentor che hanno esperienza reale in aziende top tier.' },
-                { icon: TrendingUp, title: 'Career support', desc: 'CV, colloqui tecnici e personal branding per accelerare la tua carriera.' },
+                { icon: CheckCircle, title: 'Un ordine preciso', desc: 'I corsi sono messi in fila, dalle basi in avanti. Sai sempre cosa studiare dopo.' },
+                { icon: Users, title: 'Call 1:1 con il founder', desc: 'Con l\'abbonamento hai una videocall a settimana con Gabriele Forestieri per il tuo progetto.' },
+                { icon: TrendingUp, title: 'Community', desc: 'Chat, classifiche ed eventi con gli altri iscritti alla Room.' },
               ].map((feat, i) => {
                 const Icon = feat.icon;
                 return (
@@ -221,7 +223,7 @@ const PathsPage = () => {
               href="/register"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors"
             >
-              Diventa membro e sblocca tutti i percorsi <ArrowRight size={16} />
+              Iscriviti a Stackup Room <ArrowRight size={16} />
             </Link>
           </motion.div>
         </div>

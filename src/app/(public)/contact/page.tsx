@@ -103,7 +103,7 @@ const Contact: React.FC = () => {
  {[
  { i: <Github size={20} />, h:"hover:bg-black", l:"GitHub" },
  { i: <Linkedin size={20} />, h:"hover:bg-blue-600", l:"LinkedIn" },
- { i: <Twitter size={20} />, h:"hover:bg-sky-500", l:"Twitter" },
+ { i: <Twitter size={20} />, h:"hover:bg-orange-600", l:"Twitter" },
  { i: <Globe size={20} />, h:"hover:bg-orange-600", l:"Sito" }
  ].map((soc, i) => (
   <Link

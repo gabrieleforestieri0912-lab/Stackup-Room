@@ -32,7 +32,10 @@ class NameAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final seed = name.toLowerCase().codeUnits.fold<int>(0, (a, c) => (a * 31 + c) & 0x7fffffff);
-    final hue = (seed % 360).toDouble();
+    // Tonalità stabile per nome, saltando ciano e verde acqua (150°-210°):
+    // la piattaforma non li usa.
+    final h = seed % 300;
+    final hue = (h < 150 ? h : h + 60).toDouble();
     final a = HSLColor.fromAHSL(1, hue, 0.55, 0.42).toColor();
     final b = HSLColor.fromAHSL(1, (hue + 40) % 360, 0.6, 0.3).toColor();
     return ExcludeSemantics(

@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import {
  Play,
  Clock,
- Users,
  CheckCircle2,
  ArrowRight,
  Code,
@@ -29,6 +28,11 @@ import {
  Paintbrush,
  Code2
 } from 'lucide-react';
+
+// Prezzo leggibile: 0 = gratis, niente prezzi barrati inventati.
+const priceLabel = (price: number) => (price === 0 ? 'Gratis' : `€${price}`);
+// "1 ora", "3 ore"; sotto l'ora si mostrano i minuti.
+const hoursLabel = (h: number) => (h < 1 ? 'meno di un\'ora' : h === 1 ? '1 ora' : `${h} ore`);
 import COURSES_DATA, { iconMap } from '../../../data/coursesPreviewData';
 
 const CoursePreview = () => {
@@ -98,11 +102,7 @@ const CoursePreview = () => {
   <div className="flex flex-wrap items-center gap-5 mb-8 text-base">
   <div className="flex items-center gap-1.5 text-zinc-400 font-bold">
   <Clock size={18} className="text-orange-500" />
-  <span>{course.duration} ore</span>
-  </div>
-  <div className="flex items-center gap-1.5 text-zinc-400 font-bold">
-  <Users size={18} className="text-orange-500" />
-  <span>{course.students.toLocaleString()} studenti</span>
+  <span>{hoursLabel(course.duration)}</span>
   </div>
   </div>
   <div className="flex items-center gap-1.5 text-zinc-400 font-bold">
@@ -122,20 +122,15 @@ const CoursePreview = () => {
 
   <div className="flex flex-wrap items-center gap-3">
   <div className="flex items-baseline gap-1 mr-2">
-  <span className="text-5xl font-black text-zinc-100">&euro;{course.price}</span>
-  <span className="text-base text-zinc-400 font-medium line-through">€{Math.round(course.price * 1.6)}</span>
+  <span className="text-5xl font-black text-zinc-100">{priceLabel(course.price)}</span>
   </div>
   <Link
   href={`/courses/${slugStr}`}
   className="px-8 py-4 bg-black text-white font-bold text-base hover:bg-orange-600 rounded-xl transition-all flex items-center gap-2 shadow-lg"
   >
   <ShoppingCart size={18} />
-  <span>Acquista ora</span>
+  <span>Vai al corso</span>
   </Link>
-  <button className="px-8 py-4 border-2 border-zinc-800 text-zinc-300 font-bold text-base hover:border-orange-300 hover:text-orange-400 rounded-xl transition-all flex items-center gap-2">
-  <Eye size={18} />
-  <span>Anteprima gratuita</span>
-  </button>
   </div>
  </motion.div>
 
@@ -222,7 +217,7 @@ const CoursePreview = () => {
   </div>
   <div>
   <h3 className="font-bold text-zinc-100 text-lg">{module.title}</h3>
-  <p className="text-sm text-zinc-400 font-medium">{module.lessons.length} lezioni &middot; {Math.round(module.duration / 60)} ore</p>
+  <p className="text-sm text-zinc-400 font-medium">{module.lessons.length} lezioni &middot; {hoursLabel(Math.round(module.duration / 60))}</p>
   </div>
   </div>
   <ChevronDown size={20} className="text-zinc-400 group-open:rotate-180 transition-transform shrink-0" />
@@ -291,17 +286,13 @@ const CoursePreview = () => {
   </div>
 
   <div className="bg-black p-8 rounded-2xl shadow-xl text-center">
-  <p className="text-4xl font-black text-white mb-1">&euro;{course.price}</p>
-   <p className="text-sm text-zinc-400 font-medium mb-5">Accesso continuativo &middot; Aggiornamenti inclusi</p>
+  <p className="text-4xl font-black text-white mb-5">{priceLabel(course.price)}</p>
   <Link
   href={`/courses/${slugStr}`}
   className="block w-full py-4 bg-orange-600 text-white font-bold text-base hover:bg-orange-700 rounded-xl transition-all mb-3"
   >
-  Acquista ora
+  Vai al corso
   </Link>
-  <button className="w-full py-4 border border-white/10 text-white font-bold text-base hover:bg-black/10 rounded-xl transition-all">
-  Prova l&apos;anteprima gratuita
-  </button>
  </div>
  </aside>
  </div>

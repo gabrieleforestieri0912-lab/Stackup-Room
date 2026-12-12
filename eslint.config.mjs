@@ -10,6 +10,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // App Flutter: build e cache generati (JS minificato enorme).
+    "mobile/build/**",
+    "mobile/.dart_tool/**",
   ]),
 ]);
 

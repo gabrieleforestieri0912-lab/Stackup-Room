@@ -1,15 +1,31 @@
-/* eslint-disable react/no-unescaped-entities */
 'use client';
 
 import React from 'react';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Download, Lock, CheckCircle } from 'lucide-react';
-import Badge from '@/components/ui/Badge';
+import { ArrowLeft, ArrowRight, Info } from 'lucide-react';
 import { AI_SKILLS } from '@/data/aiSkillsData';
 
 const AISkillPage: React.FC = () => {
-  const skill = AI_SKILLS[0];
+  const params = useParams();
+  const slug = params?.slug as string;
+  const skill = AI_SKILLS.find((s) => s.id === slug);
+
+  if (!skill) {
+    return (
+      <div className="max-w-3xl mx-auto px-6 py-24 text-center">
+        <h1 className="text-2xl font-semibold text-white mb-4">Skill non trovata</h1>
+        <p className="text-zinc-400 font-medium mb-8">La skill che cerchi non esiste o &egrave; stata rimossa.</p>
+        <Link
+          href="/resources"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors"
+        >
+          Torna alle risorse <ArrowRight size={16} />
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
@@ -21,11 +37,11 @@ const AISkillPage: React.FC = () => {
             transition={{ duration: 0.6 }}
           >
             <Link
-              href="/#metodo"
+              href="/resources"
               className="inline-flex items-center gap-2 text-sm font-bold text-zinc-400 hover:text-orange-400 transition-colors mb-6"
             >
               <ArrowLeft size={16} />
-              Torna ai Playbooks
+              Torna alle risorse
             </Link>
 
             <div className="flex items-center gap-3 mb-6">
@@ -68,44 +84,15 @@ const AISkillPage: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="bg-[#111] border border-zinc-800 rounded-2xl p-8"
               >
                 <h2 className="text-2xl font-semibold text-white mb-4">
-                  Cosa include questa skill
-                </h2>
-                <div className="space-y-3">
-                  {[
-                    "Prompt template pronti all'uso",
-                    'Workflow automatizzato',
-                    'Documentazione completa',
-                    'Esempi pratici e use case',
-                    'Aggiornamenti continui',
-                  ].map((feature, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <CheckCircle size={18} className="text-orange-400 shrink-0 mt-0.5" />
-                      <p className="text-zinc-300 font-medium">{feature}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="bg-[#111] border border-zinc-800 rounded-2xl p-8"
-              >
-                <h2 className="text-2xl font-semibold text-white mb-4">
-                  Come funziona
+                  A che punto è
                 </h2>
                 <p className="text-zinc-400 font-medium leading-relaxed">
-                  Questa skill è progettata per essere installata e utilizzata immediatamente.
-                  Segui la documentazione per configurare l'ambiente e iniziare a utilizzare
-                  l'agente AI in pochi minuti.
+                  Per ora questa pagina descrive la skill e a cosa serve. Non c&apos;&egrave; ancora
+                  un file da scaricare o da installare nel tuo agente. Se ti interessa, scrivici dalla
+                  pagina contatti.
                 </p>
               </motion.div>
             </div>
@@ -115,38 +102,21 @@ const AISkillPage: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="bg-[#111] border border-zinc-800 rounded-2xl p-6"
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <Lock size={16} className="text-orange-400" />
+                  <Info size={16} className="text-orange-400" />
                   <p className="text-sm text-zinc-400 font-medium">
                     {skill.memberNote}
                   </p>
                 </div>
-                <button className="w-full py-3 bg-orange-400 text-black rounded-xl font-bold text-sm hover:bg-orange-300 transition-colors flex items-center justify-center gap-2">
-                  <Download size={16} />
-                  Scarica la Skill
-                </button>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6"
-              >
-                <h3 className="text-lg font-semibold text-white mb-3">
-                  Requisiti
-                </h3>
-                <ul className="space-y-2 text-sm text-zinc-400 font-medium">
-                  <li>• Node.js 18+</li>
-                  <li>• npm o yarn</li>
-                  <li>• API key (se necessario)</li>
-                </ul>
+                <Link
+                  href="/contact"
+                  className="w-full py-3 bg-orange-400 text-black rounded-xl font-bold text-sm hover:bg-orange-300 transition-colors flex items-center justify-center gap-2"
+                >
+                  Scrivici
+                  <ArrowRight size={16} />
+                </Link>
               </motion.div>
             </div>
           </div>

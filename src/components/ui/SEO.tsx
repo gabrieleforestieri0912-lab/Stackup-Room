@@ -13,7 +13,7 @@ const SEO = ({ title, description, keywords, image, url }: SEOProps) => {
   const siteName = "Stackup Room";
  const defaultTitle = "Master Your Code";
  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | ${defaultTitle}`;
- const defaultDescription = "La community dove imparare a programmare sul serio. Corsi di React, Next.js, Node.js, Python, TypeScript e tanto altro con mentorship 1:1.";
+ const defaultDescription = "La community dove imparare a programmare sul serio. Corsi di React, Next.js, Node.js, Python, TypeScript e altro, con una videochiamata 1 a 1 ogni settimana.";
  const metaDescription = description || defaultDescription;
  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || '';
   const canonicalUrl = `${baseUrl}${url || ''}`;

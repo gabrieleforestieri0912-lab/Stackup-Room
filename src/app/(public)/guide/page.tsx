@@ -48,16 +48,13 @@ const Guide: React.FC = () => {
   animate={{ opacity: 1, x: 0 }}
   transition={{ duration: 0.6 }}
   >
-<Badge small>Guida Startup AI</Badge>
+<Badge small>Guide</Badge>
   <h1 className="max-w-5xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl mb-6">
-  Lancia la tua<br />
-  
-  Startup AI da Solo.
-  
+  Lancia la tua startup AI da solo
   </h1>
   <p className="text-lg text-zinc-400 font-medium leading-relaxed max-w-lg">
-  Tutto quello che ti serve per passare dall'idea al primo utente pagante.
-  Nessun fluff. Solo strategia pratica per sviluppatori solitari.
+  Guide pratiche per sviluppatori che lavorano da soli: dall'idea
+  al primo utente pagante.
   </p>
   <div className="flex flex-wrap items-center gap-3 mt-6">
   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-500/10 text-orange-400 text-[10px] font-bold rounded-lg">
@@ -70,7 +67,7 @@ const Guide: React.FC = () => {
   </span>
   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-zinc-400 text-[10px] font-bold rounded-lg">
   <DollarSign size={12} />
-  Zero budget
+  Budget minimo
   </span>
   </div>
   </motion.div>
@@ -86,8 +83,8 @@ const Guide: React.FC = () => {
   >
     {[
       { value: '7', label: 'Guide complete' },
-      { value: '5-15', label: 'Minuti per guida' },
-      { value: '100%', label: 'Pratico e actionabile' },
+      { value: '10-15', label: 'Minuti per guida' },
+      { value: '6', label: 'Passi per guida' },
       { value: 'Gratis', label: 'Accesso immediato' },
     ].map((stat, i) => (
       <div key={i} className="p-5 bg-black/40 border border-zinc-800 rounded-xl text-center">
@@ -134,9 +131,9 @@ const Guide: React.FC = () => {
     </h2>
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
       {[
-        { icon: Lightbulb, title: 'Ideazione rapida', desc: 'Impara a validare un\'idea in pochi giorni, non mesi. Strategie pratiche per founder solitari.' },
-        { icon: Code2, title: 'Stack pratico', desc: 'Tecnologie moderne e leggere per shipvare veloce: Next.js, AI APIs, serverless.' },
-        { icon: TrendingUp, title: 'Go-to-market', desc: 'Strategie di lancio low-budget che funzionano: Product Hunt, Reddit, build in public.' },
+        { icon: Lightbulb, title: 'Validazione', desc: 'Come verificare un\'idea con poche conversazioni e un segnale di pagamento, prima di scrivere codice.' },
+        { icon: Code2, title: 'Stack', desc: 'Next.js, Supabase, Stripe e un provider AI: strumenti collaudati per andare online in fretta.' },
+        { icon: TrendingUp, title: 'Go-to-market', desc: 'Community, build in public e un lancio preparato: come trovare i primi utenti con poco budget.' },
       ].map((feat, i) => {
         const Icon = feat.icon;
         return (
@@ -169,8 +166,7 @@ const Guide: React.FC = () => {
   transition={{ delay: 0.1 }}
   className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight"
   >
-  Guide più approfondite,<br className="sm:hidden" />
-  esempi e mentoring 1:1
+  Vuoi applicarle con qualcuno?
   </motion.h2>
   <motion.p
   initial={{ opacity: 0, y: 10 }}
@@ -179,7 +175,7 @@ const Guide: React.FC = () => {
   transition={{ delay: 0.2 }}
   className="text-zinc-400 font-medium leading-relaxed"
   >
-   In Stackup Room trovi la versione completa di ogni guida con template, codice e supporto diretto.
+   Nella Room lavori con Gabriele, il founder, e con altri founder. Cosa include l'abbonamento lo trovi in una pagina sola.
   </motion.p>
   <motion.div
   initial={{ opacity: 0, y: 10 }}
@@ -189,16 +185,16 @@ const Guide: React.FC = () => {
   className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
   >
   <Link
- href="/register"
+ href="/abbonamento"
    className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-colors inline-flex items-center gap-2 rounded-xl"
   >
-  Entra in Stackup Room <ArrowRight size={16} />
+  Vedi l'abbonamento <ArrowRight size={16} />
   </Link>
   <Link
  href="/courses"
    className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl"
   >
-  Esplora i Corsi
+  Esplora i corsi
   </Link>
   </motion.div>
   </div>

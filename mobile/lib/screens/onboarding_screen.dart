@@ -225,7 +225,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ? const SizedBox(
                               width: 16,
                               height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: RoomTheme.inkOnTeal),
+                              child: CircularProgressIndicator(strokeWidth: 2, color: RoomTheme.inkOnPrimary),
                             )
                           : Icon(
                               _step == 6

@@ -8,6 +8,7 @@ const landingSections = [
   { name: 'Guide', path: '/guide' },
   { name: 'Risorse', path: '/resources' },
   { name: 'Prezzi', path: '/#prezzi' },
+  { name: 'Abbonamento', path: '/abbonamento' },
 ];
 
 const guideLinks = [
@@ -33,7 +34,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-zinc-500 text-sm font-medium leading-relaxed">
-              Percorsi pratici e project-based con mentorship 1:1 per aiutarti a crescere come developer e costruire progetti reali.
+              Corsi e percorsi per imparare a programmare costruendo progetti, con una videochiamata 1 a 1 ogni settimana.
             </p>
           </div>
 

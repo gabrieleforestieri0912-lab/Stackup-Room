@@ -41,7 +41,7 @@ export default function WelcomePage() {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(900px 500px at 15% -5%, rgba(77,224,201,0.10), transparent 60%), radial-gradient(1000px 600px at 85% 110%, rgba(79,70,229,0.12), transparent 60%), radial-gradient(600px 400px at 80% 0%, rgba(255,138,61,0.06), transparent 60%)',
+              'radial-gradient(900px 500px at 15% -5%, rgba(255,105,0,0.10), transparent 60%), radial-gradient(1000px 600px at 85% 110%, rgba(79,70,229,0.12), transparent 60%), radial-gradient(600px 400px at 80% 0%, rgba(255,138,61,0.06), transparent 60%)',
           }}
         />
         <Starfield />
@@ -60,7 +60,7 @@ export default function WelcomePage() {
             width={64}
             height={64}
             priority
-            className="mb-4 h-16 w-16 object-contain drop-shadow-[0_0_30px_rgba(77,224,201,0.3)]"
+            className="mb-4 h-16 w-16 object-contain drop-shadow-[0_0_30px_rgba(255,105,0,0.3)]"
           />
           <h1 className="text-sm font-semibold text-room">Stackup Room</h1>
           <p className="mt-6 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
@@ -90,7 +90,7 @@ export default function WelcomePage() {
         {/* CTA */}
         <button
           onClick={start}
-          className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-room px-6 py-3.5 text-sm font-semibold text-[#04120f] transition-colors hover:bg-room-bright hover:shadow-[0_0_30px_rgba(77,224,201,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-room"
+          className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-room px-6 py-3.5 text-sm font-semibold text-[#04120f] transition-colors hover:bg-room-bright hover:shadow-[0_0_30px_rgba(255,105,0,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-room"
         >
           Inizia ora
           <ArrowRight size={18} />

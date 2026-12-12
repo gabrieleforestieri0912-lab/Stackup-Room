@@ -1,5 +1,5 @@
-// Primitivi UI condivisi della Room — sistema colore stile startuproom:
-// teal (#4DE0C9) = primario (azioni, nav attiva, progress, link)
+// Primitivi UI condivisi della Room.
+// Arancione (#FF6900) = primario della piattaforma (azioni, nav attiva, progress, link)
 // ember (#FF8A3D) / gold = solo streak & gamification
 // Tutte le pagine Room devono usare questi componenti per restare consistenti.
 
@@ -8,11 +8,11 @@ import { Loader2 } from 'lucide-react';
 
 export const ROOM = {
   bg: '#0A0B0E',
-  teal: '#4DE0C9',
-  tealBright: '#8FF0DE',
+  primary: '#FF6900',
+  primaryBright: '#FFB86A',
   ember: '#FF8A3D',
   gold: '#FFC94D',
-  inkOnTeal: '#0B0D12',
+  inkOnPrimary: '#0B0D12',
 } as const;
 
 export function RoomLoader({ label = 'Caricamento' }: { label?: string }) {
@@ -73,13 +73,13 @@ export function StatCard({
   value,
   label,
   href,
-  accent = 'teal',
+  accent = 'primary',
 }: {
   icon: React.ComponentType<{ size?: number | string; className?: string }>;
   value: React.ReactNode;
   label: string;
   href?: string;
-  accent?: 'teal' | 'ember' | 'gold';
+  accent?: 'primary' | 'ember' | 'gold';
 }) {
   const color =
     accent === 'ember' ? 'text-ember' : accent === 'gold' ? 'text-gold' : 'text-room';

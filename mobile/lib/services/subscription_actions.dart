@@ -42,6 +42,16 @@ Future<void> _openFromServer(BuildContext context, String path, Object? body) as
   }
 }
 
+/// Cosa include ogni piano a pagamento, come le schede prezzi del sito.
+const paidFeatures = [
+  'Videochiamata 1 a 1 ogni settimana',
+  'Videochiamata di gruppo riservata agli iscritti',
+  'Supporto 1 a 1 per costruire la tua startup',
+  'Tutti i corsi e i percorsi',
+  'Community della Room: chat, stanze, rete ed eventi',
+  'Classifiche di ricavi, streak e contributi',
+];
+
 /// Pannello con i piani: si sceglie e si va al checkout.
 Future<void> showPlansSheet(BuildContext context) {
   return showModalBottomSheet<void>(
@@ -79,11 +89,24 @@ class _PlansSheetState extends State<PlansSheet> {
           children: [
             const Text('Entra nella Room', style: TextStyle(color: RoomTheme.text, fontSize: 18, fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
-            const Text(
-              'Chat, stanze, classifiche, rete ed eventi con i founder che shippano ogni giorno.',
-              style: TextStyle(color: RoomTheme.textDim, fontSize: 13, height: 1.4),
-            ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            // Stessa offerta di src/data/subscriptionOffer.ts (PAID_FEATURES).
+            for (final f in paidFeatures)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 2),
+                      child: Icon(Icons.check, size: 16, color: RoomTheme.room),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(f, style: const TextStyle(color: RoomTheme.textDim, fontSize: 13, height: 1.4))),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 12),
             if (!sub.available)
               const Text(
                 'Gli abbonamenti apriranno a breve.',

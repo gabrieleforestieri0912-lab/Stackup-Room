@@ -207,10 +207,10 @@ export default function TodayPage() {
         {/* Colonna sinistra: standup, streak, task */}
         <div className="space-y-5">
           {/* Daily standup */}
-          <section id="standup" className="scroll-mt-20 bg-teal-500/5 border border-teal-500/30 rounded-2xl p-5">
+          <section id="standup" className="scroll-mt-20 bg-room/5 border border-room/30 rounded-2xl p-5">
             <div className="flex items-center gap-2 mb-3">
-              <Sparkles size={14} className="text-teal-400" aria-hidden />
-              <p className="text-[11px] font-mono font-semibold text-teal-400">Standup quotidiano</p>
+              <Sparkles size={14} className="text-room" aria-hidden />
+              <p className="text-[11px] font-mono font-semibold text-room">Standup quotidiano</p>
             </div>
             <p className="text-sm text-zinc-300 leading-relaxed">
               Tre righe: cosa hai chiuso, cosa fai oggi, cosa ti frena. Bastano due minuti.
@@ -225,7 +225,7 @@ export default function TodayPage() {
               </Link>
             ) : (
             <button onClick={() => setStandupOpen(!standupOpen)}
-              className="w-full mt-4 py-3.5 bg-teal-500 hover:bg-teal-400 text-black font-bold rounded-xl transition-colors">
+              className="w-full mt-4 py-3.5 bg-room hover:bg-room-bright text-black font-bold rounded-xl transition-colors">
               {standupOpen ? 'Chiudi standup' : standupSaved ? 'Modifica standup' : 'Inizia standup'}
             </button>
             )}
@@ -282,7 +282,7 @@ export default function TodayPage() {
                   <li key={t.id} className="flex items-center gap-2.5 text-sm group">
                     <button onClick={() => setTaskStatus(t.id, t.status === 'done' ? 'todo' : 'done')}
                       aria-label={t.status === 'done' ? 'Riapri task' : 'Completa task'}
-                      className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${t.status === 'done' ? 'bg-teal-500 border-teal-500 text-black' : 'border-zinc-600 text-transparent hover:border-zinc-400'}`}>
+                      className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${t.status === 'done' ? 'bg-room border-room text-black' : 'border-zinc-600 text-transparent hover:border-zinc-400'}`}>
                       <Check size={12} />
                     </button>
                     <span className={`flex-1 truncate ${t.status === 'done' ? 'line-through text-zinc-600' : 'text-zinc-200'}`}>{t.title}</span>

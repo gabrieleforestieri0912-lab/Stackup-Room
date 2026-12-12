@@ -31,6 +31,8 @@ import {
 import Badge from "@/components/ui/Badge";
 import { useAuth } from "@/context/AuthContext";
 import { FAQ, SHIP_RESOURCES, GUIDE_CARDS, PATHS, COURSES_PREVIEW } from "@/data/landingData";
+import { PAID_FEATURES } from "@/data/subscriptionOffer";
+import { AI_SKILLS } from "@/data/aiSkillsData";
 
 function highlightText(text: string) {
   const greenWords = ['certificato', 'LinkedIn', 'curriculum', 'community privata', 'progetti guidati'];
@@ -121,9 +123,9 @@ const Home: React.FC = () => {
               className="flex flex-col items-center gap-8"
             >
               <p className="text-lg sm:text-xl text-zinc-400 max-w-xl leading-relaxed">
-                Mentorship 1:1, progetti reali e una community che ti spinge
-                oltre. Non è un corso: è un metodo per arrivare al primo
-                cliente pagante.
+                Una videochiamata 1 a 1 ogni settimana, progetti veri e una
+                community di founder che lavorano ogni giorno. L&apos;obiettivo
+                è arrivare al primo cliente pagante.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -143,9 +145,9 @@ const Home: React.FC = () => {
 
               <dl className="grid grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08] text-center">
                 {[
-                  { n: "1:1", l: "Mentorship" },
-                  { n: "100%", l: "Pratica su progetti" },
-                  { n: "24/7", l: "Community" },
+                  { n: "1 a 1", l: "Videochiamata ogni settimana" },
+                  { n: "Gruppo", l: "Videochiamata riservata" },
+                  { n: "Ogni giorno", l: "Standup e community" },
                 ].map((s) => (
                   <div key={s.l} className="px-5 sm:px-8 py-3">
                     <dt className="sr-only">{s.l}</dt>
@@ -172,7 +174,7 @@ const Home: React.FC = () => {
                 },
                 {
                   title: "Scegliere lo stack",
-                  desc: "Next.js, Supabase, Vercel: gli strumenti per shipvare veloce.",
+                  desc: "Next.js, Supabase, Vercel: gli strumenti per pubblicare in fretta.",
                   href: "/guide/scegliere-stack",
                 },
                 {
@@ -293,35 +295,7 @@ const Home: React.FC = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-6xl mx-auto">
-            {[
-              {
-                icon: Terminal,
-                category: 'AGENT SKILL BUNDLE',
-                title: 'Trasforma il tuo SaaS in Agent Interfaces',
-                desc: 'Converti il tuo SaaS in una CLI, server MCP o API surface per agenti AI.',
-                tags: ['CLI skill', 'MCP skill', 'API skill'],
-                href: '/ai-skills/saas-agent-interfaces',
-                memberNote: 'Skill installabile inclusa per i membri',
-              },
-              {
-                icon: Search,
-                category: 'CUSTOMER DISCOVERY',
-                title: 'Reddit Research Skill',
-                desc: 'Trova thread Reddit rilevanti e prepara bozze di risposta che i founder possono revisionare.',
-                tags: ['Agent skill', 'Search workflow', 'Reply drafts'],
-                href: '/ai-skills/reddit-research',
-                memberNote: 'Skill installabile inclusa per i membri',
-              },
-              {
-                icon: Sparkles,
-                category: 'CREATIVE MARKETING',
-                title: 'Higgsfield UGC Generator Skill',
-                desc: 'Crea bozze di prompt UGC realistici per demo, clip e annunci organici.',
-                tags: ['Agent skill', 'Prompt generator', 'UGC patterns'],
-                href: '/ai-skills/ugc-generator',
-                memberNote: 'Skill installabile inclusa per i membri',
-              },
-            ].map((card, i) => {
+            {AI_SKILLS.map((card, i) => {
               const Icon = card.icon;
               return (
                 <motion.div
@@ -390,7 +364,7 @@ const Home: React.FC = () => {
               Corsi professionali
             </h2>
             <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4">
-              Dal frontend al backend, dall'AI al mobile: il percorso giusto per ogni developer.
+              Dal frontend al backend, con esercizi e un progetto per ogni corso.
             </p>
             <Link
               href="/courses"
@@ -547,7 +521,7 @@ const Home: React.FC = () => {
               className="p-12 bg-[#111] border-2 border-orange-300 rounded-2xl relative flex flex-col shadow-[0_0_30px_oklch(.837_.128_66.29/.25)]"
             >
               <div className="absolute -top-3 right-6 px-3 py-1 rounded-lg bg-orange-300 text-black text-[10px] font-semibold">
-                Miglior Offerta
+                Un anno intero
               </div>
               <h3 className="text-2xl font-semibold text-white mb-3">Annuale</h3>
               <div className="mb-5">
@@ -556,32 +530,18 @@ const Home: React.FC = () => {
                   / anno
                 </span>
                 <div className="text-base text-orange-300 font-bold mt-1">
-                  €24/mese
+                  €24,75 al mese
                 </div>
               </div>
               <p className="text-lg text-zinc-400 font-medium mb-3">
-                Impegno completo
+                Un anno per costruire
               </p>
               <p className="text-base text-zinc-500 leading-relaxed mb-8">
-                Accesso completo a tutto l'ecosistema con priorità nelle
-                code review e accesso anticipato ai nuovi corsi.
+                Lo stesso accesso degli altri piani, pagato una volta per
+                dodici mesi.
               </p>
               <ul className="space-y-2 mb-6 flex-1">
-                {[
-                  "Accesso completo a tutti i corsi",
-                  "Mentorship 1:1 settimanale",
-                  "Community della Room: chat, stanze, rete ed eventi",
-                  "Classifiche verificate: ricavi, streak e contributi",
-                  "Risorse, template ed esempi per membri",
-                  "AI workflows e skill training",
-                  "Feedback su progetti reali",
-                  "Check-in di accountability",
-                  "Sessioni di co-working virtuale",
-                  "Progetti reali in produzione",
-                  "Career support & coaching",
-                  "Priorità code review",
-                  "Accesso anticipato ai nuovi corsi",
-                ].map((f, i) => (
+                {PAID_FEATURES.map((f, i) => (
                   <li
                     key={i}
                     className="flex items-start gap-2 text-sm text-zinc-300 font-medium"
@@ -618,31 +578,18 @@ const Home: React.FC = () => {
                   / 6 mesi
                 </span>
                 <div className="text-base text-zinc-500 font-medium mt-1">
-                  €24/mese
+                  €24,50 al mese
                 </div>
               </div>
               <p className="text-lg text-zinc-400 font-medium mb-3">
-                Flessibilità per iniziare
+                Sei mesi
               </p>
               <p className="text-base text-zinc-500 leading-relaxed mb-8">
-                Il piano ideale per chi vuole testare il metodo Stackup Room con
-                un impegno flessibile. Accesso completo a tutte le risorse e
-                mentorship 1:1.
+                Il tempo per lanciare un prodotto e trovare i primi utenti.
+                Stesso accesso del piano annuale.
               </p>
               <ul className="space-y-2 mb-6 flex-1">
-                {[
-                  "Accesso completo a tutti i corsi",
-                  "Mentorship 1:1 settimanale",
-                  "Community della Room: chat, stanze, rete ed eventi",
-                  "Classifiche verificate: ricavi, streak e contributi",
-                  "Risorse, template ed esempi per membri",
-                  "AI workflows e skill training",
-                  "Feedback su progetti reali",
-                  "Check-in di accountability",
-                  "Sessioni di co-working virtuale",
-                  "Progetti reali in produzione",
-                  "Career support & coaching",
-                ].map((f, i) => (
+                {PAID_FEATURES.map((f, i) => (
                   <li
                     key={i}
                     className="flex items-start gap-2 text-sm text-zinc-300 font-medium"
@@ -679,31 +626,18 @@ const Home: React.FC = () => {
                 / 3 mesi
               </span>
               <div className="text-base text-zinc-500 font-medium mt-1">
-                €24/mese
+                €24,67 al mese
               </div>
             </div>
             <p className="text-lg text-zinc-400 font-medium mb-3">
-              Il primo passo
+              Tre mesi
             </p>
             <p className="text-base text-zinc-500 leading-relaxed mb-8">
-              Il piano ideale per provare il metodo Stackup Room con un
-              impegno minimo. Accesso completo a tutte le risorse e
-              mentorship 1:1.
+              Per provare con un impegno breve. Stesso accesso degli altri
+              piani.
             </p>
             <ul className="space-y-2 mb-6 flex-1">
-              {[
-                "Accesso completo a tutti i corsi",
-                "Mentorship 1:1 settimanale",
-                "Community della Room: chat, stanze, rete ed eventi",
-                  "Classifiche verificate: ricavi, streak e contributi",
-                "Risorse, template ed esempi per membri",
-                "AI workflows e skill training",
-                "Feedback su progetti reali",
-                "Check-in di accountability",
-                "Sessioni di co-working virtuale",
-                "Progetti reali in produzione",
-                "Career support & coaching",
-              ].map((f, i) => (
+              {PAID_FEATURES.map((f, i) => (
                 <li
                   key={i}
                   className="flex items-start gap-2 text-sm text-zinc-300 font-medium"
@@ -726,7 +660,10 @@ const Home: React.FC = () => {
           </div>
 
           <p className="text-center text-zinc-500 text-sm font-medium mt-8 max-w-lg mx-auto">
-            Puoi annullare il rinnovo in qualsiasi momento. L'accesso rimarrà attivo per tutto il periodo per cui hai già pagato.
+            Puoi annullare il rinnovo in qualsiasi momento. L'accesso rimarrà attivo per tutto il periodo per cui hai già pagato.{" "}
+            <Link href="/abbonamento" className="text-orange-300 hover:text-orange-200 underline underline-offset-4">
+              Cosa include l&apos;abbonamento
+            </Link>
           </p>
         </div>
       </section>
@@ -802,20 +739,20 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-8">
             {[
               {
-                chi: "Principiante Determinato",
-                desc: "Hai le basi ma non sai come passare al livello successivo. Ti serve un metodo e una guida.",
+                chi: "Hai appena iniziato",
+                desc: "Conosci le basi ma non hai ancora pubblicato niente. Ti serve un ordine con cui procedere e qualcuno a cui chiedere.",
                 icon: Rocket,
                 color: "red",
               },
               {
-                chi: "Cambio Carriera",
-                desc: "Lavori in un settore che non ti dà più niente. Vuoi svoltare ma non sai da dove iniziare.",
+                chi: "Vuoi cambiare lavoro",
+                desc: "Lavori in un altro settore e vuoi passare allo sviluppo, ma non sai da quale linguaggio partire.",
                 icon: RefreshCw,
                 color: "blue",
               },
               {
-                chi: "Sviluppatore in Stallo",
-                desc: "Lavori già come developer ma senti la crescita rallentata. Vuoi sbloccare il tuo potenziale.",
+                chi: "Programmi già",
+                desc: "Scrivi codice per lavoro e vuoi costruire un prodotto tuo, dall'idea ai primi clienti.",
                 icon: Zap,
                 color: "yellow",
               },
@@ -868,10 +805,9 @@ const Home: React.FC = () => {
                 Perfetto per te se:
               </h4>
               <p className="text-sm text-zinc-300 font-medium leading-relaxed">
-                Sei determinato, hai voglia di studiare e vuoi risultati veri.
-                Non ti accontenti di tutorial sparsi: cerchi un percorso
-              strutturato con mentorship 1:1 e progetti reali. Da principiante
-              a developer, con il metodo giusto.
+                Hai tempo da dedicare ogni settimana e preferisci un percorso
+                in ordine ai tutorial sparsi. Studi costruendo progetti, e una
+                volta a settimana ne parliamo in videochiamata.
               </p>
             </div>
           </motion.div>
@@ -922,42 +858,19 @@ const Home: React.FC = () => {
             className="max-w-3xl mx-auto space-y-5 text-zinc-400 font-medium leading-[1.8] text-base sm:text-lg mb-12"
           >
             <p>
-              Ho iniziato a programmare da autodidatta, come tanti. Dopo anni passati a scrivere
-              codice in startup e aziende tecnologiche, ho capito una cosa: il modo in cui si
-              insegna la programmazione è rotto. Troppa teoria, corsi infiniti, nessuna esperienza
-              reale. Si esce da bootcamp e università senza sapere gestire un deploy, leggere
-              codice legacy o contribuire a un team.
+              Ho imparato a programmare da autodidatta. Studiando ho notato che molti corsi
+              spiegano bene la sintassi, ma si fermano prima della parte difficile: mettere online
+              un prodotto, collegare un database, gestire i pagamenti, trovare il primo utente.
             </p>
             <p>
-              Ho fondato Stackup Room per colmare quel divario. Ogni corso, ogni progetto e ogni
-              sessione di mentoring è costruita sulla mia esperienza sul campo: niente fluff,
-              niente tutorial infiniti. Solo competenze concrete, architetture reali e flussi di
-              lavoro che troverai davvero in azienda. Non insegno a programmare, insegno a
+              Stackup Room nasce per coprire quella parte. Corsi, progetti e videochiamate partono
+              da quello che serve per pubblicare qualcosa di funzionante. L&apos;obiettivo è
               <span className="text-zinc-300"> costruire software che qualcuno paga.</span>
             </p>
 
-            <div className="w-full h-48 sm:h-64 bg-linear-to-br from-zinc-900/80 to-black border border-zinc-800 rounded-xl flex items-center justify-center my-8 overflow-hidden relative">
-              <div className="absolute inset-0 bg-linear-to-t from-orange-500/3 to-transparent" />
-              <div className="text-center relative z-10">
-                <div className="w-16 h-16 mx-auto mb-3 bg-zinc-900 border border-zinc-800 rounded-xl flex items-center justify-center">
-                  <svg className="w-8 h-8 text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 01-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 00-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.035 1.007-1.875 2.25-1.875s2.25.84 2.25 1.875c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959v0c0 .333.228.586.532.64 1.63.289 3.304.443 5.009.457a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.036 1.007-1.875 2.25-1.875s2.25.84 2.25 1.875c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959v0c0 .32.21.561.497.602a47.15 47.15 0 006.872-.514" />
-                  </svg>
-                </div>
-                <span className="text-sm font-bold text-zinc-500">Dashboard interattiva</span>
-              </div>
-            </div>
-
             <p>
-              Il mio metodo si basa su un principio semplice: si impara costruendo, non guardando.
-              Ogni modulo si conclude con un progetto pubblicato, ogni skill è scelta in base alla
-              domanda del mercato. Non troverai esercizi inutili o teoria fine a sé stessa.
-            </p>
-            <p>
-              Oggi aiuto sviluppatori a fare il salto da junior a professionisti pronti per
-              aziende top tier o per lanciare i propri prodotti. Il feedback che ricevo più spesso?
-              "Perché nessuno mi ha mai insegnato queste cose prima d'ora." È per questo che
-              continuo a costruire Stackup Room.
+              Il metodo è semplice: si impara costruendo. Ogni corso ha esercizi e un progetto,
+              e ogni settimana in videochiamata guardiamo insieme a che punto sei e cosa ti blocca.
             </p>
 
             <div className="w-full h-48 sm:h-64 bg-linear-to-br from-zinc-900/80 to-black border border-zinc-800 rounded-xl flex items-center justify-center my-8 overflow-hidden relative">
@@ -1019,26 +932,26 @@ const Home: React.FC = () => {
             {[
               {
                 icon: Star,
-                title: "Piano Personalizzato",
-                desc: "Ogni membro ha un percorso su misura basato sulle proprie competenze e obiettivi di carriera.",
+                title: "Videochiamata 1 a 1 ogni settimana",
+                desc: "Per rivedere il codice, sbloccare un problema o decidere il prossimo passo del tuo progetto.",
                 gradient: "from-orange-500/10 via-orange-500/5 to-transparent",
               },
               {
                 icon: Users,
-                title: "Mentoring Settimanale",
-                desc: "Sessioni 1:1 con me per code review, career advice e sblocco dei nodi critici.",
+                title: "Videochiamata di gruppo",
+                desc: "Un incontro riservato agli iscritti per mostrare i progressi e confrontarsi su cosa funziona.",
                 gradient: "from-blue-500/10 via-blue-500/5 to-transparent",
               },
               {
                 icon: Rocket,
-                title: "Progetti in Produzione",
-                desc: "Costruisci prodotti veri che vanno live. Il tuo portfolio parlerà da solo.",
+                title: "Progetti funzionanti",
+                desc: "Impari costruendo applicazioni vere, dal frontend al database, e le pubblichi online.",
                 gradient: "from-emerald-500/10 via-emerald-500/5 to-transparent",
               },
               {
                 icon: Target,
-                title: "Career Accelerator",
-                desc: "Preparazione colloqui, ottimizzazione CV, LinkedIn strategy e networking mirato.",
+                title: "Supporto per la tua startup",
+                desc: "Aiuto 1 a 1 per passare dall'idea al prodotto: cosa costruire prima, come lanciarlo, come trovare i primi clienti.",
                 gradient: "from-purple-500/10 via-purple-500/5 to-transparent",
               },
             ].map((benefit, i) => (
@@ -1234,7 +1147,7 @@ const Home: React.FC = () => {
             className="text-center"
           >
             <p className="text-zinc-400 font-medium text-base mb-6">
-              Vuoi il piano completo in 6 step per lanciare la tua Startup AI da solo?
+              Vuoi un ordine preciso in cui studiare? Parti da un percorso.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link

@@ -17,21 +17,21 @@
   --color-orange-300: oklch(.837 .128 66.29);
 }
 
-/* Room theme — stesso sistema di startuproom:
-   teal primario (azioni, nav, progress), orange/ember solo per streak & gamification */
+/* Room theme: il primario è l'arancione della piattaforma (azioni, nav,
+   progress, link), lo stesso del sito; ember/gold per streak e gamification. */
 @theme {
-  --color-room: #4de0c9;
-  --color-room-bright: #8ff0de;
-  --color-room-deep: #0e7c6b;
+  --color-room: #ff6900;
+  --color-room-bright: #ffb86a;
+  --color-room-deep: #ca3500;
   --color-room-bg: #0a0b0e;
   --color-ember: #ff8a3d;
   --color-gold: #ffc94d;
 }
 
-/* Focus ring teal dentro la Room (il sito resta orange) */
+/* Focus ring arancione dentro la Room, come nel resto del sito */
 .room-scope a:focus-visible,
 .room-scope button:focus-visible {
-  box-shadow: 0 0 0 2px #0a0b0e, 0 0 0 4px #4de0c9;
+  box-shadow: 0 0 0 2px #0a0b0e, 0 0 0 4px #ff6900;
 }
 
 /* Riduci animazioni: opzione attivabile da Impostazioni → Movimento */

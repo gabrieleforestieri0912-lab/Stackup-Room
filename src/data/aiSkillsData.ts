@@ -11,35 +11,37 @@ export interface AISkill {
   memberNote: string
 }
 
+// Per ora sono schede descrittive: non c'è un file da scaricare o installare.
+// Se in futuro arriva il download, aggiorna memberNote e la pagina /ai-skills/[slug].
 export const AI_SKILLS: AISkill[] = [
   {
     id: 'saas-agent-interfaces',
     icon: Terminal,
-    category: 'AGENT SKILL BUNDLE',
-    title: 'Trasforma il tuo SaaS in Agent Interfaces',
-    desc: 'Converti il tuo SaaS in una CLI, server MCP o API surface per agenti AI.',
-    tags: ['CLI skill', 'MCP skill', 'API skill'],
+    category: 'Bundle di skill per agenti',
+    title: 'Rendere il tuo SaaS usabile dagli agenti AI',
+    desc: 'Come esporre il tuo SaaS ad agenti AI con una CLI, un server MCP o un’API.',
+    tags: ['CLI', 'MCP', 'API'],
     href: '/ai-skills/saas-agent-interfaces',
-    memberNote: 'Skill installabile inclusa per i membri',
+    memberNote: 'Per ora solo descrizione, niente da scaricare',
   },
   {
     id: 'reddit-research',
     icon: Search,
-    category: 'CUSTOMER DISCOVERY',
-    title: 'Reddit Research Skill',
-    desc: 'Trova thread Reddit rilevanti e prepara bozze di risposta che i founder possono revisionare.',
-    tags: ['Agent skill', 'Search workflow', 'Reply drafts'],
+    category: 'Ricerca clienti',
+    title: 'Skill per la ricerca su Reddit',
+    desc: 'Trova thread Reddit pertinenti e prepara bozze di risposta che rivedi tu prima di pubblicare.',
+    tags: ['Agent skill', 'Ricerca thread', 'Bozze di risposta'],
     href: '/ai-skills/reddit-research',
-    memberNote: 'Skill installabile inclusa per i membri',
+    memberNote: 'Per ora solo descrizione, niente da scaricare',
   },
   {
     id: 'ugc-generator',
     icon: Sparkles,
-    category: 'CREATIVE MARKETING',
-    title: 'Higgsfield UGC Generator Skill',
-    desc: 'Crea bozze di prompt UGC realistici per demo, clip e annunci organici.',
-    tags: ['Agent skill', 'Prompt generator', 'UGC patterns'],
+    category: 'Marketing creativo',
+    title: 'Skill per prompt UGC con Higgsfield',
+    desc: 'Prepara bozze di prompt per video in stile UGC (demo, clip, contenuti organici) da usare con Higgsfield.',
+    tags: ['Agent skill', 'Generatore di prompt', 'Formati UGC'],
     href: '/ai-skills/ugc-generator',
-    memberNote: 'Skill installabile inclusa per i membri',
+    memberNote: 'Per ora solo descrizione, niente da scaricare',
   },
 ]

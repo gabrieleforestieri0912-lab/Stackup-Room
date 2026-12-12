@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Tema scuro della Room, allineato ai token web (src/app/globals.css e
-/// src/app/room/ui.tsx): teal per azioni e navigazione, ember/gold solo per
+/// src/app/room/ui.tsx): arancione per azioni e navigazione, ember/gold solo per
 /// streak e classifiche.
 class RoomTheme {
   static const Color bg = Color(0xFF05070B);
@@ -16,10 +16,10 @@ class RoomTheme {
   static const Color border = Color(0xFF27272A);
   /// Bordo hairline delle card (bianco al 7%, come `border-white/[0.07]`).
   static const Color hairline = Color(0x12FFFFFF);
-  static const Color room = Color(0xFF4DE0C9);
-  static const Color roomBright = Color(0xFF8FF0DE);
-  static const Color roomDeep = Color(0xFF0E7C6B);
-  static const Color inkOnTeal = Color(0xFF0B0D12);
+  static const Color room = Color(0xFFFF6900);
+  static const Color roomBright = Color(0xFFFFB86A);
+  static const Color roomDeep = Color(0xFFCA3500);
+  static const Color inkOnPrimary = Color(0xFF0B0D12);
   static const Color ember = Color(0xFFFF8A3D);
   static const Color gold = Color(0xFFFFC94D);
   static const Color silver = Color(0xFFD4D4D8);
@@ -67,9 +67,9 @@ class RoomTheme {
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
             backgroundColor: room,
-            foregroundColor: inkOnTeal,
+            foregroundColor: inkOnPrimary,
             disabledBackgroundColor: room.withValues(alpha: 0.35),
-            disabledForegroundColor: inkOnTeal,
+            disabledForegroundColor: inkOnPrimary,
             minimumSize: const Size.fromHeight(44),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
@@ -108,7 +108,7 @@ class RoomTheme {
         ),
         dividerColor: hairline,
         // Selettori a segmenti come quelli del sito: scelta attiva su
-        // superficie appena più chiara, niente riempimento teal.
+        // superficie appena più chiara, niente riempimento arancione.
         segmentedButtonTheme: SegmentedButtonThemeData(
           style: SegmentedButton.styleFrom(
             selectedBackgroundColor: const Color(0x14FFFFFF),

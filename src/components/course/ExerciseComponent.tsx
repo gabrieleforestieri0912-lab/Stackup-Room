@@ -44,6 +44,8 @@ interface Exercise {
  hints?: Hint[];
  difficulty?: string;
  points?: number;
+ /** Linguaggio dichiarato nel corso (ExerciseType del seed). */
+ type?: string;
 }
 
 interface TestResult {
@@ -134,7 +136,13 @@ const ExerciseComponent = ({ exercise, onComplete, onClose }: ExerciseComponentP
   return 'javascript';
  };
 
- const activeLang = selectedLanguage === 'auto' ? detectLanguageAndFramework(code) : selectedLanguage;
+ // In automatico vale il linguaggio dichiarato dall'esercizio: indovinarlo dal
+ // codice faceva eseguire come JavaScript CSS, YAML, Dockerfile o Java e
+ // bocciava soluzioni corrette. Il riconoscimento resta come ripiego.
+ const declaredLang = SUPPORTED_LANGUAGES.some((l) => l.id === exercise.type && l.type !== 'system')
+  ? (exercise.type as string)
+  : null;
+ const activeLang = selectedLanguage === 'auto' ? (declaredLang ?? detectLanguageAndFramework(code)) : selectedLanguage;
 
  useEffect(() => {
   setCode(exercise.starterCode || '');

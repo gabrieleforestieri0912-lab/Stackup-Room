@@ -290,7 +290,7 @@ class _ChatTabState extends State<ChatTab> {
                     tooltip: 'Invia',
                     style: IconButton.styleFrom(
                       backgroundColor: RoomTheme.room,
-                      foregroundColor: RoomTheme.inkOnTeal,
+                      foregroundColor: RoomTheme.inkOnPrimary,
                       padding: const EdgeInsets.all(12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),

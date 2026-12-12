@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
-  Lock, Clock, ArrowRight, Tag, CheckCircle, Sparkles, BookOpen, Star, Target, Users,
+  Clock, ArrowRight, Tag, CheckCircle, Sparkles, BookOpen, Star, Target, Users,
 } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import { ALL_RESOURCES } from '@/data/landingData';
@@ -37,17 +37,15 @@ const ResourceSlugPage: React.FC = () => {
   const steps = content
     ? content.sections.flatMap((s) => s.points.map((p) => `${s.title}: ${p}`))
     : [
-        'Accedi alla risorsa completa',
-        'Segui la guida passo passo',
-        'Applica le conoscenze al tuo progetto',
-        'Ripeti e migliora',
+        'Leggi la risorsa',
+        'Applicala al tuo progetto',
       ];
 
   const benefits = [
     { icon: Clock, text: `${resource.minutes} minuti di lettura` },
-    { icon: BookOpen, text: 'Contenuto pratico e actionabile' },
-    { icon: Star, text: 'Aggiornato al 2026' },
-    { icon: Target, text: 'Applicabile subito al tuo progetto' },
+    { icon: BookOpen, text: 'Passi pratici e checklist finale' },
+    { icon: Star, text: 'Gratis, senza registrazione' },
+    { icon: Target, text: 'Da applicare al tuo progetto' },
   ];
 
   return (
@@ -76,9 +74,7 @@ const ResourceSlugPage: React.FC = () => {
             {resource.free ? (
               <span className="text-[10px] font-semibold text-emerald-400">Gratuita</span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-500">
-                <Lock size={10} /> Membri
-              </span>
+              <span className="text-[10px] font-semibold text-zinc-500">Kit operativo</span>
             )}
           </div>
         </div>
@@ -192,13 +188,13 @@ const ResourceSlugPage: React.FC = () => {
               Risorsa gratuita.
             </h2>
             <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
-              Scarica subito questa risorsa. Nessuna registrazione richiesta.
+              &Egrave; tutta in questa pagina, non serve registrarsi.
             </p>
             <Link
-              href={resource.href}
+              href="/resources"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-400 transition-colors rounded-xl"
             >
-              Scarica Gratis <ArrowRight size={16} />
+              Altre risorse <ArrowRight size={16} />
             </Link>
           </div>
         </section>
@@ -206,20 +202,20 @@ const ResourceSlugPage: React.FC = () => {
         <section className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 p-8 sm:p-10 text-center rounded-2xl relative overflow-hidden">
           <div className="relative z-10 space-y-5">
             <div className="w-14 h-14 mx-auto bg-orange-500/15 text-orange-400 rounded-2xl flex items-center justify-center">
-              <Lock size={24} />
+              <Users size={24} />
             </div>
             <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight">
-              Anteprima riservata ai membri.
+              Vuoi applicarla con qualcuno?
             </h2>
             <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
-              {resource.memberNote}. Entra in Stackup Room per accedere alla risorsa completa e a molto altro.
+              Nella Room hai standup quotidiani, il coach AI, la community e una call 1:1 a settimana con Gabriele, il founder.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link
-                href="/register"
+                href="/abbonamento"
                 className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-colors inline-flex items-center gap-2 rounded-xl"
               >
-                Entra in Stackup Room <ArrowRight size={16} />
+                Vedi l&apos;abbonamento <ArrowRight size={16} />
               </Link>
               <Link
                 href="/resources"

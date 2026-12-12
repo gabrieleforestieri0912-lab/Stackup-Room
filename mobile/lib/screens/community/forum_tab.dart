@@ -456,7 +456,7 @@ class _TopicScreenState extends State<TopicScreen> {
                               onPressed: _sending ? null : _send,
                               style: IconButton.styleFrom(
                                 backgroundColor: RoomTheme.room,
-                                foregroundColor: RoomTheme.inkOnTeal,
+                                foregroundColor: RoomTheme.inkOnPrimary,
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
                               icon: const Icon(Icons.arrow_upward, size: 18),

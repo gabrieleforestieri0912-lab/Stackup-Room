@@ -287,7 +287,7 @@ class _CoachScreenState extends State<CoachScreen> {
                 tooltip: 'Invia',
                 style: IconButton.styleFrom(
                   backgroundColor: RoomTheme.room,
-                  foregroundColor: RoomTheme.inkOnTeal,
+                  foregroundColor: RoomTheme.inkOnPrimary,
                   padding: const EdgeInsets.all(12),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -298,7 +298,7 @@ class _CoachScreenState extends State<CoachScreen> {
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: RoomTheme.inkOnTeal),
+                            strokeWidth: 2, color: RoomTheme.inkOnPrimary),
                       )
                     : const Icon(Icons.arrow_upward, size: 18),
               ),
