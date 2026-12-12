@@ -110,3 +110,21 @@ describe('RLS: stato finale, il client non scrive mai direttamente', () => {
     }
   });
 });
+
+describe('Funzioni riservate al service role', () => {
+  // In Postgres ogni funzione è eseguibile da PUBLIC per default: revocare solo
+  // ad anon/authenticated non basta (era il caso della 015).
+  const dir = join(__dirname, '..', '..', '..', '..', 'supabase', 'migrations');
+  const lockdown = readFileSync(join(dir, '017_room_rate_limit_lockdown.sql'), 'utf8');
+  const coach = readFileSync(join(dir, '016_room_client_read_only.sql'), 'utf8');
+
+  it('increment_rate_limit revocata anche a PUBLIC', () => {
+    expect(lockdown).toMatch(/REVOKE EXECUTE ON FUNCTION increment_rate_limit\(TEXT, INTEGER, INTEGER\) FROM PUBLIC, anon, authenticated;/);
+    expect(lockdown).toMatch(/SECURITY DEFINER\s+SET search_path = public/);
+  });
+
+  it('le funzioni del coach sono revocate a PUBLIC', () => {
+    expect(coach).toMatch(/REVOKE EXECUTE ON FUNCTION reserve_ai_message\(UUID, DATE, INTEGER\) FROM PUBLIC/);
+    expect(coach).toMatch(/REVOKE EXECUTE ON FUNCTION release_ai_message\(UUID, DATE\) FROM PUBLIC/);
+  });
+});

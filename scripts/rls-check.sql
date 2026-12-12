@@ -15,6 +15,17 @@ BEGIN
     END IF;
   END LOOP;
   RAISE NOTICE 'OK privilegi: nessuna scrittura client su profili e tabelle Room';
+
+  -- Funzioni riservate al service role (attenzione al grant implicito a PUBLIC).
+  IF has_function_privilege('anon', 'increment_rate_limit(text,integer,integer)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'increment_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FAIL privilegi: il client può eseguire increment_rate_limit';
+  END IF;
+  IF has_function_privilege('authenticated', 'reserve_ai_message(uuid,date,integer)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'release_ai_message(uuid,date)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FAIL privilegi: il client può eseguire le funzioni del coach';
+  END IF;
+  RAISE NOTICE 'OK privilegi: rate limit e coach eseguibili solo dal service role';
 END $$;
 
 -- Da qui si simulano i GRANT di default di Supabase (ALL ad authenticated):
