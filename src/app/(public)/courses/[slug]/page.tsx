@@ -412,10 +412,12 @@ const CourseDetailPage = () => {
   <span className="font-bold text-zinc-300">~{course.lessonDuration} min a lezione</span>
   </div>
   )}
+  {course.enrollmentCount > 0 && (
   <div className="flex items-center gap-2">
   <Users size={22} className="text-zinc-400" />
-  <span className="font-bold text-zinc-300">{course.enrollmentCount.toLocaleString()} studenti</span>
+  <span className="font-bold text-zinc-300">{course.enrollmentCount.toLocaleString('it-IT')} {course.enrollmentCount === 1 ? 'studente' : 'studenti'}</span>
   </div>
+  )}
   <div className="flex items-center gap-2">
   <Trophy size={22} className="text-zinc-400" />
   <span className="font-bold text-zinc-300">Certificato incluso</span>

@@ -3,6 +3,10 @@ import dotenv from 'dotenv';
 import path from 'path';
 import contents from '../data/course-content';
 import type { SeedExercise } from '../data/course-content/types';
+import { exerciseRow, sectionRow } from '../lib/courseSync';
+
+// Inserisce solo sezioni ed esercizi mancanti. Per aggiornare quelli esistenti
+// usa src/scripts/update-courses-content.ts.
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
@@ -17,10 +21,6 @@ let insertedSections = 0;
 let skippedSections = 0;
 let insertedExercises = 0;
 let skippedExercises = 0;
-
-function toJson(value: unknown): string {
-  return JSON.stringify(value ?? []);
-}
 
 async function resolveOrCreateSection(
   courseId: string,
@@ -66,25 +66,8 @@ async function insertExerciseIfMissing(sectionId: string, ex: SeedExercise, orde
     return;
   }
 
-  const { error } = await supabase.from('exercises').insert({
-    section_id: sectionId,
-    title: ex.title,
-    description: ex.description,
-    type: ex.type,
-    difficulty: ex.difficulty,
-    points: ex.points,
-    why: ex.why,
-    how: ex.how,
-    instructions: ex.instructions,
-    common_errors: toJson(ex.commonErrors),
-    checkpoint: ex.checkpoint || null,
-    is_checkpoint: !!ex.isCheckpoint,
-    starter_code: ex.starterCode,
-    solution: ex.solution,
-    test_cases: toJson(ex.testCases),
-    hints: toJson(ex.hints),
-    order,
-  });
+  // Righe nel formato letto dalla pagina del corso (JSONB come array veri).
+  const { error } = await supabase.from('exercises').insert({ ...exerciseRow(ex, order), section_id: sectionId });
 
   if (error) {
     console.error(`  ✗ Errore esercizio "${ex.title}":`, error.message);
@@ -126,17 +109,8 @@ async function seed() {
     for (const section of course.sections) {
       const order = sectionOrder++;
       const sectionId = await resolveOrCreateSection(courseId, section.title, {
+        ...sectionRow(section, order),
         course_id: courseId,
-        title: section.title,
-        description: section.description,
-        content: section.content,
-        duration: section.duration || 0,
-        objective: section.objective,
-        checkpoint_title: section.checkpointTitle,
-        checkpoint_description: section.checkpointDescription,
-        docs_links: toJson(section.docsLinks),
-        troubleshooting: toJson(section.troubleshooting),
-        order,
       });
 
       let exerciseOrder = 0;
