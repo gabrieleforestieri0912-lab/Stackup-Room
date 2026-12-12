@@ -124,3 +124,16 @@ export function rankPoints(rows: PointsInput[]) {
     .slice(0, 50)
     .map((r, i) => ({ rank: i + 1, ...r }));
 }
+
+/**
+ * Righe di classifica per chi non è abbonato: restano posizione e cifre,
+ * spariscono le identità (nome, startup, nome della riga di streak).
+ */
+export function maskLeaderboardRows<T extends Record<string, unknown>>(rows: T[]): T[] {
+  return rows.map((r) => ({
+    ...r,
+    owner: 'Founder',
+    ...('startups' in r ? { startups: [] } : {}),
+    ...('name' in r ? { name: null } : {}),
+  }));
+}

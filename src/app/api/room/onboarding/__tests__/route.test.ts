@@ -108,6 +108,21 @@ describe('POST /api/room/onboarding', () => {
     expect((h.calls.tasksInsert as unknown as { title: string }[]).map((t) => t.title)).toEqual(['Task 1', 'Task 2', 'Task 3']);
   });
 
+  it('senza startup e senza GitHub: profilo salvato e task senza startup', async () => {
+    const res = await POST(req({ github_username: '', startups: [], goal_title: '' }));
+    expect(res.status).toBe(200);
+    expect(h.calls.profilesUpdate).toMatchObject({ github_username: null, onboarding_completed: true });
+    expect(h.calls.goalsInsert).toBeNull();
+    const tasks = h.calls.tasksInsert as unknown as { title: string; startup_id: string | null }[];
+    expect(tasks.map((t) => t.title)).toEqual(['Task 1', 'Task 2', 'Task 3']);
+    expect(tasks.every((t) => t.startup_id === null)).toBe(true);
+  });
+
+  it('username GitHub non valido: 400', async () => {
+    const res = await POST(req({ github_username: 'non valido!' }));
+    expect(res.status).toBe(400);
+  });
+
   it('senza autorizzazione risponde 401 e non scrive nulla', async () => {
     h.authUser = null;
     const res = await POST(req());

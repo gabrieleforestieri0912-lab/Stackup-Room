@@ -8,18 +8,16 @@ const h = vi.hoisted(() => ({
   subscriber: true,
 }));
 
-// Le classifiche sono riservate agli abbonati: il gate è testato a parte.
-vi.mock('@/lib/room/community', async () => {
+// Login richiesto; chi non è abbonato riceve righe mascherate.
+vi.mock('@/lib/room/api', async () => {
   const { NextResponse } = await import('next/server');
   return {
-    requireSubscriber: async () =>
-      h.subscriber
-        ? { error: null, user: { id: 'viewer' }, profile: { handle: 'viewer' } }
-        : { error: NextResponse.json({ code: 'SUBSCRIPTION_REQUIRED' }, { status: 403 }), user: null, profile: null },
+    requireUser: async () => ({ user: { id: 'viewer' } }),
+    unauthorized: () => NextResponse.json({}, { status: 401 }),
   };
 });
+vi.mock('@/lib/room/subscription', () => ({ hasRoomAccess: async () => h.subscriber }));
 
-// Client Supabase finto: ogni catena è thenable e risolve con i dati della tabella.
 function makeChain(table: string) {
   const chain: Record<string, unknown> = {};
   const methods = ['select', 'eq', 'neq', 'not', 'in', 'order', 'gte', 'lte', 'limit'];
@@ -130,10 +128,23 @@ describe('GET /api/room/leaderboard?type=points', () => {
 });
 
 describe('accesso alla classifica', () => {
-  it('chi non è abbonato riceve 403 SUBSCRIPTION_REQUIRED', async () => {
+  it('chi non è abbonato vede cifre vere ma nessuna identità', async () => {
     h.subscriber = false;
-    const res = await GET(req('points'));
-    expect(res.status).toBe(403);
-    expect((await res.json()).code).toBe('SUBSCRIPTION_REQUIRED');
+    const res = await GET(req('revenue'));
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.locked).toBe(true);
+    expect(json.rows.length).toBeGreaterThan(0);
+    for (const r of json.rows) {
+      expect(r.owner).toBe('Founder');
+      expect(r.startups).toEqual([]);
+      expect(typeof r.total_cents).toBe('number');
+    }
+  });
+
+  it('chi è abbonato vede gli handle', async () => {
+    const json = await (await GET(req('revenue'))).json();
+    expect(json.locked).toBe(false);
+    expect(json.rows.some((r: { owner: string }) => r.owner.startsWith('@'))).toBe(true);
   });
 });

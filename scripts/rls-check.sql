@@ -214,3 +214,23 @@ BEGIN
   RAISE NOTICE 'OK RLS: lo stato di abbonamento non è scrivibile dal client';
 END $$;
 RESET ROLE;
+
+-- Task senza startup (019): il server può crearle, il client non le vede degli altri.
+DO $$
+DECLARE v INT;
+BEGIN
+  INSERT INTO tasks (user_id, startup_id, title) VALUES ('11111111-1111-1111-1111-111111111111', NULL, 'Prima task senza startup');
+  SELECT count(*) INTO v FROM tasks WHERE startup_id IS NULL;
+  IF v <> 1 THEN RAISE EXCEPTION 'FAIL tasks: task senza startup non salvata'; END IF;
+  RAISE NOTICE 'OK tasks: si possono creare task senza startup';
+END $$;
+SET ROLE authenticated;
+SET request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+DO $$
+DECLARE v INT;
+BEGIN
+  SELECT count(*) INTO v FROM tasks WHERE startup_id IS NULL;
+  IF v <> 0 THEN RAISE EXCEPTION 'FAIL RLS: un utente vede le task senza startup di un altro'; END IF;
+  RAISE NOTICE 'OK RLS: le task senza startup restano private';
+END $$;
+RESET ROLE;

@@ -10,7 +10,7 @@ import { useAuth } from '@/context/AuthContext';
 import { initials, avatarGradient } from '@/lib/avatar';
 import { extractDomain, logoUrlFor } from '@/lib/room/m2';
 import {
-  ONBOARDING_STEPS, SITUATIONS, STARTUP_STATUSES, FOCUSES, SKILL_PRESETS, DEFAULT_TASKS, MAX_TASKS, STREAK_DAYS,
+  ONBOARDING_STEPS, SITUATIONS, STARTUP_STATUSES, FOCUSES, SKILL_PRESETS, DEFAULT_TASKS, MAX_TASKS, STREAK_DAYS, TASKS_BY_FOCUS,
   cleanTasks, defaultGoalTitle, type StartupStatusId, type FocusId,
 } from '@/lib/room/onboarding';
 
@@ -214,6 +214,8 @@ export default function OnboardingPage() {
   const [startups, setStartups] = useState<StartupDraft[]>([{ domain: '', name: '', tagline: '', auto: true }]);
   const [goalTitle, setGoalTitle] = useState('');
   const [tasks, setTasks] = useState<string[]>([...DEFAULT_TASKS]);
+  // Finché l'utente non tocca le task, seguono il focus scelto.
+  const [tasksTouched, setTasksTouched] = useState(false);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
@@ -355,7 +357,8 @@ export default function OnboardingPage() {
       return '';
     }
     if (current.id === 'github') {
-      if (ghStatus !== 'connected') return 'Connetti il tuo account GitHub per proseguire.';
+      // Facoltativo: vuoto = si salta. Se scritto, va verificato con Connetti.
+      if (github.trim() && ghStatus !== 'connected') return 'Premi Connetti per verificare lo username, oppure lascia il campo vuoto.';
       return '';
     }
     if (current.id === 'situazione') {
@@ -367,7 +370,7 @@ export default function OnboardingPage() {
       return '';
     }
     if (current.id === 'task') {
-      if (hasStartups && taskCount === 0) return 'Aggiungi almeno una task iniziale.';
+      if (taskCount === 0) return 'Aggiungi almeno una task iniziale.';
       return '';
     }
     return '';
@@ -395,7 +398,7 @@ export default function OnboardingPage() {
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           name, handle, birth_date: birthDate,
-          locality, bio, github_username: github, avatar_url: avatarUrl,
+          locality, bio, github_username: ghStatus === 'connected' ? github : '', avatar_url: avatarUrl,
           situation, goals: focus, skills, startup_status: startupStatus,
           startups: filledStartups.map((s) => {
             const domain = extractDomain(s.domain) || '';
@@ -407,7 +410,7 @@ export default function OnboardingPage() {
             };
           }),
           goal_title: hasStartups ? (goalTitle.trim() || defaultGoalTitle(focus || 'product', primaryStartupName)) : '',
-          tasks: hasStartups ? cleanTasks(tasks) : [],
+          tasks: cleanTasks(tasks),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -429,7 +432,7 @@ export default function OnboardingPage() {
       if (ok) router.push('/room/planner');
       return;
     }
-    if (current.id === 'task' && hasStartups) {
+    if (current.id === 'task') {
       // "Inizia con queste N task": salva e porta alla pagina della streak.
       const ok = await save();
       if (ok) setStepIdx(visibleSteps.findIndex((s) => s.id === 'streak'));
@@ -650,7 +653,8 @@ export default function OnboardingPage() {
           {current.id === 'github' && (
             <div className={selectWrap}>
               <div>
-                <label className={label} htmlFor="ob-gh">Username GitHub</label>
+                <label className={label} htmlFor="ob-gh">Username GitHub (facoltativo)</label>
+                <p className="text-[11px] text-zinc-500 mb-2">I tuoi commit riempiono il grafico delle attività. Puoi collegarlo anche dopo dal profilo.</p>
                 <div className="flex gap-2">
                   <input
                     id="ob-gh"
@@ -762,7 +766,7 @@ export default function OnboardingPage() {
                 {FOCUSES.map((f) => (
                   <label key={f.id} className={`${cardBase} has-[:checked]:border-orange-500 has-[:checked]:bg-orange-500/10 border-zinc-800 bg-black`}>
                     <input type="radio" name="focus" value={f.id} checked={focus === f.id}
-                      onChange={() => setFocus(f.id)} className="sr-only" />
+                      onChange={() => { setFocus(f.id); if (!tasksTouched) setTasks([...TASKS_BY_FOCUS[f.id]]); }} className="sr-only" />
                     <span className="flex items-center gap-3">
                       <span aria-hidden className={`h-3.5 w-3.5 rounded-full border-2 shrink-0 ${focus === f.id ? 'border-orange-400 bg-orange-400' : 'border-zinc-700'}`} />
                       <span className="min-w-0">
@@ -777,41 +781,34 @@ export default function OnboardingPage() {
           )}
 
           {current.id === 'task' && (
-            hasStartups ? (
-              <div className={selectWrap}>
-                <p className="text-[11px] text-zinc-500">
-                  Sono già impostate tre task di esempio: modificale, toglicine o aggiungine altre. Parti subito, le rifinirai dopo.
-                </p>
+            <div className={selectWrap}>
+              <p className="text-[11px] text-zinc-500">
+                Le abbiamo preparate dal tuo focus: modificale, toglile o aggiungine altre. Completane una oggi e la streak si accende.
+              </p>
+              {hasStartups && (
                 <div>
                   <label className={label} htmlFor="ob-goal">Primo obiettivo</label>
                   <input id="ob-goal" className={input} value={goalTitle} onChange={(e) => setGoalTitle(e.target.value)} placeholder={goalHint} maxLength={200} />
                   <p className="mt-1 text-[10px] text-zinc-600">Default: {goalHint}</p>
                 </div>
-                <div>
-                  <span className={label}>Prime task (min 1, max {MAX_TASKS})</span>
-                  <div className="space-y-1.5">
-                    {tasks.map((t, i) => (
-                      <div key={i} className="flex gap-2">
-                        <input aria-label={`Task ${i + 1}`} className={input} value={t} onChange={(e) => setTasks((p) => p.map((x, j) => (j === i ? e.target.value : x)))} placeholder={`Task ${i + 1}...`} maxLength={200} />
-                        {tasks.length > 1 && (
-                          <button type="button" aria-label={`Rimuovi task ${i + 1}`} onClick={() => setTasks((p) => p.filter((_, j) => j !== i))} className="px-2.5 text-zinc-500 hover:text-red-400 font-bold">×</button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                  {tasks.length < MAX_TASKS && (
-                    <button type="button" onClick={() => setTasks((p) => [...p, ''])} className="mt-1.5 text-xs font-bold text-orange-400">+ Aggiungi task</button>
-                  )}
+              )}
+              <div>
+                <span className={label}>Prime task (min 1, max {MAX_TASKS})</span>
+                <div className="space-y-1.5">
+                  {tasks.map((t, i) => (
+                    <div key={i} className="flex gap-2">
+                      <input aria-label={`Task ${i + 1}`} className={input} value={t} onChange={(e) => { setTasksTouched(true); setTasks((p) => p.map((x, j) => (j === i ? e.target.value : x))); }} placeholder={`Task ${i + 1}...`} maxLength={200} />
+                      {tasks.length > 1 && (
+                        <button type="button" aria-label={`Rimuovi task ${i + 1}`} onClick={() => { setTasksTouched(true); setTasks((p) => p.filter((_, j) => j !== i)); }} className="px-2.5 text-zinc-500 hover:text-red-400 font-bold">×</button>
+                      )}
+                    </div>
+                  ))}
                 </div>
+                {tasks.length < MAX_TASKS && (
+                  <button type="button" onClick={() => { setTasksTouched(true); setTasks((p) => [...p, '']); }} className="mt-1.5 text-xs font-bold text-orange-400">+ Aggiungi task</button>
+                )}
               </div>
-            ) : (
-              <div className="rounded-xl border border-dashed border-zinc-800 p-6 text-center">
-                <p className="text-sm font-bold text-white">Nessuna startup, nessuna task.</p>
-                <p className="text-[11px] text-zinc-500 mt-1">
-                  Le task si agganciano a una startup: aggiungila dal portfolio quando vuoi e troverai già le impostazioni pronte.
-                </p>
-              </div>
-            )
+            </div>
           )}
 
           {current.id === 'streak' && (
@@ -862,7 +859,7 @@ export default function OnboardingPage() {
                 <ArrowLeft size={16} /> Indietro
               </button>
             )}
-            {current.id === 'task' && hasStartups ? (
+            {current.id === 'task' ? (
               <button type="submit" disabled={loading} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-colors disabled:opacity-60 rounded-xl flex items-center justify-center gap-2">
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <Check size={18} />}
                 {loading ? 'Creazione...' : `Inizia con queste ${taskCount} task`}
@@ -873,8 +870,8 @@ export default function OnboardingPage() {
                 {loading ? 'Creazione...' : 'Entra nella Room'}
               </button>
             ) : (
-              <button type="submit" disabled={current.id === 'github' && ghStatus !== 'connected'} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-colors rounded-xl flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
-                Continua <ArrowRight size={16} />
+              <button type="submit" className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-colors rounded-xl flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                {current.id === 'github' && !github.trim() ? 'Salta per ora' : 'Continua'} <ArrowRight size={16} />
               </button>
             )}
           </div>

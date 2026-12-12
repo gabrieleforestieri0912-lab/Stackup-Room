@@ -69,6 +69,43 @@ export const DEFAULT_TASKS = [
 
 export const MAX_TASKS = 5;
 
+/**
+ * Prime task proposte in base al focus: si parte da qualcosa di concreto e
+ * subito spuntabile, anche senza startup. L'utente le modifica liberamente.
+ */
+export const TASKS_BY_FOCUS: Record<FocusId, readonly string[]> = {
+  product: [
+    'Scegliere l\'unica funzione che la prima versione deve fare bene',
+    'Mettere online una pagina con la lista d\'attesa',
+    'Scrivere a 3 persone che hanno il problema',
+  ],
+  launch: [
+    'Preparare la pagina di lancio con prezzo e invito all\'azione',
+    'Elencare 20 posti dove annunciare il lancio',
+    'Chiedere un parere a 5 utenti dopo il lancio',
+  ],
+  growth: [
+    'Scegliere un solo canale da provare per 14 giorni',
+    'Pubblicare un contenuto utile per chi usa il prodotto',
+    'Capire da dove arrivano le iscrizioni',
+  ],
+  sales: [
+    'Fare la lista di 10 clienti ideali da contattare',
+    'Scrivere il messaggio del primo contatto',
+    'Chiedere a un utente di pagare la versione completa',
+  ],
+  scale: [
+    'Annotare i compiti che ripeti ogni settimana',
+    'Automatizzare quello che ti ruba più tempo',
+    'Scrivere la procedura di un compito da delegare',
+  ],
+  capital: [
+    'Mettere in una pagina i numeri chiave della startup',
+    'Preparare una presentazione di 10 slide',
+    'Trovare 10 investitori o bandi adatti',
+  ],
+};
+
 export function isStartupStatus(v: unknown): v is StartupStatusId {
   return typeof v === 'string' && (STARTUP_STATUSES as readonly { id: string }[]).some((s) => s.id === v);
 }

@@ -7,10 +7,10 @@ import ForumTab from './ForumTab';
 import RanksTab from './RanksTab';
 import NetworkTab from './NetworkTab';
 import EventsTab from './EventsTab';
-import Paywall, { type SubscriptionState, type PremiumSection } from './Paywall';
-import { PremiumPreview } from './PremiumPreviews';
+import JoinBar, { LockedPreview, type SubscriptionState, type PremiumSection } from './Paywall';
+import { PremiumPreview, ChatPreview } from './PremiumPreviews';
 import { roomAuthHeaders } from '@/lib/auth-token';
-import { MessageCircle, Headphones, Trophy, Globe, CalendarDays, Loader2 } from 'lucide-react';
+import { MessageCircle, Headphones, Trophy, Globe, CalendarDays, Loader2, Lock } from 'lucide-react';
 
 const TABS = [
   { id: 'chat', label: 'Chat', icon: MessageCircle },
@@ -32,6 +32,7 @@ function CommunityInner() {
   const lockedSection: PremiumSection = tab === 'chat' && sub === 'forum' ? 'forum' : (tab as PremiumSection);
   const [access, setAccess] = useState<SubscriptionState | null>(null);
   const [checking, setChecking] = useState(true);
+  const [joinOpen, setJoinOpen] = useState(false);
 
   const select = (id: TabId) => router.replace(`/room/community?tab=${id}`, { scroll: false });
   const selectSub = (s: 'live' | 'forum') => router.replace(`/room/community?tab=chat&sub=${s}`, { scroll: false });
@@ -103,9 +104,33 @@ function CommunityInner() {
             <p className="text-sm text-zinc-500 mt-1">Di solito bastano pochi secondi.</p>
           </div>
         ) : (
-          <Paywall state={access} onRetry={checkAccess} initialPlan={searchParams?.get('piano')} section={lockedSection}>
-            <PremiumPreview section={lockedSection} />
-          </Paywall>
+          // Blocco graduato: si vede cosa c'è dentro, si blocca l'identità o l'azione.
+          <div className="pb-32 lg:pb-24">
+            {lockedSection === 'chat' && (
+              <>
+                <LockedPreview caption="I founder della Room si scrivono qui ogni giorno">
+                  <ChatPreview />
+                </LockedPreview>
+                <button type="button" onClick={() => setJoinOpen(true)} aria-label="Abbonati per scrivere nella chat"
+                  className="mt-3 w-full h-12 flex items-center gap-2 px-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[15px] text-zinc-500 hover:text-zinc-300 transition-colors">
+                  <Lock size={15} aria-hidden /> Abbonati per scrivere in #generale
+                </button>
+              </>
+            )}
+            {lockedSection === 'forum' && (
+              <LockedPreview caption="Domande, lavori da mostrare e discussioni tra founder">
+                <PremiumPreview section="forum" />
+              </LockedPreview>
+            )}
+            {lockedSection === 'network' && (
+              <LockedPreview caption="Collaborazioni, offerte e richieste tra founder">
+                <PremiumPreview section="network" />
+              </LockedPreview>
+            )}
+            {lockedSection === 'ranks' && <RanksTab locked />}
+            {lockedSection === 'eventi' && <EventsTab locked onJoin={() => setJoinOpen(true)} />}
+            <JoinBar state={access} onRetry={checkAccess} initialPlan={searchParams?.get('piano')} open={joinOpen} onOpenChange={setJoinOpen} />
+          </div>
         )
       ) : (
         <>

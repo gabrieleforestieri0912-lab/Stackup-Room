@@ -52,6 +52,16 @@ export default function TodayPage() {
       const list: Startup[] = r.ok ? await r.json().then((d) => d.startups) : [];
       setStartups(list);
       if (list[0]) setSid(list[0].id);
+      else {
+        // Nessuna startup: le task "in arrivo" e il programma del giorno ci sono lo stesso.
+        const h = await roomAuthHeaders();
+        const [t, b] = await Promise.all([
+          fetch('/api/room/tasks?unassigned=1', { headers: h }).then((x) => x.json()).catch(() => ({})),
+          fetch(`/api/room/blocks?day=${today()}`, { headers: h }).then((x) => x.json()).catch(() => ({})),
+        ]);
+        setTasks(t.tasks || []);
+        setBlocks(b.blocks || []);
+      }
       const s = await fetch('/api/room/streak', { headers: await roomAuthHeaders() });
       if (s.ok) setStreak(await s.json());
       setLoading(false);
@@ -63,7 +73,7 @@ export default function TodayPage() {
     (async () => {
       const h = await roomAuthHeaders();
       const [t, b] = await Promise.all([
-        fetch(`/api/room/tasks?startup_id=${sid}`, { headers: h }).then((r) => r.json()),
+        fetch(`/api/room/tasks?startup_id=${sid}&include_unassigned=1`, { headers: h }).then((r) => r.json()),
         fetch(`/api/room/blocks?day=${today()}`, { headers: h }).then((r) => r.json()),
       ]);
       setTasks(t.tasks || []);
@@ -79,14 +89,6 @@ export default function TodayPage() {
   }, [sid]);
 
   if (loading) return <div className="flex justify-center py-20" role="status" aria-label="Caricamento"><Loader2 className="animate-spin text-room" /></div>;
-  if (startups.length === 0) {
-    return (
-      <div className="border border-dashed border-zinc-800 rounded-2xl p-10 text-center">
-        <p className="font-bold text-white">Crea prima una startup.</p>
-        <a href="/room/you?tab=startup" className="text-sm text-room font-bold">Vai alle startup →</a>
-      </div>
-    );
-  }
 
   const dismissNote = () => {
     setNoteOpen(false);
@@ -98,7 +100,7 @@ export default function TodayPage() {
     if (!newTask.trim()) return;
     const r = await fetch('/api/room/tasks', {
       method: 'POST', headers: { 'Content-Type': 'application/json', ...(await roomAuthHeaders()) },
-      body: JSON.stringify({ startup_id: sid, title: newTask }),
+      body: JSON.stringify({ startup_id: sid || null, title: newTask }),
     });
     if (r.ok) { const t = await r.json().then((d) => d.task); setTasks((p) => [...p, t]); setNewTask(''); }
   };
@@ -211,15 +213,22 @@ export default function TodayPage() {
               <p className="text-[11px] font-mono font-semibold text-teal-400">Standup quotidiano</p>
             </div>
             <p className="text-sm text-zinc-300 leading-relaxed">
-              Ieri, oggi, blocchi — tre note veloci, trasformate in una task list actionable per la giornata.
+              Tre righe: cosa hai chiuso, cosa fai oggi, cosa ti frena. Bastano due minuti.
             </p>
             <p className="text-xs text-zinc-500 mt-2 flex items-center gap-1.5">
-              <Lock size={12} aria-hidden /> Il feedback del Coach sulle tue note è una funzione per membri.
+              <Lock size={12} aria-hidden /> Il commento del coach sulle tue note è incluso nell&apos;abbonamento.
             </p>
+            {!sid ? (
+              <Link href="/room/you?tab=startup"
+                className="w-full mt-4 py-3.5 flex items-center justify-center bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] text-white font-medium rounded-xl transition-colors">
+                Aggiungi la tua startup per lo standup
+              </Link>
+            ) : (
             <button onClick={() => setStandupOpen(!standupOpen)}
               className="w-full mt-4 py-3.5 bg-teal-500 hover:bg-teal-400 text-black font-bold rounded-xl transition-colors">
               {standupOpen ? 'Chiudi standup' : standupSaved ? 'Modifica standup' : 'Inizia standup'}
             </button>
+            )}
             {standupOpen && (
               <form onSubmit={saveStandup} className="mt-4 space-y-2">
                 <textarea aria-label="Fatto" rows={2} className={ta} placeholder="Fatto ieri/oggi" value={standup.done} onChange={(e) => setStandup({ ...standup, done: e.target.value })} maxLength={2000} />

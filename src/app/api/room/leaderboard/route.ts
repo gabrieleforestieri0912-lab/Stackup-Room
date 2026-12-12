@@ -1,9 +1,10 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { requireSubscriber } from '@/lib/room/community';
+import { requireUser, unauthorized } from '@/lib/room/api';
+import { hasRoomAccess } from '@/lib/room/subscription';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
-import { rankFoundersByRevenue, rankPoints, rankRevenue, rankStreak, maskOwner, type Period } from '@/lib/room/leaderboard';
+import { rankFoundersByRevenue, rankPoints, rankRevenue, rankStreak, maskOwner, maskLeaderboardRows, type Period } from '@/lib/room/leaderboard';
 import { computeStreak } from '@/lib/room/streak';
 
 export const runtime = 'nodejs';
@@ -19,9 +20,14 @@ function cutoff(period: Period): string | null {
 // e dichiarata distinte; streak: ship consecutivi o giorni shippati nel periodo.
 // Rispetta anonymous_mode (maschera) e show_revenue=false (esclusa da revenue).
 export async function GET(req: NextRequest) {
-  // Classifiche riservate agli abbonati (prima erano pubbliche, anche senza login).
-  const { error } = await requireSubscriber(req);
-  if (error) return error;
+  // Serve il login. Chi è abbonato vede tutto; chi non lo è vede le cifre vere
+  // ma senza identità (nomi e startup mascherati QUI, non solo sfocati nel
+  // browser): l'anteprima invoglia senza esporre i membri.
+  const { user } = await requireUser(req);
+  if (!user) return unauthorized();
+  const access = await hasRoomAccess(user);
+  const out = (type: string, period: string, rows: Array<Record<string, unknown>>) =>
+    NextResponse.json({ type, period, locked: !access, rows: access ? rows : maskLeaderboardRows(rows) });
   const rl = await rateLimit(rateLimitKey(req, 'leaderboard'), 30, 60_000);
   if (!rl.allowed) {
     return NextResponse.json({ message: `Troppe richieste. Riprova tra ${rl.retryAfter} secondi.` }, { status: 429 });
@@ -71,7 +77,7 @@ export async function GET(req: NextRequest) {
     }));
     // Compat: mantieni anche rankRevenue per eventuali consumer legacy
     void rankRevenue;
-    return NextResponse.json({ type, period, rows });
+    return out(type, period, rows);
   }
 
   // Classifica per punti: 4 criteri (streak, ricavi, contributi GitHub, app rilasciate).
@@ -162,7 +168,7 @@ export async function GET(req: NextRequest) {
       contributions_week: contribWeek.get(r.user_id) || 0,
     }));
 
-    return NextResponse.json({ type, period, rows });
+    return out(type, period, rows);
   }
 
   // Streak
@@ -178,5 +184,5 @@ export async function GET(req: NextRequest) {
     perUser.get(s.user_id)!.push(s.day);
   }
   const rows = rankStreak(perUser, period).map((r) => ({ rank: r.rank, owner: label(r.user_id), value: r.value, todayDone: r.todayDone }));
-  return NextResponse.json({ type, period, rows });
+  return out(type, period, rows);
 }

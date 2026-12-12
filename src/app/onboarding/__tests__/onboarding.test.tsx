@@ -2,6 +2,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
 import OnboardingPage from '../page';
+import { TASKS_BY_FOCUS } from '@/lib/room/onboarding';
 
 const push = vi.fn();
 vi.mock('next/navigation', () => ({
@@ -110,8 +111,8 @@ describe('onboarding — flusso completo', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
 
     // 3. GitHub
-    await waitFor(() => expect(screen.getByLabelText('Username GitHub')).toBeTruthy());
-    fireEvent.change(screen.getByLabelText('Username GitHub'), { target: { value: 'octocat' } });
+    await waitFor(() => expect(screen.getByLabelText(/Username GitHub/)).toBeTruthy());
+    fireEvent.change(screen.getByLabelText(/Username GitHub/), { target: { value: 'octocat' } });
     fireEvent.click(screen.getByRole('button', { name: /Connetti/ }));
     await waitFor(() => expect(screen.getByText('Connesso')).toBeTruthy());
     fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
@@ -133,9 +134,10 @@ describe('onboarding — flusso completo', () => {
 
     // 6. Prime task già impostate + bottone con il numero
     await waitFor(() => expect(screen.getByText(/Step 6 di/)).toBeTruthy());
-    expect((screen.getByLabelText('Task 1') as HTMLInputElement).value).toBe('Definire il problema e la promessa in una frase');
-    expect((screen.getByLabelText('Task 2') as HTMLInputElement).value).toBe('Preparare il lancio: dominio, email e pagina di attrazione');
-    expect((screen.getByLabelText('Task 3') as HTMLInputElement).value).toBe('Parlare con 5 utenti potenziali e annotare le obiezioni');
+    // le task seguono il focus scelto (Crescere)
+    TASKS_BY_FOCUS.growth.forEach((t, i) => {
+      expect((screen.getByLabelText(`Task ${i + 1}`) as HTMLInputElement).value).toBe(t);
+    });
     const cta = screen.getByRole('button', { name: /Inizia con queste 3 task/ });
     expect(cta).toBeTruthy();
 
@@ -173,7 +175,7 @@ describe('onboarding — flusso completo', () => {
     expect(onboardingCalls).toBe(1);
   });
 
-  it('senza startup la pagina delle task avvisa e il bottone è "Entra nella Room"', async () => {
+  it('senza startup e senza GitHub: le prime task ci sono lo stesso', async () => {
     render(<OnboardingPage />);
     await waitFor(() => expect(screen.getByText(/Step 1 di/)).toBeTruthy());
 
@@ -183,12 +185,9 @@ describe('onboarding — flusso completo', () => {
     await waitFor(() => expect(screen.getByLabelText('Dominio')).toBeTruthy());
     fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
 
-    // GitHub
-    await waitFor(() => expect(screen.getByLabelText('Username GitHub')).toBeTruthy());
-    fireEvent.change(screen.getByLabelText('Username GitHub'), { target: { value: 'octocat' } });
-    fireEvent.click(screen.getByRole('button', { name: /Connetti/ }));
-    await waitFor(() => expect(screen.getByText('Connesso')).toBeTruthy());
-    fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
+    // GitHub facoltativo: campo vuoto = "Salta per ora"
+    await waitFor(() => expect(screen.getByLabelText(/Username GitHub/)).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: /Salta per ora/ }));
 
     // Situazione
     await waitFor(() => expect(screen.getByText(/Dove sei con la startup/)).toBeTruthy());
@@ -199,15 +198,30 @@ describe('onboarding — flusso completo', () => {
     fireEvent.click(screen.getByLabelText(/Vendere/));
     fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
 
-    // Task: pagina informativa, nessun bottone "Inizia con queste N task"
-    await waitFor(() => expect(screen.getByText(/Nessuna startup, nessuna task/)).toBeTruthy());
-    expect(screen.queryByRole('button', { name: /Inizia con queste/ })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
+    // Prime task generate dal focus, senza campo obiettivo (non c'è startup)
+    await waitFor(() => expect(screen.getByText(/Step 6 di/)).toBeTruthy());
+    expect((screen.getByLabelText('Task 1') as HTMLInputElement).value).toBe(TASKS_BY_FOCUS.sales[0]);
+    expect(screen.queryByLabelText('Primo obiettivo')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Inizia con queste 3 task/ }));
 
-    // Streak: ultima pagina, il bottone entra nella Room e salva
+    // Streak, poi dentro la Room
     await waitFor(() => expect(screen.getByText(/La tua streak parte oggi/)).toBeTruthy());
     fireEvent.click(screen.getByRole('button', { name: /Entra nella Room/ }));
     await waitFor(() => expect(push).toHaveBeenCalledWith('/room/planner'));
-    expect(onboardingBody).toMatchObject({ goals: 'sales' });
+    expect(onboardingBody).toMatchObject({ goals: 'sales', github_username: '', goal_title: '', startups: [] });
+    expect((onboardingBody as { tasks: string[] }).tasks).toEqual([...TASKS_BY_FOCUS.sales]);
+    expect(onboardingCalls).toBe(1);
+  });
+
+  it('GitHub scritto ma non verificato: chiede di premere Connetti', async () => {
+    render(<OnboardingPage />);
+    await waitFor(() => expect(screen.getByText(/Step 1 di/)).toBeTruthy());
+    await fillProfile();
+    await waitFor(() => expect(screen.getByLabelText('Dominio')).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
+    await waitFor(() => expect(screen.getByLabelText(/Username GitHub/)).toBeTruthy());
+    fireEvent.change(screen.getByLabelText(/Username GitHub/), { target: { value: 'octocat' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Continua/ }));
+    await waitFor(() => expect(screen.getByText(/Premi Connetti per verificare/)).toBeTruthy());
   });
 });

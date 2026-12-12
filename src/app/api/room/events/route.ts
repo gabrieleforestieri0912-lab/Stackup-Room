@@ -1,7 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { unauthorized } from '@/lib/room/api';
+import { requireUser, unauthorized } from '@/lib/room/api';
+import { hasRoomAccess } from '@/lib/room/subscription';
 import { requireSubscriber, authorsFor, blockedIds, displayName, notify } from '@/lib/room/community';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 import { isAdminEmail } from '@/lib/room/admin';
@@ -9,10 +10,13 @@ import { isValidUrlOrEmpty } from '@/lib/room/validation';
 
 export const runtime = 'nodejs';
 
+// Il calendario si vede anche senza abbonamento (fa venire voglia di esserci):
+// a chi non è abbonato mancano link della call e autore, e RSVP/creazione
+// restano riservati (POST/PUT/DELETE usano requireSubscriber).
 export async function GET(req: NextRequest) {
-  const { error, user } = await requireSubscriber(req);
-  if (error) return error;
+  const { user } = await requireUser(req);
   if (!user) return unauthorized();
+  const access = await hasRoomAccess(user);
   const { data } = await supabaseAdmin.from('events').select('*').gte('starts_at', new Date().toISOString()).order('starts_at').limit(50);
   const blocked = await blockedIds(user.id);
   const visible = (data || []).filter((e: { user_id: string }) => !blocked.has(e.user_id));
@@ -31,11 +35,15 @@ export async function GET(req: NextRequest) {
     events: visible.map((e: Record<string, unknown>) => {
       // `user_id` non viene esposto (cfr. anonymous_mode).
       const { user_id: _userId, ...rest } = e;
+      if (!access) {
+        return { ...rest, link: null, author: 'Founder della Room', mine: false, rsvps: counts[e.id as string] || 0, attending: false };
+      }
       return {
         ...rest, author: displayName(authors[e.user_id as string]), mine: e.user_id === user.id,
         rsvps: counts[e.id as string] || 0, attending: mine.has(e.id as string),
       };
     }),
+    locked: !access,
   });
 }
 

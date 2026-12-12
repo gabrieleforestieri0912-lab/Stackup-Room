@@ -19,13 +19,15 @@ export async function buildContext(userId: string): Promise<string> {
   let tasks: Array<Record<string, unknown>> = [];
   let goals: Array<Record<string, unknown>> = [];
   let standups: Array<Record<string, unknown>> = [];
+  // Task aperte dell'utente: delle sue startup attive e quelle senza startup.
+  const taskQuery = supabaseAdmin.from('tasks').select('startup_id,title,priority,status,due_date').eq('user_id', userId).neq('status', 'done').order('created_at').limit(50);
+  const { data: tData } = sids.length > 0
+    ? await taskQuery.or(`startup_id.is.null,startup_id.in.(${sids.join(',')})`)
+    : await taskQuery.is('startup_id', null);
+  tasks = tData || [];
   if (sids.length > 0) {
-    const [t, g] = await Promise.all([
-      supabaseAdmin.from('tasks').select('startup_id,title,priority,status,due_date').eq('user_id', userId).in('startup_id', sids).neq('status', 'done').order('created_at').limit(50),
-      supabaseAdmin.from('goals').select('startup_id,title,status,proof_note').eq('user_id', userId).in('startup_id', sids).eq('status', 'open').limit(30),
-    ]);
-    tasks = t.data || [];
-    goals = g.data || [];
+    const { data: gData } = await supabaseAdmin.from('goals').select('startup_id,title,status,proof_note').eq('user_id', userId).in('startup_id', sids).eq('status', 'open').limit(30);
+    goals = gData || [];
     const today = new Date().toISOString().slice(0, 10);
     const { data: su } = await supabaseAdmin.from('standups').select('startup_id,done,todo,blockers').eq('user_id', userId).in('startup_id', sids).eq('day', today);
     standups = su || [];
@@ -40,7 +42,7 @@ export async function buildContext(userId: string): Promise<string> {
     ...((startups || []).map((s: { name: string; stage: string; tagline: string | null; revenue_self_cents: number | null }) =>
       `  - ${s.name} [${s.stage}]${s.tagline ? `: ${s.tagline}` : ''}${s.revenue_self_cents != null ? ` (dichiarati €${(s.revenue_self_cents / 100).toLocaleString('it-IT')}/mese)` : ''}`)),
     `Task aperti (${tasks.length}):`,
-    ...tasks.map((t) => `  - [${t.startup_id ? nameOf(t.startup_id as string) : '?'}] ${t.title} (priorità ${t.priority}${t.due_date ? `, scade ${t.due_date}` : ''})`),
+    ...tasks.map((t) => `  - [${t.startup_id ? nameOf(t.startup_id as string) : 'senza startup'}] ${t.title} (priorità ${t.priority}${t.due_date ? `, scade ${t.due_date}` : ''})`),
     `Standup di oggi:`,
     ...(standups.length > 0
       ? standups.map((s) => `  - [${nameOf(s.startup_id as string)}] fatto: ${s.done || '—'} | da fare: ${s.todo || '—'} | blocchi: ${s.blockers || '—'}`)

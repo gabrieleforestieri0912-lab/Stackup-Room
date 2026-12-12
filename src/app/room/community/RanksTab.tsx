@@ -3,6 +3,7 @@
 import StreakFlame from '../StreakFlame';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { roomAuthHeaders } from '@/lib/auth-token';
 import { splitPodium } from '@/lib/room/leaderboard';
 import { Coins, GitBranch, Loader2, Rocket, Trophy } from 'lucide-react';
 
@@ -56,7 +57,9 @@ function StatChips({ r }: { r: PointRow }) {
   );
 }
 
-export default function RanksTab() {
+export default function RanksTab({ locked = false }: { locked?: boolean }) {
+  // Chi non è abbonato riceve righe senza identità: la sfocatura è solo estetica.
+  const who = locked ? 'blur-[5px] select-none' : '';
   const { user } = useAuth();
   const [view, setView] = useState<'revenue' | 'points'>('revenue');
   const [rows, setRows] = useState<Row[]>([]);
@@ -66,9 +69,10 @@ export default function RanksTab() {
   useEffect(() => {
     (async () => {
       setLoading(true);
+      const h = await roomAuthHeaders();
       const [rev, pts] = await Promise.all([
-        fetch('/api/room/leaderboard?type=revenue&period=all').then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] })),
-        fetch('/api/room/leaderboard?type=points&period=all').then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] })),
+        fetch('/api/room/leaderboard?type=revenue&period=all', { headers: h }).then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] })),
+        fetch('/api/room/leaderboard?type=points&period=all', { headers: h }).then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] })),
       ]);
       setRows(rev.rows || []);
       setPointRows(pts.rows || []);
@@ -152,7 +156,7 @@ export default function RanksTab() {
                       <li key={r.rank} className={`min-w-0 border rounded-2xl p-3 text-center ${m.ring} ${mine ? 'ring-1 ring-room/60' : ''} ${r.rank === 1 ? 'pb-5' : ''}`}>
                         <span className={`block text-2xl font-semibold ${m.color}`}>{m.label}</span>
                         <p className="mt-1 text-[13px] font-bold text-white truncate">
-                          {r.owner} {mine && <span className="text-room">(tu)</span>}
+                          <span className={who}>{r.owner}</span> {mine && <span className="text-room">(tu)</span>}
                         </p>
                         <p className="text-[11px] text-zinc-500 truncate">{subtitle(r)}</p>
                         <p className="mt-2 text-base font-semibold text-white whitespace-nowrap">
@@ -178,7 +182,7 @@ export default function RanksTab() {
                     <li key={`${r.rank}-${r.owner}`} className={`flex items-center gap-3 border rounded-2xl p-4 ${isMine(r.owner) ? 'border-room/60 bg-room/5' : 'border-zinc-800 bg-black'}`}>
                       <span className="font-mono font-semibold text-zinc-500 w-8">#{r.rank}</span>
                       <div className="flex-1 min-w-0">
-                        <p className="font-bold text-sm text-white truncate">{r.owner} {isMine(r.owner) && <span className="text-room">(tu)</span>}</p>
+                        <p className="font-bold text-sm text-white truncate"><span className={who}>{r.owner}</span> {isMine(r.owner) && <span className="text-room">(tu)</span>}</p>
                         <p className="text-xs text-zinc-500 truncate">
                           {subtitle(r)}
                           {r.startups && r.startups.length > 1 ? ` · ${r.startups.length} startup` : ''}
@@ -214,7 +218,7 @@ export default function RanksTab() {
                     <li key={r.rank} className={`min-w-0 border rounded-2xl p-3 text-center ${m.ring} ${mine ? 'ring-1 ring-room/60' : ''} ${r.rank === 1 ? 'pb-5' : ''}`}>
                       <span className={`block text-2xl font-semibold ${m.color}`}>{m.label}</span>
                       <p className="mt-1 text-[13px] font-bold text-white truncate">
-                        {r.owner} {mine && <span className="text-room">(tu)</span>}
+                        <span className={who}>{r.owner}</span> {mine && <span className="text-room">(tu)</span>}
                       </p>
                       <p className="mt-1 text-lg font-semibold text-white">{r.total} <span className="text-[10px] font-bold text-zinc-500">punti</span></p>
                       <div className="mt-2 flex justify-center"><StatChips r={r} /></div>
@@ -235,7 +239,7 @@ export default function RanksTab() {
                   <li key={`${r.rank}-${r.owner}`} className={`flex items-start gap-3 border rounded-2xl p-4 ${isMine(r.owner) ? 'border-room/60 bg-room/5' : 'border-zinc-800 bg-black'}`}>
                     <span className="font-mono font-semibold text-zinc-500 w-8 shrink-0 pt-0.5">#{r.rank}</span>
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-sm text-white truncate">{r.owner} {isMine(r.owner) && <span className="text-room">(tu)</span>}</p>
+                      <p className="font-bold text-sm text-white truncate"><span className={who}>{r.owner}</span> {isMine(r.owner) && <span className="text-room">(tu)</span>}</p>
                       <div className="mt-1"><StatChips r={r} /></div>
                     </div>
                     <p className="text-sm font-semibold text-white whitespace-nowrap shrink-0">

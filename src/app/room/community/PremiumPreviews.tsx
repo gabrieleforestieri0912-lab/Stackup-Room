@@ -2,6 +2,9 @@ import { Hash } from 'lucide-react';
 import { avatarGradient } from '@/lib/avatar';
 import type { PremiumSection } from './Paywall';
 
+// Le classifiche non sono qui: per chi non è abbonato usano dati veri con
+// identità mascherate dal server (vedi maskLeaderboardRows).
+
 // Anteprime d'ESEMPIO mostrate sotto la patina sfocata a chi non è abbonato.
 // Mai dati reali: la sfocatura è solo CSS. Riprendono la forma delle sezioni
 // vere così si capisce cosa c'è dentro.
@@ -19,9 +22,9 @@ const CHAT = [
   { who: '@ale', when: 'Oggi alle 11:02', text: 'Qualcuno ha provato a vendere su LinkedIn con contenuti tecnici?' },
 ];
 
-function ChatPreview() {
+export function ChatPreview() {
   return (
-    <div className="h-[calc(100dvh-300px)] min-h-[520px] rounded-2xl border border-white/[0.07] bg-[#0b0d12]/90 overflow-hidden">
+    <div className="h-[calc(100dvh-360px)] min-h-[440px] rounded-2xl border border-white/[0.07] bg-[#0b0d12]/90 overflow-hidden">
       <div className="flex items-center gap-2 h-12 px-4 border-b border-white/[0.06]">
         <Hash size={18} className="text-zinc-500" />
         <span className="text-[15px] font-semibold text-white">generale</span>
@@ -39,36 +42,6 @@ function ChatPreview() {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-const RANKS = [
-  { who: '@giulia', value: '€4.820', sub: 'Invoicely, Formbox' },
-  { who: '@marco', value: '€3.150', sub: 'ShipLog' },
-  { who: '@sara', value: '€2.410', sub: 'Menù Digitale' },
-  { who: '@luca', value: '€1.290', sub: 'Pinboard AI' },
-  { who: '@ale', value: '€860', sub: 'Studio Planner' },
-  { who: '@marta', value: '€540', sub: 'Lettere' },
-];
-
-function RanksPreview() {
-  return (
-    <div className="space-y-2">
-      <p className="text-lg font-semibold text-white mb-3">Chi ha guadagnato di più</p>
-      {RANKS.map((r, i) => (
-        <div key={r.who} className={`flex items-center gap-4 rounded-2xl border px-4 py-3 ${
-          i === 0 ? 'border-gold/50 bg-gold/5' : i === 1 ? 'border-zinc-500/50 bg-zinc-500/5' : i === 2 ? 'border-[#CD7F32]/50 bg-[#CD7F32]/5' : 'border-white/[0.07] bg-[#0b0d12]/90'
-        }`}>
-          <span className="w-8 font-mono text-zinc-400">{i + 1}º</span>
-          <Dot seed={r.who} size={32} />
-          <span className="flex-1 min-w-0">
-            <span className="block text-[14px] font-medium text-white">{r.who}</span>
-            <span className="block text-[12px] text-zinc-500">{r.sub}</span>
-          </span>
-          <span className="font-mono text-[15px] text-white tabular-nums">{r.value}</span>
-        </div>
-      ))}
     </div>
   );
 }
@@ -111,7 +84,6 @@ const EVENTS = [
 
 export function PremiumPreview({ section }: { section: PremiumSection }) {
   if (section === 'chat') return <ChatPreview />;
-  if (section === 'ranks') return <RanksPreview />;
   if (section === 'network') return <ListPreview items={NETWORK} action="Pubblica in bacheca" />;
   if (section === 'eventi') return <ListPreview items={EVENTS} action="Crea evento" />;
   return <ListPreview items={FORUM} action="Pubblica" />;

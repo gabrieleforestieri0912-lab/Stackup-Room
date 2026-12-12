@@ -35,9 +35,9 @@ export async function POST(req: NextRequest) {
   const bio = cleanStr(body.bio, 500);
   if (!locality) return NextResponse.json({ message: 'Località richiesta' }, { status: 400 });
   if (!bio) return NextResponse.json({ message: 'Bio richiesta' }, { status: 400 });
+  // GitHub è facoltativo: si può collegare dopo dal profilo.
   const github = cleanStr(body.github_username, 39);
-  if (!github) return NextResponse.json({ message: 'Username GitHub richiesto' }, { status: 400 });
-  if (!/^[a-zA-Z0-9-]{1,39}$/.test(github)) return NextResponse.json({ message: 'Username GitHub non valido' }, { status: 400 });
+  if (github && !/^[a-zA-Z0-9-]{1,39}$/.test(github)) return NextResponse.json({ message: 'Username GitHub non valido' }, { status: 400 });
   const avatarUrl = cleanStr(body.avatar_url, 1000);
   if (avatarUrl && !isValidUrlOrEmpty(avatarUrl)) return NextResponse.json({ message: 'Avatar non valido' }, { status: 400 });
 
@@ -63,8 +63,8 @@ export async function POST(req: NextRequest) {
   const goal = cleanStr(body.goal_title, 200);
   const rawTasks = Array.isArray(body.tasks) ? body.tasks : [];
   const taskTitles = rawTasks.filter((t): t is string => typeof t === 'string').map((t) => t.trim().slice(0, 200)).filter(Boolean).slice(0, 5);
+  // Le prime task esistono anche senza startup e senza obiettivo.
   if (goal && taskTitles.length === 0) return NextResponse.json({ message: 'Aggiungi almeno una task iniziale' }, { status: 400 });
-  if (!goal && taskTitles.length > 0) return NextResponse.json({ message: 'Definisci il primo obiettivo' }, { status: 400 });
 
   const { data: conflict } = await supabaseAdmin.from('profiles').select('id').eq('handle', handle).neq('id', authUser.id).maybeSingle();
   if (conflict) return NextResponse.json({ message: 'Handle già in uso' }, { status: 409 });
@@ -90,10 +90,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'Profilo salvato, ma le startup non sono state create. Aggiungile dal portfolio.', profile }, { status: 207 });
   }
 
-  // Obiettivo e task si agganciano alla prima startup creata.
-  if (goal && created.length > 0) {
-    await supabaseAdmin.from('goals').insert({ user_id: authUser.id, startup_id: created[0].id, title: goal });
-    await supabaseAdmin.from('tasks').insert(taskTitles.map((title) => ({ user_id: authUser.id, startup_id: created[0].id, title })));
+  // L'obiettivo si aggancia alla prima startup; le task anche, se c'è,
+  // altrimenti restano senza startup e "Oggi" parte comunque pieno.
+  const firstStartupId = created[0]?.id ?? null;
+  if (goal && firstStartupId) {
+    await supabaseAdmin.from('goals').insert({ user_id: authUser.id, startup_id: firstStartupId, title: goal });
+  }
+  if (taskTitles.length > 0) {
+    await supabaseAdmin.from('tasks').insert(taskTitles.map((title) => ({ user_id: authUser.id, startup_id: firstStartupId, title })));
   }
 
   return NextResponse.json({ profile, startup_ids: created.map((c) => c.id) });
