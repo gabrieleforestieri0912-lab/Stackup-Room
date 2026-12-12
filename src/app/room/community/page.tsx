@@ -7,7 +7,8 @@ import ForumTab from './ForumTab';
 import RanksTab from './RanksTab';
 import NetworkTab from './NetworkTab';
 import EventsTab from './EventsTab';
-import Paywall, { type SubscriptionState } from './Paywall';
+import Paywall, { type SubscriptionState, type PremiumSection } from './Paywall';
+import { PremiumPreview } from './PremiumPreviews';
 import { roomAuthHeaders } from '@/lib/auth-token';
 import { MessageCircle, Headphones, Trophy, Globe, CalendarDays, Loader2 } from 'lucide-react';
 
@@ -28,6 +29,7 @@ function CommunityInner() {
   const tab: TabId = TABS.some((t) => t.id === raw) ? (raw as TabId) : 'chat';
   const sub = searchParams?.get('sub') === 'forum' ? 'forum' : 'live';
   const justPaid = searchParams?.get('abbonamento') === 'ok';
+  const lockedSection: PremiumSection = tab === 'chat' && sub === 'forum' ? 'forum' : (tab as PremiumSection);
   const [access, setAccess] = useState<SubscriptionState | null>(null);
   const [checking, setChecking] = useState(true);
 
@@ -101,7 +103,9 @@ function CommunityInner() {
             <p className="text-sm text-zinc-500 mt-1">Di solito bastano pochi secondi.</p>
           </div>
         ) : (
-          <Paywall state={access} onRetry={checkAccess} initialPlan={searchParams?.get('piano')} />
+          <Paywall state={access} onRetry={checkAccess} initialPlan={searchParams?.get('piano')} section={lockedSection}>
+            <PremiumPreview section={lockedSection} />
+          </Paywall>
         )
       ) : (
         <>

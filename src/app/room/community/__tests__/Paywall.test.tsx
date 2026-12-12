@@ -40,3 +40,30 @@ describe('Paywall con più piani', () => {
     expect(body).toEqual({ plan: '3mesi' });
   });
 });
+
+describe('patina sfocata sui contenuti premium', () => {
+  it("l'anteprima è sfocata, non interattiva e fuori dall'albero accessibile", () => {
+    render(
+      <Paywall state={{ active: false, available: true, status: null, can_manage: false }} onRetry={() => undefined} section="ranks">
+        <button>Contenuto premium</button>
+      </Paywall>,
+    );
+    const preview = screen.getByText('Contenuto premium').parentElement!;
+    expect(preview.getAttribute('aria-hidden')).toBe('true');
+    expect(preview.hasAttribute('inert')).toBe(true);
+    expect(preview.className).toMatch(/blur-/);
+    expect(screen.queryByRole('button', { name: 'Contenuto premium' })).toBeNull();
+    expect(screen.getByText("Anteprima d'esempio")).toBeTruthy();
+  });
+
+  it('il testo della card cambia con la sezione', () => {
+    render(<Paywall state={{ active: false, available: false, status: null, can_manage: false }} onRetry={() => undefined} section="eventi" />);
+    expect(screen.getByRole('heading', { name: 'Gli eventi sono per gli abbonati' })).toBeTruthy();
+  });
+
+  it('pagamento fallito: invita ad aggiornare il metodo di pagamento', () => {
+    render(<Paywall state={{ active: false, available: true, status: 'past_due', can_manage: true }} onRetry={() => undefined} section="chat" />);
+    expect(screen.getByRole('heading', { name: 'Pagamento non riuscito' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Aggiorna il pagamento' })).toBeTruthy();
+  });
+});
