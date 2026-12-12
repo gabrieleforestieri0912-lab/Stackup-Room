@@ -1,5 +1,6 @@
 'use client';
 
+import StreakFlame from './StreakFlame';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -73,8 +74,8 @@ export default function RoomHome() {
       {/* Momentum giornaliero — stile startup room: streak + azione di oggi */}
       <RoomCard className="mb-6 border-room/25 bg-gradient-to-br from-room/10 via-transparent to-transparent">
         <div className="flex flex-wrap items-center gap-4">
-          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${todayDone ? 'bg-room text-[#0B0D12]' : 'bg-zinc-900 text-zinc-500'}`}>
-            <Flame size={22} />
+          <div className="w-12 h-14 flex items-end justify-center shrink-0">
+            <StreakFlame size={40} lit={Boolean(todayDone || (streak?.current ?? 0) > 0)} title={todayDone ? 'Streak accesa oggi' : 'Streak da accendere'} />
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-semibold text-white">

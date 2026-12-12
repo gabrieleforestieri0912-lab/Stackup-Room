@@ -1,8 +1,9 @@
 'use client';
 
+import StreakFlame from '../StreakFlame';
 import { useEffect, useState, FormEvent } from 'react';
 import { roomAuthHeaders } from '@/lib/auth-token';
-import { Loader2, Plus, Trash2, Flame, Check, Sparkles } from 'lucide-react';
+import { Loader2, Plus, Trash2, Check, Sparkles } from 'lucide-react';
 import { roomInput as input } from '../ui';
 
 type Startup = { id: string; name: string };
@@ -270,8 +271,8 @@ export default function MyPlanPage() {
       {/* Streak */}
       {streak && (
         <div className={`${section} flex items-center gap-4`} role="status" aria-label="Streak">
-          <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${streak.todayDone ? 'bg-ember text-[#0B0D12]' : 'bg-zinc-900 text-zinc-500'}`}>
-            <Flame size={22} />
+          <div className="w-11 h-12 flex items-end justify-center shrink-0">
+            <StreakFlame size={32} lit={streak.todayDone || streak.current > 0} title={streak.todayDone ? 'Streak accesa oggi' : 'Streak da accendere'} />
           </div>
           <div className="flex-1">
             <p className="font-semibold text-white">{streak.current} giorni di fila {streak.todayDone ? '· oggi fatto ✓' : '· oggi da fare'}</p>

@@ -52,6 +52,8 @@ export default function RoomSettingsPage() {
   const [ready, setReady] = useState(false);
   const [snd, setSnd] = useState<Snd>(SND_DEFAULT);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [sub, setSub] = useState<{ active: boolean; admin: boolean; status: string | null; current_period_end: string | null; cancel_at_period_end: boolean; can_manage: boolean } | null>(null);
+  const [portalBusy, setPortalBusy] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -60,6 +62,9 @@ export default function RoomSettingsPage() {
         const p = await fetch('/api/room/profile', { headers: { Authorization: `Bearer ${token}` } })
           .then((r) => r.json()).catch(() => ({}));
         if (p.profile) setProfile(p.profile);
+        const s = await fetch('/api/room/subscription', { headers: { Authorization: `Bearer ${token}` } })
+          .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        setSub(s);
       }
       try {
         const raw = localStorage.getItem(SND_KEY);
@@ -69,6 +74,25 @@ export default function RoomSettingsPage() {
       setReady(true);
     })();
   }, []);
+
+  const openPortal = async () => {
+    setPortalBusy(true);
+    try {
+      const token = await getAccessToken();
+      const r = await fetch('/api/room/subscription/portal', { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.url) window.location.assign(d.url);
+    } finally {
+      setPortalBusy(false);
+    }
+  };
+
+  const planLabel = !sub ? 'Piano gratuito'
+    : sub.admin ? 'Accesso admin'
+    : sub.active ? (sub.cancel_at_period_end && sub.current_period_end
+      ? `Abbonato fino al ${new Date(sub.current_period_end).toLocaleDateString('it-IT')}`
+      : 'Abbonato alla Room')
+    : sub.status === 'past_due' ? 'Pagamento non riuscito' : 'Piano gratuito';
 
   const saveSnd = (next: Snd) => {
     setSnd(next);
@@ -125,8 +149,18 @@ export default function RoomSettingsPage() {
           <span className="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center text-zinc-400 shrink-0"><Rocket size={18} strokeWidth={1.75} /></span>
           <span className="flex-1 min-w-0">
             <span className="block font-bold text-[15px] text-white truncate">{name}</span>
-            <span className="block text-[13px] text-zinc-500">Piano gratuito</span>
+            <span className="block text-[13px] text-zinc-500">{planLabel}</span>
           </span>
+          {sub?.can_manage ? (
+            <button onClick={openPortal} disabled={portalBusy}
+              className="h-9 px-3 rounded-lg bg-white/[0.04] border border-white/10 text-[13px] font-medium text-zinc-200 hover:bg-white/[0.07] transition-colors disabled:opacity-60">
+              {portalBusy ? 'Apertura…' : 'Gestisci abbonamento'}
+            </button>
+          ) : !sub?.active ? (
+            <Link href="/room/community" className="h-9 px-3 inline-flex items-center rounded-lg bg-room text-[#0B0D12] text-[13px] font-semibold hover:bg-room-bright transition-colors">
+              Abbonati
+            </Link>
+          ) : null}
         </div>
         {email && <Row icon={<Mail size={17} className="text-zinc-400" />} title={email} desc="Email dell'account" />}
         <div className="flex justify-center pt-2 pb-1">

@@ -1,9 +1,10 @@
 'use client';
 
+import StreakFlame from '../StreakFlame';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { splitPodium } from '@/lib/room/leaderboard';
-import { Coins, Flame, GitBranch, Loader2, Rocket, Trophy } from 'lucide-react';
+import { Coins, GitBranch, Loader2, Rocket, Trophy } from 'lucide-react';
 
 type Row = {
   rank: number; owner: string;
@@ -33,7 +34,7 @@ function StatChips({ r }: { r: PointRow }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-400">
       <span className="inline-flex items-center gap-1" title="Streak attuale">
-        <Flame size={12} className="text-ember" /> {r.streak}
+        <StreakFlame size={11} lit={r.streak > 0} /> {r.streak}
         <span className="text-zinc-600">giorni</span>
       </span>
       {r.mrr_shared && (

@@ -28,3 +28,17 @@ export function isAdult16(birthDate: string): boolean {
   const min = new Date(now.getFullYear() - 16, now.getMonth(), now.getDate());
   return d <= min;
 }
+
+/**
+ * GIF in chat: solo https da Tenor (il fornitore di /api/room/gifs). Un URL
+ * qualunque diventerebbe un pixel di tracciamento sull'IP di chi legge la chat.
+ */
+export function isAllowedGifUrl(v: unknown): boolean {
+  if (typeof v !== 'string' || !v) return false;
+  try {
+    const u = new URL(v);
+    return u.protocol === 'https:' && (u.hostname === 'tenor.com' || u.hostname.endsWith('.tenor.com'));
+  } catch {
+    return false;
+  }
+}

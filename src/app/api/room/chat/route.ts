@@ -2,8 +2,8 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { unauthorized } from '@/lib/room/api';
-import { requireMember, authorsFor, blockedIds, displayName, notify } from '@/lib/room/community';
-import { isValidUrlOrEmpty } from '@/lib/room/validation';
+import { requireSubscriber, authorsFor, blockedIds, displayName, notify } from '@/lib/room/community';
+import { isAllowedGifUrl } from '@/lib/room/validation';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -11,7 +11,7 @@ const WINDOW_MS = 7 * 24 * 3600 * 1000;
 
 // Chat live (polling) con finestra mobile di 7 giorni. Testo, GIF, note vocali, reazioni.
 export async function GET(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const sp = new URL(req.url).searchParams;
@@ -75,7 +75,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const rl = await rateLimit(rateLimitKey(req, `chat:${user.id}`), 20, 60_000);
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
   const text = typeof body.body === 'string' ? body.body.trim().slice(0, 2000) : '';
   const gif = typeof body.gif_url === 'string' ? body.gif_url.trim().slice(0, 1000) : '';
   const audio = typeof body.audio_path === 'string' ? body.audio_path.trim().slice(0, 500) : '';
-  if (gif && !isValidUrlOrEmpty(gif)) return NextResponse.json({ message: 'GIF non valida' }, { status: 400 });
+  if (gif && !isAllowedGifUrl(gif)) return NextResponse.json({ message: 'GIF non valida' }, { status: 400 });
   if (!text && !gif && !audio) return NextResponse.json({ message: 'Messaggio vuoto' }, { status: 400 });
   if (audio) {
     // La nota vocale allegata deve essere stata caricata da chi scrive:

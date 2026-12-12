@@ -6,7 +6,7 @@ import { hashOtp } from '../otp';
 // Permessi/RLS: le policy vivono nelle migrazioni SQL (il service role bypassa,
 // il client è vincolato). Questo test di contratto garantisce che ogni tabella
 // Room abbia RLS + policy e che le risorse private non abbiano mai SELECT pubblica.
-const MIGRATIONS = ['003_room_auth_onboarding_profile.sql', '004_room_startups_planner_streak.sql', '005_room_verification_leaderboard.sql', '006_room_community.sql', '007_room_coach.sql', '008_room_feedback.sql', '009_room_custom_trackers.sql', '010_room_stripe_keys.sql', '015_room_security_hardening.sql', '016_room_client_read_only.sql'];
+const MIGRATIONS = ['003_room_auth_onboarding_profile.sql', '004_room_startups_planner_streak.sql', '005_room_verification_leaderboard.sql', '006_room_community.sql', '007_room_coach.sql', '008_room_feedback.sql', '009_room_custom_trackers.sql', '010_room_stripe_keys.sql', '015_room_security_hardening.sql', '016_room_client_read_only.sql', '018_room_subscriptions.sql'];
 
 const PRIVATE_TABLES = [
   'tasks', 'standups', 'time_blocks', 'goals', 'ship_days',
@@ -14,6 +14,7 @@ const PRIVATE_TABLES = [
   'stripe_links', 'revenue_snapshots', 'github_cache', 'leaderboard_audit',
   'chat_messages', 'forum_topics', 'forum_posts', 'network_posts', 'events', 'reports', 'blocks', 'notifications', 'feedback',
   'stripe_keys', 'custom_trackers', 'tracker_entries', 'event_rsvps', 'chat_reactions', 'forum_reactions',
+  'room_subscriptions',
 ];
 
 function sql(): string {
@@ -126,5 +127,13 @@ describe('Funzioni riservate al service role', () => {
   it('le funzioni del coach sono revocate a PUBLIC', () => {
     expect(coach).toMatch(/REVOKE EXECUTE ON FUNCTION reserve_ai_message\(UUID, DATE, INTEGER\) FROM PUBLIC/);
     expect(coach).toMatch(/REVOKE EXECUTE ON FUNCTION release_ai_message\(UUID, DATE\) FROM PUBLIC/);
+  });
+});
+
+describe('Abbonamenti Room', () => {
+  const sql18 = readFileSync(join(__dirname, '..', '..', '..', '..', 'supabase', 'migrations', '018_room_subscriptions.sql'), 'utf8');
+  it('il client non può scrivere il proprio stato di abbonamento', () => {
+    expect(sql18).toMatch(/REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON room_subscriptions FROM anon, authenticated;/);
+    expect(sql18).toMatch(/CREATE POLICY room_subscriptions_read ON room_subscriptions FOR SELECT/);
   });
 });

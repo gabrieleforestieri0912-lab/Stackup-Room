@@ -141,20 +141,20 @@ describe('onboarding — flusso completo', () => {
 
     // "Inizia con queste N task" salva e porta alla pagina della streak
     fireEvent.click(cta);
-    await waitFor(() => expect(screen.getByText(/Startup Club — the streak starts now/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/La tua streak parte oggi/)).toBeTruthy());
     expect(screen.getByText(/Step 7 di/)).toBeTruthy();
 
     // la pagina della streak: 7 giorni, fuoco animato, copy
     const days = screen.getByLabelText('Streak dei prossimi 7 giorni');
     expect(days.querySelectorAll('li')).toHaveLength(7);
-    for (const d of ['DAY 1', 'DAY 2', 'DAY 3', 'DAY 4', 'DAY 5', 'DAY 6', 'DAY 7']) {
+    for (const d of ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']) {
       expect(days.textContent).toContain(d);
     }
-    expect(days.querySelector('[aria-current="step"]')?.textContent).toContain('DAY 1');
+    expect(days.querySelector('[aria-current="step"]')?.textContent).toContain('G1');
     expect(document.querySelectorAll('.flame-anim').length).toBeGreaterThan(0);
     expect(document.querySelectorAll('.flame-anim-inner').length).toBeGreaterThan(0);
-    expect(screen.getByText(/Complete a task to make today count/)).toBeTruthy();
-    expect(screen.getByText(/Run standups each morning/)).toBeTruthy();
+    expect(screen.getByText(/Completa un task per far contare la giornata/)).toBeTruthy();
+    expect(screen.getByText(/Fai lo standup ogni mattina/)).toBeTruthy();
 
     // l'ultimo bottone entra nella Room
     fireEvent.click(screen.getByRole('button', { name: /Entra nella Room/ }));
@@ -205,7 +205,7 @@ describe('onboarding — flusso completo', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continua/ }));
 
     // Streak: ultima pagina, il bottone entra nella Room e salva
-    await waitFor(() => expect(screen.getByText(/Startup Club — the streak starts now/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/La tua streak parte oggi/)).toBeTruthy());
     fireEvent.click(screen.getByRole('button', { name: /Entra nella Room/ }));
     await waitFor(() => expect(push).toHaveBeenCalledWith('/room/planner'));
     expect(onboardingBody).toMatchObject({ goals: 'sales' });

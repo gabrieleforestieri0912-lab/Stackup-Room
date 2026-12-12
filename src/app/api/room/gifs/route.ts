@@ -1,13 +1,13 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { requireMember } from '@/lib/room/community';
+import { requireSubscriber } from '@/lib/room/community';
 import { unauthorized } from '@/lib/room/api';
 
 export const runtime = 'nodejs';
 
 // Proxy ricerca GIF (Tenor). Chiave solo lato server.
 export async function GET(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const key = process.env.TENOR_API_KEY;

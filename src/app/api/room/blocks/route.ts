@@ -2,14 +2,14 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { unauthorized } from '@/lib/room/api';
-import { requireMember, authorsFor, displayName } from '@/lib/room/community';
+import { requireSubscriber, authorsFor, displayName } from '@/lib/room/community';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
 
 // Blocca un membro: nasconde tutti i suoi contenuti (liste filtrate lato server).
 export async function GET(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const { data } = await supabaseAdmin.from('blocks').select('blocked_id').eq('blocker_id', user.id);
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const rl = await rateLimit(rateLimitKey(req, `blocks:${user.id}`), 60, 3600_000);
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const id = new URL(req.url).searchParams.get('id');

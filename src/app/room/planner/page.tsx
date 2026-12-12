@@ -1,10 +1,11 @@
 'use client';
 
+import StreakFlame from '../StreakFlame';
 import { useEffect, useState, FormEvent } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { roomAuthHeaders } from '@/lib/auth-token';
-import { Loader2, Plus, Trash2, Flame, Check, Sparkles, X, Users, Lock } from 'lucide-react';
+import { Loader2, Plus, Trash2, Check, Sparkles, X, Users, Lock } from 'lucide-react';
 import { roomInput as input } from '../ui';
 
 type Startup = { id: string; name: string };
@@ -232,8 +233,8 @@ export default function TodayPage() {
           {/* Streak */}
           <section className="bg-orange-500/5 border border-orange-500/30 rounded-2xl p-5" aria-label="Streak">
             <div className="flex items-center gap-4">
-              <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${streak?.todayDone ? 'bg-ember text-[#0B0D12]' : 'bg-orange-500/20 text-orange-400'}`}>
-                <Flame size={22} />
+              <div className="w-11 h-12 flex items-end justify-center shrink-0">
+                <StreakFlame size={34} lit={Boolean(streak?.todayDone || (streak?.current ?? 0) > 0)} title={streak?.todayDone ? 'Streak accesa oggi' : 'Streak da accendere'} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xl font-semibold text-orange-400">{streak?.current ?? 0} giorni</p>

@@ -7,7 +7,7 @@ DO $$
 DECLARE
   t TEXT;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['profiles', 'tasks', 'standups', 'ship_days', 'chat_messages', 'ai_usage', 'tracker_entries', 'startups'] LOOP
+  FOREACH t IN ARRAY ARRAY['profiles', 'tasks', 'standups', 'ship_days', 'chat_messages', 'ai_usage', 'tracker_entries', 'startups', 'room_subscriptions'] LOOP
     IF has_table_privilege('authenticated', t, 'INSERT')
        OR has_table_privilege('authenticated', t, 'UPDATE')
        OR has_table_privilege('authenticated', t, 'DELETE') THEN
@@ -195,3 +195,22 @@ BEGIN
   IF v <> 1 THEN RAISE EXCEPTION 'FAIL coach: release non ha restituito il posto (messages=%)', v; END IF;
   RAISE NOTICE 'OK coach: limite giornaliero atomico e release funzionante';
 END $$;
+
+-- Abbonamento: il client non può dichiararsi abbonato.
+SET ROLE authenticated;
+SET request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+DO $$
+DECLARE v INT;
+BEGIN
+  BEGIN
+    INSERT INTO room_subscriptions (user_id, status) VALUES ('11111111-1111-1111-1111-111111111111', 'active');
+    RAISE EXCEPTION 'FAIL RLS: il client si è dichiarato abbonato';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+    WHEN check_violation THEN NULL;
+  END;
+  SELECT count(*) INTO v FROM room_subscriptions;
+  IF v <> 0 THEN RAISE EXCEPTION 'FAIL RLS: abbonamento falso persistito'; END IF;
+  RAISE NOTICE 'OK RLS: lo stato di abbonamento non è scrivibile dal client';
+END $$;
+RESET ROLE;

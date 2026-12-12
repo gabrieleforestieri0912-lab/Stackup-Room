@@ -5,7 +5,19 @@ type Row = Record<string, unknown>;
 
 const h = vi.hoisted(() => ({
   tables: {} as Record<string, Row[]>,
+  subscriber: true,
 }));
+
+// Le classifiche sono riservate agli abbonati: il gate è testato a parte.
+vi.mock('@/lib/room/community', async () => {
+  const { NextResponse } = await import('next/server');
+  return {
+    requireSubscriber: async () =>
+      h.subscriber
+        ? { error: null, user: { id: 'viewer' }, profile: { handle: 'viewer' } }
+        : { error: NextResponse.json({ code: 'SUBSCRIPTION_REQUIRED' }, { status: 403 }), user: null, profile: null },
+  };
+});
 
 // Client Supabase finto: ogni catena è thenable e risolve con i dati della tabella.
 function makeChain(table: string) {
@@ -32,6 +44,7 @@ function req(type: string) {
 }
 
 beforeEach(() => {
+  h.subscriber = true;
   h.tables = {
     profiles: [
       { id: 'u-ada', handle: 'ada', anonymous_mode: false, show_revenue: true },
@@ -113,5 +126,14 @@ describe('GET /api/room/leaderboard?type=points', () => {
     expect(ada.startups).toEqual(['Ada App', 'Ada SaaS']);
     // chi non ha show_revenue non compare nella classifica dei ricavi
     expect(d.rows.some((r: { owner: string }) => r.owner === '@bruno')).toBe(false);
+  });
+});
+
+describe('accesso alla classifica', () => {
+  it('chi non è abbonato riceve 403 SUBSCRIPTION_REQUIRED', async () => {
+    h.subscriber = false;
+    const res = await GET(req('points'));
+    expect(res.status).toBe(403);
+    expect((await res.json()).code).toBe('SUBSCRIPTION_REQUIRED');
   });
 });

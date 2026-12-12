@@ -2,14 +2,14 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { unauthorized } from '@/lib/room/api';
-import { requireMember, authorsFor, blockedIds, displayName, EMOJI } from '@/lib/room/community';
+import { requireSubscriber, authorsFor, blockedIds, displayName, EMOJI } from '@/lib/room/community';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
 
 // Dettaglio topic + risposte + reazioni.
 export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const { id } = await ctx.params;
@@ -53,7 +53,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
 
 // Reazione a topic o risposta (toggle).
 export async function POST(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const rl = await rateLimit(rateLimitKey(req, `forum-react:${user.id}`), 60, 60_000);

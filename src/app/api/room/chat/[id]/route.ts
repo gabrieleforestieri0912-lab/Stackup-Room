@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { unauthorized } from '@/lib/room/api';
-import { requireMember, EMOJI } from '@/lib/room/community';
+import { requireSubscriber, EMOJI } from '@/lib/room/community';
 import { isAdminEmail } from '@/lib/room/admin';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 
@@ -10,7 +10,7 @@ export const runtime = 'nodejs';
 
 // Reazione a un messaggio (toggle).
 export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const rl = await rateLimit(rateLimitKey(req, `chat-react:${user.id}`), 60, 60_000);
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
 
 // Modifica testo proprio entro 15 minuti (marca edited_at).
 export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const { id } = await ctx.params;
@@ -53,7 +53,7 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
 
 // Elimina messaggio proprio (o admin).
 export async function DELETE(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const { id } = await ctx.params;

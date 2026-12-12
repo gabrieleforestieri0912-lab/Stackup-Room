@@ -1,11 +1,12 @@
 'use client';
 
+import StreakFlame from '../StreakFlame';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { roomAuthHeaders } from '@/lib/auth-token';
-import { Loader2, Flame, Coins, GitBranch, Rocket, MapPin, Pencil, Plus, Settings } from 'lucide-react';
+import { Loader2, Coins, GitBranch, Rocket, MapPin, Pencil, Plus, Settings } from 'lucide-react';
 
 type Profile = Record<string, unknown>;
 type Startup = { id: string; name: string; domain: string | null; url: string | null; stage: string; logo_url: string | null; revenue_self_cents: number | null; tagline: string | null };
@@ -179,7 +180,7 @@ export default function YouDashboard() {
           </section>
 
           <section className={`${card} !p-4`} aria-label="Numeri">
-            <StatRow icon={<Flame size={20} className="text-orange-500" />} label="Streak attuale"
+            <StatRow icon={<StreakFlame size={18} lit={(streak?.current ?? 0) > 0} />} label="Streak attuale"
               hint={streak?.todayDone ? 'Tienila viva · oggi fatto ✓' : 'Tienila viva · oggi da fare'}
               value={streak?.current ?? 0} />
             <StatRow icon={<Coins size={20} className="text-yellow-500" />} label="Ricavi mensili"

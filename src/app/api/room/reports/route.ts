@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { unauthorized } from '@/lib/room/api';
-import { requireMember, REASONS, notify } from '@/lib/room/community';
+import { requireSubscriber, REASONS, notify } from '@/lib/room/community';
 import { isAdminEmail } from '@/lib/room/admin';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 
@@ -36,7 +36,7 @@ async function snippetFor(target: string, id: string): Promise<string> {
 }
 
 export async function POST(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   const rl = await rateLimit(rateLimitKey(req, `report:${user.id}`), 20, 3600_000);
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
 
 // Coda di revisione admin (SLA 24h: ordinata per anzianità).
 export async function GET(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   if (!isAdminEmail(user.email)) return NextResponse.json({ message: 'Non autorizzato' }, { status: 403 });
@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
 
 // Risoluzione admin (con notifica al segnalante).
 export async function PATCH(req: NextRequest) {
-  const { error, user } = await requireMember(req);
+  const { error, user } = await requireSubscriber(req);
   if (error) return error;
   if (!user) return unauthorized();
   if (!isAdminEmail(user.email)) return NextResponse.json({ message: 'Non autorizzato' }, { status: 403 });

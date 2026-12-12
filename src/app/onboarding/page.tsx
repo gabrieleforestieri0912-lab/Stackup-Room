@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import StreakFlame from '@/app/room/StreakFlame';
 import Image from 'next/image';
 import { Loader2, ArrowLeft, ArrowRight, Check, Camera, CheckCircle2, XCircle, AlertCircle, Plus, Github, Flame } from 'lucide-react';
 import { getAccessToken } from '@/lib/auth-token';
@@ -816,16 +817,15 @@ export default function OnboardingPage() {
           {current.id === 'streak' && (
             <div className="grid gap-6 text-center">
               {/* Fuoco animato: la streak parte da oggi */}
-              <div className="relative mx-auto h-28 w-28" aria-hidden>
-                <div className="absolute inset-2 rounded-full bg-ember/20 blur-2xl animate-pulse" />
-                <Flame size={92} className="flame-anim absolute inset-0 m-auto text-ember" strokeWidth={1.5} />
-                <Flame size={52} className="flame-anim-inner absolute inset-0 m-auto text-gold" strokeWidth={1.5} />
+              <div className="relative mx-auto h-32 w-28 flex items-end justify-center" aria-hidden>
+                <div className="absolute bottom-2 inset-x-4 h-10 rounded-full bg-ember/25 blur-xl" />
+                <StreakFlame size={88} className="relative" />
               </div>
 
               <div>
-                <h2 className="text-lg font-semibold tracking-tight text-white">Startup Club — the streak starts now.</h2>
+                <h2 className="text-lg font-semibold tracking-tight text-white">La tua streak parte oggi</h2>
                 <p className="text-sm text-zinc-400 mt-2">
-                  Complete a task to make today count — the streak tracks days you ship, not days you plan to.
+                  Completa un task per far contare la giornata: la streak conta i giorni in cui shippi, non quelli in cui pianifichi.
                 </p>
               </div>
 
@@ -840,18 +840,18 @@ export default function OnboardingPage() {
                         : 'border-zinc-800 bg-black text-zinc-600'
                     }`}
                   >
-                    <span className="block text-[9px] font-semibold tracking-wider">DAY {d}</span>
+                    <span className="block font-mono text-[10px] font-medium">G{d}</span>
                     <span className="mt-1 flex justify-center">
                       {d === 1
-                        ? <Flame size={14} className="flame-anim text-ember" />
-                        : <span className="h-3.5 w-3.5 rounded-full border border-zinc-800" />}
+                        ? <StreakFlame size={14} />
+                        : <StreakFlame size={14} lit={false} />}
                     </span>
                   </li>
                 ))}
               </ol>
 
               <p className="text-[11px] text-zinc-500">
-                Run standups each morning, let the AI plan your day, and watch your activity graph fill with proof.
+                Fai lo standup ogni mattina, lascia che il coach pianifichi la giornata e guarda il grafico delle attività riempirsi di prove.
               </p>
             </div>
           )}

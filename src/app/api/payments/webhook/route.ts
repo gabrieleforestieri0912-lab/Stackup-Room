@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { supabaseAdmin } from '../../../../lib/supabase-admin';
+import { upsertFromStripe } from '@/lib/room/subscription';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -109,7 +110,26 @@ export async function POST(req: NextRequest) {
   try {
     if (event.type === 'checkout.session.completed') {
       const session = event.data.object as Stripe.Checkout.Session;
-      await handleCheckoutCompleted(event, session);
+      if (session.mode === 'subscription') {
+        // Abbonamento Room: lo stato si legge dall'abbonamento, non dalla sessione.
+        const subId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
+        if (subId) {
+          const sub = await stripe.subscriptions.retrieve(subId);
+          const userId = await upsertFromStripe(sub, session.client_reference_id || session.metadata?.user_id || null);
+          console.log(`[webhook] ${event.id}: abbonamento ${sub.status} per ${userId ?? 'utente sconosciuto'}`);
+        }
+      } else {
+        await handleCheckoutCompleted(event, session);
+      }
+    } else if (
+      event.type === 'customer.subscription.created' ||
+      event.type === 'customer.subscription.updated' ||
+      event.type === 'customer.subscription.deleted'
+    ) {
+      // Rinnovi, disdette, pagamenti falliti: l'upsert è idempotente sullo stato.
+      const sub = event.data.object as Stripe.Subscription;
+      const userId = await upsertFromStripe(sub);
+      console.log(`[webhook] ${event.id}: abbonamento ${sub.status} per ${userId ?? 'utente sconosciuto'}`);
     }
   } catch (error) {
     console.error(`[webhook] ${event.id} processing error:`, error);

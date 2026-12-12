@@ -1,13 +1,15 @@
 'use client';
 
-import { Suspense, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ChatTab from './ChatTab';
 import ForumTab from './ForumTab';
 import RanksTab from './RanksTab';
 import NetworkTab from './NetworkTab';
 import EventsTab from './EventsTab';
-import { MessageCircle, Headphones, Trophy, Globe, CalendarDays } from 'lucide-react';
+import Paywall, { type SubscriptionState } from './Paywall';
+import { roomAuthHeaders } from '@/lib/auth-token';
+import { MessageCircle, Headphones, Trophy, Globe, CalendarDays, Loader2 } from 'lucide-react';
 
 const TABS = [
   { id: 'chat', label: 'Chat', icon: MessageCircle },
@@ -25,25 +27,39 @@ function CommunityInner() {
   const raw = searchParams?.get('tab');
   const tab: TabId = TABS.some((t) => t.id === raw) ? (raw as TabId) : 'chat';
   const sub = searchParams?.get('sub') === 'forum' ? 'forum' : 'live';
-  const [presence, setPresence] = useState<{ online: number; typing: number }>({ online: 0, typing: 0 });
+  const justPaid = searchParams?.get('abbonamento') === 'ok';
+  const [access, setAccess] = useState<SubscriptionState | null>(null);
+  const [checking, setChecking] = useState(true);
 
   const select = (id: TabId) => router.replace(`/room/community?tab=${id}`, { scroll: false });
   const selectSub = (s: 'live' | 'forum') => router.replace(`/room/community?tab=chat&sub=${s}`, { scroll: false });
 
-  const shown = tab === 'chat' ? presence : { online: 0, typing: 0 };
+  const checkAccess = useCallback(async () => {
+    const r = await fetch('/api/room/subscription', { headers: await roomAuthHeaders() }).catch(() => null);
+    const d = r && r.ok ? ((await r.json()) as SubscriptionState) : null;
+    setAccess(d);
+    setChecking(false);
+    return d;
+  }, []);
+
+  // Dopo il pagamento il webhook Stripe può arrivare con qualche secondo di
+  // ritardo: si ricontrolla per ~30 secondi prima di mostrare il paywall.
+  useEffect(() => {
+    let alive = true;
+    let tries = 0;
+    const tick = async () => {
+      const d = await checkAccess();
+      if (alive && justPaid && !d?.active && tries++ < 10) setTimeout(tick, 3000);
+    };
+    tick();
+    return () => { alive = false; };
+  }, [checkAccess, justPaid]);
 
   return (
-    <div className="w-full max-w-3xl mx-auto min-w-0 overflow-x-hidden">
-      {/* Header "LA ROOM" + presenza */}
-      <div className="flex items-center gap-3 mb-4 flex-wrap min-w-0">
-        <h1 className="text-xl font-semibold text-white">LA ROOM</h1>
-        <span className="px-2 py-1 text-[10px] font-semibold rounded-md bg-zinc-900 border border-zinc-700 text-zinc-400 flex items-center gap-1.5">
-          <MessageCircle size={11} className="text-room" /> Community
-        </span>
-        <span className="ml-auto flex items-center gap-2 text-[13px] text-zinc-400" role="status">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" aria-hidden />
-          {shown.online > 0 ? `${shown.online} collegati` : 'comunità'}{shown.typing > 0 ? ' · qualcuno scrive…' : ''}
-        </span>
+    <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-hidden">
+      <div className="mb-4 min-w-0">
+        <h1 className="text-[26px] leading-tight font-semibold text-white">La Room</h1>
+        <p className="text-sm text-zinc-500 mt-1">La community dei founder che shippano ogni giorno</p>
       </div>
 
       {/* Nav principale */}
@@ -75,12 +91,28 @@ function CommunityInner() {
         </div>
       )}
 
-      {tab === 'chat' && (sub === 'live' ? <ChatTab onPresence={setPresence} /> : <ForumTab />)}
-      {tab === 'forum' && <ForumTab />}
-      {tab === 'ranks' && <RanksTab />}
-      {tab === 'network' && <NetworkTab />}
-      {tab === 'eventi' && <EventsTab />}
-      <p className="text-[11px] text-zinc-600 mt-6">La chat conserva gli ultimi 7 giorni. Segnala contenuti scorretti, blocca membri molesti: la moderazione revisiona entro 24h.</p>
+      {checking ? (
+        <div className="flex justify-center py-20" role="status" aria-label="Verifica abbonamento"><Loader2 className="animate-spin text-room" /></div>
+      ) : !access?.active ? (
+        justPaid ? (
+          <div className="rounded-2xl border border-white/[0.07] bg-[#0b0d12]/90 p-8 text-center" role="status">
+            <Loader2 className="animate-spin text-room mx-auto mb-3" />
+            <p className="text-white font-medium">Pagamento ricevuto, attivazione in corso</p>
+            <p className="text-sm text-zinc-500 mt-1">Di solito bastano pochi secondi.</p>
+          </div>
+        ) : (
+          <Paywall state={access} onRetry={checkAccess} />
+        )
+      ) : (
+        <>
+          {tab === 'chat' && (sub === 'live' ? <ChatTab /> : <ForumTab />)}
+          {tab === 'forum' && <ForumTab />}
+          {tab === 'ranks' && <RanksTab />}
+          {tab === 'network' && <NetworkTab />}
+          {tab === 'eventi' && <EventsTab />}
+          <p className="text-[12px] text-zinc-600 mt-4">Segnala contenuti scorretti e blocca chi disturba: la moderazione rivede le segnalazioni entro 24 ore.</p>
+        </>
+      )}
     </div>
   );
 }

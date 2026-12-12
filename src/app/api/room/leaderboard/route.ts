@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { unauthorized } from '@/lib/room/api';
+import { requireSubscriber } from '@/lib/room/community';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 import { rankFoundersByRevenue, rankPoints, rankRevenue, rankStreak, maskOwner, type Period } from '@/lib/room/leaderboard';
 import { computeStreak } from '@/lib/room/streak';
@@ -19,6 +19,9 @@ function cutoff(period: Period): string | null {
 // e dichiarata distinte; streak: ship consecutivi o giorni shippati nel periodo.
 // Rispetta anonymous_mode (maschera) e show_revenue=false (esclusa da revenue).
 export async function GET(req: NextRequest) {
+  // Classifiche riservate agli abbonati (prima erano pubbliche, anche senza login).
+  const { error } = await requireSubscriber(req);
+  if (error) return error;
   const rl = await rateLimit(rateLimitKey(req, 'leaderboard'), 30, 60_000);
   if (!rl.allowed) {
     return NextResponse.json({ message: `Troppe richieste. Riprova tra ${rl.retryAfter} secondi.` }, { status: 429 });
