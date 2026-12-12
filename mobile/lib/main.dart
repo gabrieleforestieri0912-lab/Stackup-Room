@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'screens/login_screen.dart';
-import 'screens/shell_screen.dart';
+import 'screens/room_gate.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'state/room_state.dart';
@@ -33,6 +33,10 @@ class StackupRoomApp extends StatelessWidget {
     return MaterialApp(
       title: 'Stackup Room',
       debugShowCheckedModeBanner: false,
+      // App in italiano, anche calendario, ora e menu di sistema.
+      locale: const Locale('it'),
+      supportedLocales: const [Locale('it')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: RoomTheme.theme,
       home: Consumer<AuthService>(
         builder: (context, auth, _) {
@@ -44,7 +48,7 @@ class StackupRoomApp extends StatelessWidget {
               ),
             );
           }
-          return auth.user == null ? const LoginScreen() : const ShellScreen();
+          return auth.user == null ? const LoginScreen() : const RoomGate();
         },
       ),
     );

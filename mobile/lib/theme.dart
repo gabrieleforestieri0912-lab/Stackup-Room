@@ -5,6 +5,12 @@ import 'package:material_ui/material_ui.dart';
 /// streak e classifiche.
 class RoomTheme {
   static const Color bg = Color(0xFF05070B);
+
+  /// I pulsanti del tema sono a tutta larghezza: questa variante serve
+  /// quando stanno in una riga accanto ad altro.
+  static const ButtonStyle compact = ButtonStyle(
+    minimumSize: WidgetStatePropertyAll(Size(64, 40)),
+  );
   static const Color surface = Color(0xFF0A0B0E);
   static const Color card = Color(0xFF0A0B0E);
   static const Color border = Color(0xFF27272A);
@@ -101,6 +107,16 @@ class RoomTheme {
           elevation: 0,
         ),
         dividerColor: hairline,
+        // Selettori a segmenti come quelli del sito: scelta attiva su
+        // superficie appena più chiara, niente riempimento teal.
+        segmentedButtonTheme: SegmentedButtonThemeData(
+          style: SegmentedButton.styleFrom(
+            selectedBackgroundColor: const Color(0x14FFFFFF),
+            selectedForegroundColor: text,
+            foregroundColor: textFaint,
+            side: const BorderSide(color: Color(0x1AFFFFFF)),
+          ),
+        ),
         tabBarTheme: const TabBarThemeData(
           labelColor: text,
           unselectedLabelColor: textFaint,

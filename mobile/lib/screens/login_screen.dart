@@ -86,6 +86,8 @@ class _LoginScreenState extends State<LoginScreen>
                     ),
                     child: TabBar(
                       controller: _tabs,
+                      // Il riquadro ha già il suo bordo: niente divisore sotto.
+                      dividerHeight: 0,
                       tabs: const [
                         Tab(text: 'Codice email'),
                         Tab(text: 'Password'),

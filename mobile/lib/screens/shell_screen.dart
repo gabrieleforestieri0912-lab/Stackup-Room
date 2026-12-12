@@ -18,14 +18,26 @@ class ShellScreen extends StatefulWidget {
   State<ShellScreen> createState() => _ShellScreenState();
 }
 
-class _ShellScreenState extends State<ShellScreen> {
+class _ShellScreenState extends State<ShellScreen> with WidgetsBindingObserver {
   int _index = 0;
 
   @override
   void initState() {
     super.initState();
-    // Carica profilo, startup e streak appena si entra nella Room.
-    context.read<RoomState>().load();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Al ritorno dal browser (checkout o portale Stripe) l'abbonamento si
+  // ricontrolla: vedi RoomState.onResume.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s == AppLifecycleState.resumed) context.read<RoomState>().onResume();
   }
 
   @override

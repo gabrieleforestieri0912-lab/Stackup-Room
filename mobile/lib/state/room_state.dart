@@ -17,6 +17,26 @@ class RoomState extends ChangeNotifier {
   /// null finché non si sa: la sezione Room aspetta prima di decidere.
   RoomSubscription? subscription;
   bool loading = false;
+
+  /// true dopo il primo caricamento riuscito o fallito: decide se mostrare
+  /// l'onboarding o la Room.
+  bool loaded = false;
+
+  /// Come sul sito: finché il profilo non ha completato l'onboarding,
+  /// l'app mostra quello invece della Room.
+  bool get onboardingCompleted => profile['onboarding_completed'] == true;
+
+  /// Dimentica l'account precedente (nuovo accesso).
+  void reset() {
+    startups = [];
+    startupId = null;
+    profile = {};
+    streak = Streak();
+    subscription = null;
+    checkoutPending = false;
+    loaded = false;
+    error = null;
+  }
   String? error;
 
   Startup? get activeStartup {
@@ -59,6 +79,7 @@ class RoomState extends ChangeNotifier {
       error = e.toString();
     }
     loading = false;
+    loaded = true;
     notifyListeners();
   }
 
@@ -88,6 +109,32 @@ class RoomState extends ChangeNotifier {
       subscription = const RoomSubscription();
     }
     notifyListeners();
+  }
+
+  /// Un checkout Stripe è stato aperto e non ancora confermato.
+  bool checkoutPending = false;
+
+  /// Al rientro nell'app: dopo un checkout si insiste qualche secondo,
+  /// altrimenti basta un controllo.
+  Future<void> onResume() async {
+    await refreshStreak();
+    if (checkoutPending) {
+      await pollSubscription();
+      if (subscription?.active == true) checkoutPending = false;
+    } else {
+      await refreshSubscription();
+    }
+  }
+
+  /// Ricontrolla l'abbonamento alcune volte (dopo un pagamento il webhook
+  /// Stripe può arrivare in ritardo). Si ferma appena risulta attivo.
+  Future<void> pollSubscription({int tries = 10, Duration every = const Duration(seconds: 3)}) async {
+    final wasActive = subscription?.active == true;
+    for (var i = 0; i < tries; i++) {
+      await refreshSubscription();
+      if (wasActive || subscription?.active == true) return;
+      if (i < tries - 1) await Future<void>.delayed(every);
+    }
   }
 
   Future<void> markShipped() async {

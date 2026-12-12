@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../models/models.dart';
 import '../services/auth_service.dart';
+import '../services/subscription_actions.dart';
 import '../state/room_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -101,6 +103,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 12),
           SectionCard(
+            kicker: 'Abbonamento',
+            child: _SubscriptionInfo(sub: state.subscription ?? const RoomSubscription()),
+          ),
+          const SizedBox(height: 12),
+          SectionCard(
             kicker: 'Funzioni IA',
             child: SettingRow(
               icon: Icons.auto_awesome_outlined,
@@ -194,6 +201,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 24),
         ],
       ),
+    );
+  }
+}
+
+/// Stato dell'abbonamento, come la sezione delle impostazioni web.
+class _SubscriptionInfo extends StatelessWidget {
+  const _SubscriptionInfo({required this.sub});
+  final RoomSubscription sub;
+
+  @override
+  Widget build(BuildContext context) {
+    final end = sub.currentPeriodEnd;
+    final String title;
+    final String desc;
+    if (sub.admin) {
+      title = 'Accesso completo';
+      desc = 'Account amministratore.';
+    } else if (sub.active) {
+      title = 'Abbonamento attivo';
+      desc = end == null
+          ? 'Hai accesso a tutta la Room.'
+          : sub.cancelAtPeriodEnd
+              ? 'Disdetto: resta attivo fino al ${ddmmyyyy(end.toLocal())}.'
+              : 'Si rinnova il ${ddmmyyyy(end.toLocal())}.';
+    } else if (sub.paymentIssue) {
+      title = 'Pagamento non riuscito';
+      desc = 'Aggiorna il metodo di pagamento per rientrare nella Room.';
+    } else {
+      title = 'Nessun abbonamento';
+      desc = sub.available
+          ? 'Chat, stanze, classifiche, rete ed eventi sono per gli abbonati.'
+          : 'Gli abbonamenti apriranno a breve.';
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SettingRow(icon: Icons.workspace_premium_outlined, title: title, desc: desc),
+        const SizedBox(height: 8),
+        if (sub.canManage)
+          OutlinedButton(onPressed: () => openBillingPortal(context), child: const Text('Gestisci abbonamento'))
+        else if (!sub.active && sub.available)
+          FilledButton(onPressed: () => showPlansSheet(context), child: const Text('Vedi i piani')),
+      ],
     );
   }
 }

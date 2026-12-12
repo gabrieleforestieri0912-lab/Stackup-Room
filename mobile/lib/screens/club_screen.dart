@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
@@ -6,19 +5,41 @@ import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../services/api_client.dart';
+import '../services/subscription_actions.dart';
 import '../state/room_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import 'shell_screen.dart';
+import 'community/chat_tab.dart';
+import 'community/community_common.dart';
+import 'community/events_tab.dart';
+import 'community/forum_tab.dart';
+import 'community/network_tab.dart';
 
-/// Tab "Room": stessa sezione di /room/community sul web.
-/// Per ora Chat live e Classifiche; forum, rete ed eventi restano sul web.
+/// Sezioni della Room, stesse etichette e ordine di /room/community.
+const _sections = [
+  (label: 'Chat', icon: Icons.chat_bubble_outline),
+  (label: 'Stanze', icon: Icons.headphones_outlined),
+  (label: 'Classifiche', icon: Icons.emoji_events_outlined),
+  (label: 'Rete', icon: Icons.public),
+  (label: 'Eventi', icon: Icons.calendar_today_outlined),
+];
+
+/// Tab "Room": la community, come /room/community sul web.
 ///
-/// Chi non è abbonato vede un'anteprima graduata, come sul web: chat
-/// d'esempio sfocata con la scrittura disattivata, classifiche con cifre vere
-/// e nomi già mascherati dal server, e una barra "Entra nella Room" in basso.
-class ClubScreen extends StatelessWidget {
+/// Chi non è abbonato vede un'anteprima graduata: chat, stanze e rete
+/// d'esempio sfocate con la scrittura disattivata, classifiche con cifre vere
+/// e nomi già mascherati dal server, eventi visibili con la partecipazione
+/// bloccata, e una barra "Entra nella Room" che apre i piani.
+class ClubScreen extends StatefulWidget {
   const ClubScreen({super.key});
+
+  @override
+  State<ClubScreen> createState() => _ClubScreenState();
+}
+
+class _ClubScreenState extends State<ClubScreen> {
+  int _tab = 0;
+  bool _liveChat = true;
 
   @override
   Widget build(BuildContext context) {
@@ -27,69 +48,122 @@ class ClubScreen extends StatelessWidget {
       return const Center(child: CircularProgressIndicator(color: RoomTheme.room));
     }
     final locked = !sub.active;
-    return DefaultTabController(
-      length: 2,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: PageTitle('La Room'),
-          ),
-          const TabBar(
-            isScrollable: true,
-            tabAlignment: TabAlignment.start,
-            padding: EdgeInsets.symmetric(horizontal: 4),
-            tabs: [Tab(text: 'Chat'), Tab(text: 'Classifiche')],
-          ),
-          Expanded(
-            child: TabBarView(
-              children: locked
-                  ? const [LockedChatTab(), RanksTab(locked: true)]
-                  : const [ChatTab(), RanksTab()],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: PageTitle('La Room', sub: 'La community dei founder che shippano ogni giorno'),
+        ),
+        _SectionBar(selected: _tab, onSelect: (i) => setState(() => _tab = i)),
+        if (_tab == 0)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<bool>(
+                segments: const [
+                  ButtonSegment(value: true, label: Text('Chat live')),
+                  ButtonSegment(value: false, label: Text('Forum')),
+                ],
+                selected: {_liveChat},
+                showSelectedIcon: false,
+                onSelectionChanged: (s) => setState(() => _liveChat = s.first),
+              ),
             ),
           ),
-          if (locked) JoinBar(subscription: sub),
+        Expanded(child: _body(locked)),
+        if (locked) JoinBar(subscription: sub),
+      ],
+    );
+  }
+
+  Widget _body(bool locked) {
+    // Chiave per sezione: cambiare scheda ricrea la sezione e la ricarica.
+    final key = ValueKey('$_tab-$_liveChat-$locked');
+    switch (_tab) {
+      case 0:
+        if (_liveChat) return locked ? const LockedChatTab() : ChatTab(key: key);
+        return locked ? const LockedForumPreview() : ForumTab(key: key);
+      case 1:
+        return locked ? const LockedForumPreview() : ForumTab(key: key);
+      case 2:
+        return RanksTab(key: key, locked: locked);
+      case 3:
+        return locked ? const LockedNetworkPreview() : NetworkTab(key: key);
+      default:
+        return EventsTab(key: key, locked: locked);
+    }
+  }
+}
+
+class _SectionBar extends StatelessWidget {
+  const _SectionBar({required this.selected, required this.onSelect});
+  final int selected;
+  final void Function(int) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: RoomTheme.hairline))),
+      child: Row(
+        children: [
+          for (var i = 0; i < _sections.length; i++)
+            Expanded(
+              child: Semantics(
+                selected: i == selected,
+                button: true,
+                child: InkWell(
+                  onTap: () => onSelect(i),
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Column(
+                      children: [
+                        Icon(_sections[i].icon, size: 18, color: i == selected ? RoomTheme.room : RoomTheme.textFaint),
+                        const SizedBox(height: 4),
+                        Text(
+                          _sections[i].label,
+                          maxLines: 1,
+                          overflow: TextOverflow.fade,
+                          softWrap: false,
+                          style: TextStyle(
+                            color: i == selected ? RoomTheme.text : RoomTheme.textFaint,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Container(
+                          height: 2,
+                          decoration: BoxDecoration(
+                            color: i == selected ? RoomTheme.room : Colors.transparent,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
   }
 }
 
-/// Barra fissa per chi non è abbonato. Niente link di pagamento dentro
-/// l'app (regole degli store sui contenuti digitali): l'abbonamento si
-/// attiva dal sito e qui si aggiorna lo stato.
-class JoinBar extends StatefulWidget {
+/// Barra fissa per chi non è abbonato: apre i piani e il checkout Stripe.
+class JoinBar extends StatelessWidget {
   const JoinBar({super.key, required this.subscription});
 
   final RoomSubscription subscription;
 
   @override
-  State<JoinBar> createState() => _JoinBarState();
-}
-
-class _JoinBarState extends State<JoinBar> {
-  bool _checking = false;
-
-  Future<void> _recheck() async {
-    setState(() => _checking = true);
-    final state = context.read<RoomState>();
-    await state.refreshSubscription();
-    if (!mounted) return;
-    setState(() => _checking = false);
-    if (state.subscription?.active != true) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('Nessun abbonamento attivo su questo account.')));
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final issue = widget.subscription.paymentIssue;
+    final issue = subscription.paymentIssue;
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
       decoration: BoxDecoration(
         color: RoomTheme.card,
         borderRadius: BorderRadius.circular(16),
@@ -118,24 +192,25 @@ class _JoinBarState extends State<JoinBar> {
                 ),
                 Text(
                   issue
-                      ? 'Aggiorna il metodo di pagamento dal sito'
-                      : "Chat e classifiche complete con l'abbonamento, che si attiva dal sito",
+                      ? 'Aggiorna il metodo di pagamento'
+                      : subscription.available
+                          ? 'Chat, stanze, classifiche, rete ed eventi'
+                          : 'Gli abbonamenti apriranno a breve',
                   style: const TextStyle(color: RoomTheme.textFaint, fontSize: 12, height: 1.3),
                 ),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          TextButton(
-            onPressed: _checking ? null : _recheck,
-            child: _checking
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: RoomTheme.room),
-                  )
-                : const Text('Aggiorna', style: TextStyle(color: RoomTheme.room)),
-          ),
+          if (issue && subscription.canManage)
+            FilledButton(style: RoomTheme.compact, onPressed: () => openBillingPortal(context), child: const Text('Aggiorna'))
+          else if (subscription.available)
+            FilledButton(style: RoomTheme.compact, onPressed: () => showPlansSheet(context), child: const Text('Abbonati'))
+          else
+            TextButton(
+              onPressed: () => context.read<RoomState>().refreshSubscription(),
+              child: const Text('Aggiorna', style: TextStyle(color: RoomTheme.room)),
+            ),
         ],
       ),
     );
@@ -191,11 +266,7 @@ class LockedPreview extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  caption,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: RoomTheme.textDim, fontSize: 14),
-                ),
+                Text(caption, textAlign: TextAlign.center, style: const TextStyle(color: RoomTheme.textDim, fontSize: 14)),
               ],
             ),
           ),
@@ -205,13 +276,24 @@ class LockedPreview extends StatelessWidget {
   }
 }
 
-// Messaggi d'esempio: per chi non è abbonato la chat vera non arriva mai.
+// Contenuti d'esempio: per chi non è abbonato quelli veri non arrivano mai.
 final _sampleMessages = [
-  ChatMessage(id: 's1', author: '@marta', body: 'Lanciato il piano annuale: 3 clienti nelle prime 24 ore', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 12)),
-  ChatMessage(id: 's2', author: '@luca', body: 'Qualcuno ha provato a mettere il prezzo in pagina subito?', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 20)),
-  ChatMessage(id: 's3', author: '@giulia', body: 'Io sì, meno iscritti ma molto più motivati', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 24)),
-  ChatMessage(id: 's4', author: '@paolo', body: 'Standup fatto, oggi chiudo la pagina di onboarding', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 31)),
-  ChatMessage(id: 's5', author: '@sara', body: 'Chi è in call alle 18 per la demo?', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 40)),
+  ('@marta', 'Lanciato il piano annuale: 3 clienti nelle prime 24 ore'),
+  ('@luca', 'Qualcuno ha provato a mettere il prezzo in pagina subito?'),
+  ('@giulia', 'Io sì, meno iscritti ma molto più motivati'),
+  ('@paolo', 'Standup fatto, oggi chiudo la pagina di onboarding'),
+  ('@sara', 'Chi è in call alle 18 per la demo?'),
+];
+
+final _sampleTopics = [
+  ForumTopic(id: 't1', title: 'Come avete trovato i primi 10 clienti?', body: 'Sto provando con LinkedIn ma rispondono in pochi.', tag: 'ask', author: '@luca', mine: false, createdAt: DateTime.utc(2026, 1, 1), replies: 12),
+  ForumTopic(id: 't2', title: 'Ho rifatto la landing: prima e dopo', body: 'Conversione passata dal 2% al 5%.', tag: 'show', author: '@marta', mine: false, createdAt: DateTime.utc(2026, 1, 1), replies: 8),
+  ForumTopic(id: 't3', title: 'Prezzo mensile o annuale per partire?', body: 'Pro e contro per un SaaS piccolo.', tag: 'discussione', author: '@giulia', mine: false, createdAt: DateTime.utc(2026, 1, 1), replies: 5),
+];
+
+final _sampleNetwork = [
+  NetworkPost(id: 'n1', kind: 'cerco', title: 'Co-founder tecnico per app di prenotazioni', body: 'Ho già 40 utenti in lista d’attesa.', author: '@sara', mine: false, createdAt: DateTime.utc(2026, 1, 1)),
+  NetworkPost(id: 'n2', kind: 'offro', title: 'Revisione gratuita della tua landing', body: 'Faccio design da 8 anni, 3 posti a settimana.', author: '@paolo', mine: false, createdAt: DateTime.utc(2026, 1, 1)),
 ];
 
 class LockedChatTab extends StatelessWidget {
@@ -226,200 +308,58 @@ class LockedChatTab extends StatelessWidget {
             caption: 'I founder della Room si scrivono qui ogni giorno',
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 28, 16, 8),
-              children: [for (final m in _sampleMessages) _MessageBubble(m: m)],
-            ),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-          child: Semantics(
-            label: 'Abbonati per scrivere nella chat',
-            child: Container(
-              height: 48,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                color: RoomTheme.surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: RoomTheme.hairline),
-              ),
-              child: const Row(
-                children: [
-                  Icon(Icons.lock_outline, size: 16, color: RoomTheme.textFaint),
-                  SizedBox(width: 8),
-                  Text('Abbonati per scrivere in #generale', style: TextStyle(color: RoomTheme.textFaint, fontSize: 14)),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Chat live: polling ogni 5 secondi della lista intera, come il web
-/// (così modifiche, cancellazioni e reazioni restano allineate).
-class ChatTab extends StatefulWidget {
-  const ChatTab({super.key});
-
-  @override
-  State<ChatTab> createState() => _ChatTabState();
-}
-
-class _ChatTabState extends State<ChatTab> {
-  final _input = TextEditingController();
-  final _scroll = ScrollController();
-  List<ChatMessage> _messages = [];
-
-  Timer? _timer;
-  bool _loading = true;
-  bool _sending = false;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _refresh();
-    _timer = Timer.periodic(const Duration(seconds: 5), (_) => _refresh(silent: true));
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    _input.dispose();
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  Future<void> _refresh({bool silent = false}) async {
-    if (_sending && silent) return;
-    try {
-      final api = context.read<ApiClient>();
-      final j = await api.get('/api/room/chat?limit=60');
-      final list = (j['messages'] as List? ?? [])
-          .whereType<Map<String, dynamic>>()
-          .map(ChatMessage.fromJson)
-          .toList();
-      if (!mounted) return;
-      final grew = list.isNotEmpty &&
-          (_messages.isEmpty || list.last.id != _messages.last.id);
-      setState(() {
-        _messages = list;
-        _loading = false;
-        _error = null;
-      });
-      if (grew) _scrollDown();
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      // 403: account senza handle o non membro. Lo diciamo, invece di
-      // mostrare una chat vuota.
-      setState(() {
-        _loading = false;
-        if (!silent || e.status == 403) _error = e.message;
-      });
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  void _scrollDown() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scroll.hasClients) {
-        _scroll.animateTo(
-          0,
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-
-  Future<void> _send() async {
-    final text = _input.text.trim();
-    if (text.isEmpty || _sending) return;
-    setState(() => _sending = true);
-    _input.clear();
-    final api = context.read<ApiClient>();
-    try {
-      await api.post('/api/room/chat', {'body': text});
-      // Ricarica dal server: niente doppioni e autore già risolto.
-      await _refresh();
-    } catch (e) {
-      if (mounted) {
-        showApiError(context, e);
-        _input.text = text;
-      }
-    } finally {
-      if (mounted) setState(() => _sending = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: _loading
-              ? const Center(
-                  child: CircularProgressIndicator(color: RoomTheme.room),
-                )
-              : _error != null && _messages.isEmpty
-                  ? EmptyState(icon: Icons.lock_outline, text: _error!)
-                  : _messages.isEmpty
-                      ? const EmptyState(
-                          icon: Icons.chat_bubble_outline,
-                          text: 'Nessun messaggio negli ultimi 7 giorni.',
-                        )
-                      : RefreshIndicator(
-                          color: RoomTheme.room,
-                          onRefresh: _refresh,
-                          child: ListView.builder(
-                            controller: _scroll,
-                            reverse: true,
-                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                            itemCount: _messages.length,
-                            itemBuilder: (_, i) {
-                              final m = _messages[_messages.length - 1 - i];
-                              return _MessageBubble(m: m);
-                            },
+              children: [
+                for (final (author, body) in _sampleMessages)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        NameAvatar(name: author),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(author, style: const TextStyle(color: RoomTheme.text, fontWeight: FontWeight.w600, fontSize: 14)),
+                              Text(body, style: const TextStyle(color: RoomTheme.textDim, fontSize: 14)),
+                            ],
                           ),
                         ),
-        ),
-        Container(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-          decoration: const BoxDecoration(
-            color: RoomTheme.surface,
-            border: Border(top: BorderSide(color: RoomTheme.hairline)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _input,
-                  minLines: 1,
-                  maxLines: 4,
-                  style: const TextStyle(color: RoomTheme.text, fontSize: 14),
-                  decoration: const InputDecoration(
-                    hintText: 'Scrivi alla room (usa @handle per menzionare)',
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+          child: Semantics(
+            button: true,
+            label: 'Abbonati per scrivere nella chat',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => showPlansSheet(context),
+              child: Container(
+                height: 48,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  color: RoomTheme.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: RoomTheme.hairline),
+                ),
+                child: const ExcludeSemantics(
+                  child: Row(
+                    children: [
+                      Icon(Icons.lock_outline, size: 16, color: RoomTheme.textFaint),
+                      SizedBox(width: 8),
+                      Text('Abbonati per scrivere in #generale', style: TextStyle(color: RoomTheme.textFaint, fontSize: 14)),
+                    ],
                   ),
-                  onSubmitted: (_) => _send(),
                 ),
               ),
-              const SizedBox(width: 8),
-              IconButton.filled(
-                onPressed: _sending ? null : _send,
-                tooltip: 'Invia',
-                style: IconButton.styleFrom(
-                  backgroundColor: RoomTheme.room,
-                  foregroundColor: RoomTheme.inkOnTeal,
-                  padding: const EdgeInsets.all(12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                icon: const Icon(Icons.arrow_upward, size: 18),
-              ),
-            ],
+            ),
           ),
         ),
       ],
@@ -427,80 +367,30 @@ class _ChatTabState extends State<ChatTab> {
   }
 }
 
-class _MessageBubble extends StatelessWidget {
-  const _MessageBubble({required this.m});
-
-  final ChatMessage m;
+class LockedForumPreview extends StatelessWidget {
+  const LockedForumPreview({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final align = m.mine ? Alignment.centerRight : Alignment.centerLeft;
-    final bg = m.mine ? RoomTheme.room.withValues(alpha: 0.12) : RoomTheme.card;
-    final border = m.mine
-        ? RoomTheme.room.withValues(alpha: 0.3)
-        : RoomTheme.hairline;
-    return Align(
-      alignment: align,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.78,
+  Widget build(BuildContext context) => LockedPreview(
+        caption: 'Domande, lavori da mostrare e discussioni tra founder',
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 28, 16, 8),
+          children: [for (final t in _sampleTopics) TopicCard(topic: t)],
         ),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: border),
+      );
+}
+
+class LockedNetworkPreview extends StatelessWidget {
+  const LockedNetworkPreview({super.key});
+
+  @override
+  Widget build(BuildContext context) => LockedPreview(
+        caption: 'Collaborazioni, offerte e richieste tra founder',
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 28, 16, 8),
+          children: [for (final p in _sampleNetwork) NetworkCard(post: p)],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  m.mine ? 'Tu' : m.author,
-                  style: const TextStyle(
-                    color: RoomTheme.roomBright,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  hhmm(m.createdAt.toLocal()),
-                  style: const TextStyle(
-                    color: RoomTheme.textGhost,
-                    fontSize: 11,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
-            ),
-            if (m.replyAuthor != null)
-              Container(
-                margin: const EdgeInsets.only(top: 4, bottom: 2),
-                padding: const EdgeInsets.only(left: 8),
-                decoration: const BoxDecoration(
-                  border: Border(left: BorderSide(color: RoomTheme.border, width: 2)),
-                ),
-                child: Text(
-                  '${m.replyAuthor}: ${m.replyBody ?? ''}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: RoomTheme.textFaint, fontSize: 12),
-                ),
-              ),
-            const SizedBox(height: 2),
-            Text(
-              m.body,
-              style: const TextStyle(color: RoomTheme.text, fontSize: 14, height: 1.4),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+      );
 }
 
 /// Classifiche Ricavi / Punti con podio, come RanksTab.tsx sul web.
