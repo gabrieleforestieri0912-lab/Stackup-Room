@@ -215,7 +215,7 @@ export default function CoachPage() {
           <button key={m.id} role="tab" aria-selected={mode === m.id}
             onClick={() => { setMode(m.id); setSessionId(null); setMsgs([]); setErr(''); }}
             title={m.hint}
-            className={`px-3 py-2 text-xs font-bold rounded-xl whitespace-nowrap ${mode === m.id ? 'bg-room text-[#0B0D12]' : 'bg-zinc-900 text-zinc-400 border border-zinc-800'}`}>
+            className={`px-3 py-2 font-mono text-xs font-medium rounded-xl whitespace-nowrap ${mode === m.id ? 'bg-room text-[#0B0D12]' : 'bg-zinc-900 text-zinc-400 border border-zinc-800'}`}>
             {m.label}
           </button>
         ))}

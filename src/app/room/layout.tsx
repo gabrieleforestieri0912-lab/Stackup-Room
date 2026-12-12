@@ -57,7 +57,7 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
             const active = pathname === n.match || pathname.startsWith(`${n.match}/`);
             return (
               <Link key={n.href} href={n.href} aria-current={active ? 'page' : undefined}
-                className={`flex-1 flex flex-col items-center gap-1 py-2 text-[11px] font-medium transition-colors ${active ? 'text-room-bright' : 'text-zinc-500'}`}>
+                className={`flex-1 flex flex-col items-center gap-1 py-2 font-mono text-[11px] font-medium transition-colors ${active ? 'text-room-bright' : 'text-zinc-500'}`}>
                 <n.icon size={18} className={active ? 'text-room' : ''} />
                 {n.label}
               </Link>

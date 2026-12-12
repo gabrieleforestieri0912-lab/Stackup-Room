@@ -46,7 +46,7 @@ export default function RoomSidebar() {
       <Link href="/room" className="flex items-center gap-2.5 px-3 h-14 mb-1">
         {/* eslint-disable-next-line @next/next/no-img-element -- logo statico del progetto */}
         <img src="/stackup.png" alt="" width={28} height={28} className="w-7 h-7 object-contain shrink-0" />
-        <span className="text-[15px] font-semibold text-white">Stackup Room</span>
+        <span className="font-mono text-[15px] font-semibold text-white">Stackup Room</span>
       </Link>
       <div className="border-t border-white/[0.06] mx-1 mb-3" />
 
@@ -59,7 +59,7 @@ export default function RoomSidebar() {
               key={n.href}
               href={n.href}
               aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-2.5 px-3 h-9 text-[14px] font-medium rounded-lg transition-colors ${
+              className={`flex items-center gap-2.5 px-3 h-9 font-mono text-[13px] font-medium rounded-lg transition-colors ${
                 active
                   ? 'bg-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'

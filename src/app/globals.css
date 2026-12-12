@@ -10,7 +10,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-ui), "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
-  --font-jakarta: var(--font-ui), "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* Classe storica usata solo sui titoli: ora è il font display (mono). */
+  --font-jakarta: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
   --color-orange-100: oklch(.954 .038 75.164);
   --color-orange-200: oklch(.901 .076 70.697);
   --color-orange-300: oklch(.837 .128 66.29);
@@ -57,10 +58,20 @@ body {
   font-feature-settings: "ss01", "cv11";
 }
 
+/* Sistema tipografico: JetBrains Mono per titoli, navigazione e cifre
+   (identità "da builder"), Hanken Grotesk per i testi da leggere. */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+    font-feature-settings: normal;
+  }
+}
+
 /* Cifre allineate ovunque servano numeri confrontabili */
 .tabular,
 .font-mono {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: normal;
 }
 
 /* Le scritte usano le dimensioni dichiarate nelle classi: niente boost globale */

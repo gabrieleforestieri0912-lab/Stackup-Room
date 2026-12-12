@@ -111,7 +111,7 @@ const Navbar = () => {
        className="relative w-7 h-7 sm:w-9 sm:h-9 object-contain drop-shadow-sm"
       />
      </div>
-      <span className="font-semibold text-base text-white tracking-tight">
+      <span className="font-mono font-semibold text-[15px] text-white">
         Stackup Room
       </span>
     </Link>
@@ -125,7 +125,7 @@ const Navbar = () => {
         key={link.path}
         href={link.path}
           className={`
-           relative px-3 py-1 text-sm font-medium transition-colors duration-300
+           relative px-3 py-1 font-mono text-[13px] font-medium transition-colors duration-300
            ${isActive
              ? 'text-white'
              : 'text-white/70 hover:text-white'
@@ -154,7 +154,7 @@ const Navbar = () => {
       <div className="hidden md:flex items-center gap-3">
         <Link
          href="/resources"
-          className="px-4 py-1.5 rounded-md border border-zinc-700 hover:border-orange-500 text-white text-sm font-bold transition-colors"
+          className="px-4 py-1.5 rounded-md border border-zinc-700 hover:border-orange-500 text-white font-mono text-[13px] font-medium transition-colors"
         >
          Risorse
         </Link>
@@ -341,7 +341,7 @@ const Navbar = () => {
          >
           <Link
            href={link.path}
-           className={`text-sm font-bold ${pathname === link.path ? 'text-white' : 'text-white/70 hover:text-white'} transition-colors`}
+           className={`font-mono text-sm font-medium ${pathname === link.path ? 'text-white' : 'text-white/70 hover:text-white'} transition-colors`}
           >
            {link.name}
          {link.path === '/room' && (
