@@ -177,3 +177,25 @@ class RankRow {
         startups: (j['startups'] as List? ?? []).map((e) => e.toString()).toList(),
       );
 }
+
+/// Percorso delle task di "Oggi", come la pagina planner del web: senza
+/// startup si leggono quelle "in arrivo", con una startup anche queste.
+String tasksPath(String? startupId) => startupId == null
+    ? '/api/room/tasks?unassigned=1'
+    : '/api/room/tasks?startup_id=$startupId&include_unassigned=1';
+
+/// Stato dell'abbonamento alla Room (GET /api/room/subscription).
+class RoomSubscription {
+  const RoomSubscription({this.active = false, this.status});
+
+  final bool active;
+  final String? status;
+
+  /// Pagamento rifiutato: l'abbonamento esiste ma va sistemato dal sito.
+  bool get paymentIssue => status == 'past_due' || status == 'unpaid';
+
+  factory RoomSubscription.fromJson(Map<String, dynamic> j) => RoomSubscription(
+        active: j['active'] == true,
+        status: j['status']?.toString(),
+      );
+}

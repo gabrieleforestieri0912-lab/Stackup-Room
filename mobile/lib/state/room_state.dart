@@ -13,6 +13,9 @@ class RoomState extends ChangeNotifier {
   String? startupId;
   Map<String, dynamic> profile = {};
   Streak streak = Streak();
+
+  /// null finché non si sa: la sezione Room aspetta prima di decidere.
+  RoomSubscription? subscription;
   bool loading = false;
   String? error;
 
@@ -51,7 +54,7 @@ class RoomState extends ChangeNotifier {
       }
       final p = await api.get('/api/room/profile');
       profile = (p['profile'] as Map<String, dynamic>?) ?? {};
-      await refreshStreak();
+      await Future.wait([refreshStreak(), refreshSubscription()]);
     } catch (e) {
       error = e.toString();
     }
@@ -72,6 +75,19 @@ class RoomState extends ChangeNotifier {
     } catch (_) {
       // streak non critico
     }
+  }
+
+  /// Community e classifiche complete sono per gli abbonati (come sul web).
+  /// In caso di errore di rete si mostra la versione bloccata: il server
+  /// resta comunque l'unico a decidere chi vede cosa.
+  Future<void> refreshSubscription() async {
+    try {
+      final j = await api.get('/api/room/subscription');
+      subscription = RoomSubscription.fromJson(j);
+    } catch (_) {
+      subscription = const RoomSubscription();
+    }
+    notifyListeners();
   }
 
   Future<void> markShipped() async {

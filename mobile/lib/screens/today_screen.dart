@@ -43,16 +43,16 @@ class _TodayScreenState extends State<TodayScreen> {
     final state = context.read<RoomState>();
     final api = context.read<ApiClient>();
     final sid = state.startupId;
-    if (sid == null) {
-      setState(() {
-        _loadingTasks = false;
-      });
-      return;
-    }
+    _loadedSid = sid ?? '';
     setState(() => _loadingTasks = true);
     try {
-      final t = await api.get('/api/room/tasks?startup_id=$sid');
-      final s = await api.get('/api/room/standups?startup_id=$sid&day=${utcDay()}');
+      // Le task esistono anche senza startup (le prime nascono dal focus
+      // scelto nell'onboarding): "Oggi" non resta mai vuoto.
+      final t = await api.get(tasksPath(sid));
+      final s = sid == null
+          ? const <String, dynamic>{}
+          : await api.get('/api/room/standups?startup_id=$sid&day=${utcDay()}');
+      if (!mounted) return;
       setState(() {
         _tasks = (t['tasks'] as List? ?? [])
             .whereType<Map<String, dynamic>>()
@@ -130,7 +130,6 @@ class _TodayScreenState extends State<TodayScreen> {
     final api = context.read<ApiClient>();
     final state = context.read<RoomState>();
     final sid = state.startupId;
-    if (sid == null) return;
     try {
       final j = await api.post('/api/room/tasks', {
         'title': title.text.trim(),
@@ -175,10 +174,7 @@ class _TodayScreenState extends State<TodayScreen> {
     final name = state.firstName;
 
     // Carica task/standup appena la startup attiva è disponibile.
-    if (!_loadingTasks &&
-        state.startupId != null &&
-        _loadedSid != state.startupId) {
-      _loadedSid = state.startupId;
+    if (!_loadingTasks && !state.loading && _loadedSid != (state.startupId ?? '')) {
       Future.microtask(_load);
     }
 
@@ -296,10 +292,15 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
           const SizedBox(height: 12),
 
-          // Standup
+          // Standup: legato a una startup, come sul web
           SectionCard(
             kicker: 'Standup quotidiano',
-            child: Column(
+            child: state.startupId == null
+                ? const Text(
+                    'Lo standup è legato a una startup. Aggiungila dal sito e lo ritrovi qui.',
+                    style: TextStyle(color: RoomTheme.textFaint, fontSize: 13, height: 1.4),
+                  )
+                : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _StandupField(

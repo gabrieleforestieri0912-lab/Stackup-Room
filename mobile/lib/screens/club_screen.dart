@@ -1,31 +1,42 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../services/api_client.dart';
+import '../state/room_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'shell_screen.dart';
 
 /// Tab "Room": stessa sezione di /room/community sul web.
 /// Per ora Chat live e Classifiche; forum, rete ed eventi restano sul web.
+///
+/// Chi non è abbonato vede un'anteprima graduata, come sul web: chat
+/// d'esempio sfocata con la scrittura disattivata, classifiche con cifre vere
+/// e nomi già mascherati dal server, e una barra "Entra nella Room" in basso.
 class ClubScreen extends StatelessWidget {
   const ClubScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const DefaultTabController(
+    final sub = context.watch<RoomState>().subscription;
+    if (sub == null) {
+      return const Center(child: CircularProgressIndicator(color: RoomTheme.room));
+    }
+    final locked = !sub.active;
+    return DefaultTabController(
       length: 2,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
             child: PageTitle('La Room'),
           ),
-          TabBar(
+          const TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             padding: EdgeInsets.symmetric(horizontal: 4),
@@ -33,11 +44,215 @@ class ClubScreen extends StatelessWidget {
           ),
           Expanded(
             child: TabBarView(
-              children: [ChatTab(), RanksTab()],
+              children: locked
+                  ? const [LockedChatTab(), RanksTab(locked: true)]
+                  : const [ChatTab(), RanksTab()],
             ),
+          ),
+          if (locked) JoinBar(subscription: sub),
+        ],
+      ),
+    );
+  }
+}
+
+/// Barra fissa per chi non è abbonato. Niente link di pagamento dentro
+/// l'app (regole degli store sui contenuti digitali): l'abbonamento si
+/// attiva dal sito e qui si aggiorna lo stato.
+class JoinBar extends StatefulWidget {
+  const JoinBar({super.key, required this.subscription});
+
+  final RoomSubscription subscription;
+
+  @override
+  State<JoinBar> createState() => _JoinBarState();
+}
+
+class _JoinBarState extends State<JoinBar> {
+  bool _checking = false;
+
+  Future<void> _recheck() async {
+    setState(() => _checking = true);
+    final state = context.read<RoomState>();
+    await state.refreshSubscription();
+    if (!mounted) return;
+    setState(() => _checking = false);
+    if (state.subscription?.active != true) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Nessun abbonamento attivo su questo account.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final issue = widget.subscription.paymentIssue;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      decoration: BoxDecoration(
+        color: RoomTheme.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: RoomTheme.border),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: RoomTheme.room.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: RoomTheme.room.withValues(alpha: 0.3)),
+            ),
+            child: const Icon(Icons.lock_outline, size: 18, color: RoomTheme.room),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  issue ? 'Pagamento non riuscito' : 'Entra nella Room',
+                  style: const TextStyle(color: RoomTheme.text, fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+                Text(
+                  issue
+                      ? 'Aggiorna il metodo di pagamento dal sito'
+                      : "Chat e classifiche complete con l'abbonamento, che si attiva dal sito",
+                  style: const TextStyle(color: RoomTheme.textFaint, fontSize: 12, height: 1.3),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          TextButton(
+            onPressed: _checking ? null : _recheck,
+            child: _checking
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: RoomTheme.room),
+                  )
+                : const Text('Aggiorna', style: TextStyle(color: RoomTheme.room)),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Contenuto d'esempio sfocato con una pillola "Solo abbonati" al centro.
+/// L'anteprima è esclusa dall'accessibilità e dai tocchi.
+class LockedPreview extends StatelessWidget {
+  const LockedPreview({super.key, required this.caption, required this.child});
+
+  final String caption;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ExcludeSemantics(
+          child: IgnorePointer(
+            child: ImageFiltered(
+              imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+              child: Opacity(opacity: 0.8, child: child),
+            ),
+          ),
+        ),
+        const Positioned(
+          top: 8,
+          left: 16,
+          child: Text("Anteprima d'esempio", style: TextStyle(color: RoomTheme.textFaint, fontSize: 11)),
+        ),
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.6),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: RoomTheme.border),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.lock_outline, size: 14, color: RoomTheme.text),
+                      SizedBox(width: 6),
+                      Text('Solo abbonati', style: TextStyle(color: RoomTheme.text, fontSize: 12, fontWeight: FontWeight.w500)),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  caption,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: RoomTheme.textDim, fontSize: 14),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// Messaggi d'esempio: per chi non è abbonato la chat vera non arriva mai.
+final _sampleMessages = [
+  ChatMessage(id: 's1', author: '@marta', body: 'Lanciato il piano annuale: 3 clienti nelle prime 24 ore', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 12)),
+  ChatMessage(id: 's2', author: '@luca', body: 'Qualcuno ha provato a mettere il prezzo in pagina subito?', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 20)),
+  ChatMessage(id: 's3', author: '@giulia', body: 'Io sì, meno iscritti ma molto più motivati', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 24)),
+  ChatMessage(id: 's4', author: '@paolo', body: 'Standup fatto, oggi chiudo la pagina di onboarding', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 31)),
+  ChatMessage(id: 's5', author: '@sara', body: 'Chi è in call alle 18 per la demo?', mine: false, createdAt: DateTime.utc(2026, 1, 1, 9, 40)),
+];
+
+class LockedChatTab extends StatelessWidget {
+  const LockedChatTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: LockedPreview(
+            caption: 'I founder della Room si scrivono qui ogni giorno',
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 28, 16, 8),
+              children: [for (final m in _sampleMessages) _MessageBubble(m: m)],
+            ),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+          child: Semantics(
+            label: 'Abbonati per scrivere nella chat',
+            child: Container(
+              height: 48,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              decoration: BoxDecoration(
+                color: RoomTheme.surface,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: RoomTheme.hairline),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.lock_outline, size: 16, color: RoomTheme.textFaint),
+                  SizedBox(width: 8),
+                  Text('Abbonati per scrivere in #generale', style: TextStyle(color: RoomTheme.textFaint, fontSize: 14)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -290,7 +505,11 @@ class _MessageBubble extends StatelessWidget {
 
 /// Classifiche Ricavi / Punti con podio, come RanksTab.tsx sul web.
 class RanksTab extends StatefulWidget {
-  const RanksTab({super.key});
+  const RanksTab({super.key, this.locked = false});
+
+  /// Chi non è abbonato riceve dal server righe senza identità: qui i nomi
+  /// segnaposto vengono solo sfocati.
+  final bool locked;
 
   @override
   State<RanksTab> createState() => _RanksTabState();
@@ -373,9 +592,9 @@ class _RanksTabState extends State<RanksTab> {
                   : 'Classifica vuota per ora.',
             )
           else ...[
-            for (final r in _rows.take(3)) _PodiumRow(row: r, value: _value(r)),
+            for (final r in _rows.take(3)) _PodiumRow(row: r, value: _value(r), locked: widget.locked),
             if (_rows.length > 3) const SizedBox(height: 8),
-            for (final r in _rows.skip(3)) _RankLine(row: r, value: _value(r)),
+            for (final r in _rows.skip(3)) _RankLine(row: r, value: _value(r), locked: widget.locked),
           ],
         ],
       ),
@@ -390,10 +609,11 @@ Color _medal(int rank) => switch (rank) {
     };
 
 class _PodiumRow extends StatelessWidget {
-  const _PodiumRow({required this.row, required this.value});
+  const _PodiumRow({required this.row, required this.value, this.locked = false});
 
   final RankRow row;
   final String value;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -415,7 +635,7 @@ class _PodiumRow extends StatelessWidget {
               style: TextStyle(color: c, fontSize: 16, fontWeight: FontWeight.w600),
             ),
           ),
-          Expanded(child: _Owner(row: row)),
+          Expanded(child: _Owner(row: row, locked: locked)),
           Text(
             value,
             style: const TextStyle(
@@ -432,10 +652,11 @@ class _PodiumRow extends StatelessWidget {
 }
 
 class _RankLine extends StatelessWidget {
-  const _RankLine({required this.row, required this.value});
+  const _RankLine({required this.row, required this.value, this.locked = false});
 
   final RankRow row;
   final String value;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -457,7 +678,7 @@ class _RankLine extends StatelessWidget {
               ),
             ),
           ),
-          Expanded(child: _Owner(row: row)),
+          Expanded(child: _Owner(row: row, locked: locked)),
           Text(
             value,
             style: const TextStyle(
@@ -473,9 +694,10 @@ class _RankLine extends StatelessWidget {
 }
 
 class _Owner extends StatelessWidget {
-  const _Owner({required this.row});
+  const _Owner({required this.row, this.locked = false});
 
   final RankRow row;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -488,15 +710,25 @@ class _Owner extends StatelessWidget {
         Row(
           children: [
             Flexible(
-              child: Text(
-                row.owner,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: RoomTheme.text,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              child: locked
+                  ? Semantics(
+                      label: 'Nome visibile agli abbonati',
+                      child: ExcludeSemantics(
+                        child: ImageFiltered(
+                          imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                          child: Text(row.owner, style: const TextStyle(color: RoomTheme.text, fontSize: 14)),
+                        ),
+                      ),
+                    )
+                  : Text(
+                      row.owner,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: RoomTheme.text,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
             ),
             if (row.verified) ...[
               const SizedBox(width: 6),
@@ -504,7 +736,7 @@ class _Owner extends StatelessWidget {
             ],
           ],
         ),
-        if (sub != null)
+        if (sub != null && !locked)
           Text(
             sub,
             maxLines: 1,
