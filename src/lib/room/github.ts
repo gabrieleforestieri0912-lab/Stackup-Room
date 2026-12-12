@@ -40,11 +40,9 @@ async function fetchCalendarCounts(username: string): Promise<Map<string, number
 
 // Fallback senza token: eventi pubblici (copertura ~90 giorni).
 async function fetchEventCounts(username: string): Promise<Map<string, number>> {
-  const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'stackup-room' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const counts = new Map<string, number>();
   for (let page = 1; page <= 3; page++) {
-    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=100&page=${page}`, { headers });
+    const res = await ghGet(`https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=100&page=${page}`);
     if (res.status === 404) throw new Error('Utente GitHub non trovato');
     if (!res.ok) throw new Error('GitHub non raggiungibile, riprova più tardi');
     const events = (await res.json()) as Array<{ type: string; created_at: string; payload?: { commits?: unknown[] } }>;
@@ -86,18 +84,31 @@ export type GithubProfilePreview = {
   repos: GithubRepoPreview[];
 };
 
-function ghHeaders(): Record<string, string> {
+function ghHeaders(withToken = true): Record<string, string> {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'stackup-room' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  if (withToken && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   return headers;
+}
+
+/**
+ * GET su un endpoint pubblico di GitHub. Se il token è scaduto o revocato
+ * GitHub risponde 401 anche alle risorse pubbliche: in quel caso si riprova
+ * senza token (limite anonimo di 60 richieste/ora per IP), così un token da
+ * rinnovare non blocca onboarding e anteprime.
+ */
+export async function ghGet(url: string): Promise<Response> {
+  const res = await fetch(url, { headers: ghHeaders() });
+  if (res.status !== 401 || !process.env.GITHUB_TOKEN) return res;
+  console.warn('[github] GITHUB_TOKEN rifiutato (401): riprovo senza token. Rinnova il token.');
+  return fetch(url, { headers: ghHeaders(false) });
 }
 
 // Anteprima pubblica da username: profilo + repo aggiornati di recente. Solo lettura.
 export async function fetchGithubProfile(username: string): Promise<GithubProfilePreview> {
   const u = encodeURIComponent(username);
   const [pRes, rRes] = await Promise.all([
-    fetch(`https://api.github.com/users/${u}`, { headers: ghHeaders() }),
-    fetch(`https://api.github.com/users/${u}/repos?per_page=6&sort=updated`, { headers: ghHeaders() }),
+    ghGet(`https://api.github.com/users/${u}`),
+    ghGet(`https://api.github.com/users/${u}/repos?per_page=6&sort=updated`),
   ]);
   if (pRes.status === 404) throw new Error('Utente GitHub non trovato');
   if (!pRes.ok) throw new Error('GitHub non raggiungibile, riprova più tardi');
