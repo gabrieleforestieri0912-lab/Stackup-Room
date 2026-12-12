@@ -28,69 +28,91 @@ REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON profiles FROM anon, authenticated;
 -- Tabelle Room: da FOR ALL a FOR SELECT (solo le proprie righe)
 -- ---------------------------------------------------------------------------
 DROP POLICY IF EXISTS ai_consents_owner ON ai_consents;
+DROP POLICY IF EXISTS ai_consents_read ON ai_consents;
 CREATE POLICY ai_consents_read ON ai_consents FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS startups_owner ON startups;
+DROP POLICY IF EXISTS startups_read ON startups;
 CREATE POLICY startups_read ON startups FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS tasks_owner ON tasks;
+DROP POLICY IF EXISTS tasks_read ON tasks;
 CREATE POLICY tasks_read ON tasks FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS standups_owner ON standups;
+DROP POLICY IF EXISTS standups_read ON standups;
 CREATE POLICY standups_read ON standups FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS blocks_owner ON time_blocks;
+DROP POLICY IF EXISTS time_blocks_read ON time_blocks;
 CREATE POLICY time_blocks_read ON time_blocks FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS goals_owner ON goals;
+DROP POLICY IF EXISTS goals_read ON goals;
 CREATE POLICY goals_read ON goals FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS ship_owner ON ship_days;
+DROP POLICY IF EXISTS ship_days_read ON ship_days;
 CREATE POLICY ship_days_read ON ship_days FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS chat_owner ON chat_messages;
+DROP POLICY IF EXISTS chat_messages_read ON chat_messages;
 CREATE POLICY chat_messages_read ON chat_messages FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS chatreact_owner ON chat_reactions;
+DROP POLICY IF EXISTS chat_reactions_read ON chat_reactions;
 CREATE POLICY chat_reactions_read ON chat_reactions FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS ftopic_owner ON forum_topics;
+DROP POLICY IF EXISTS forum_topics_read ON forum_topics;
 CREATE POLICY forum_topics_read ON forum_topics FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS fpost_owner ON forum_posts;
+DROP POLICY IF EXISTS forum_posts_read ON forum_posts;
 CREATE POLICY forum_posts_read ON forum_posts FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS freact_owner ON forum_reactions;
+DROP POLICY IF EXISTS forum_reactions_read ON forum_reactions;
 CREATE POLICY forum_reactions_read ON forum_reactions FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS net_owner ON network_posts;
+DROP POLICY IF EXISTS network_posts_read ON network_posts;
 CREATE POLICY network_posts_read ON network_posts FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS ev_owner ON events;
+DROP POLICY IF EXISTS events_read ON events;
 CREATE POLICY events_read ON events FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS rsvp_owner ON event_rsvps;
+DROP POLICY IF EXISTS event_rsvps_read ON event_rsvps;
 CREATE POLICY event_rsvps_read ON event_rsvps FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS blocks_owner ON blocks;
+DROP POLICY IF EXISTS blocks_read ON blocks;
 CREATE POLICY blocks_read ON blocks FOR SELECT USING (auth.uid() = blocker_id);
 
 DROP POLICY IF EXISTS notif_owner ON notifications;
+DROP POLICY IF EXISTS notifications_read ON notifications;
 CREATE POLICY notifications_read ON notifications FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS ais_owner ON ai_sessions;
+DROP POLICY IF EXISTS ai_sessions_read ON ai_sessions;
 CREATE POLICY ai_sessions_read ON ai_sessions FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS aim_owner ON ai_messages;
+DROP POLICY IF EXISTS ai_messages_read ON ai_messages;
 CREATE POLICY ai_messages_read ON ai_messages FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS aiu_owner ON ai_usage;
+DROP POLICY IF EXISTS ai_usage_read ON ai_usage;
 CREATE POLICY ai_usage_read ON ai_usage FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS trackers_owner ON custom_trackers;
+DROP POLICY IF EXISTS custom_trackers_read ON custom_trackers;
 CREATE POLICY custom_trackers_read ON custom_trackers FOR SELECT USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS entries_owner ON tracker_entries;
+DROP POLICY IF EXISTS tracker_entries_read ON tracker_entries;
 CREATE POLICY tracker_entries_read ON tracker_entries FOR SELECT USING (auth.uid() = user_id);
 
 -- ---------------------------------------------------------------------------
