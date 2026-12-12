@@ -37,7 +37,7 @@ function Logo({ s, onUploaded }: { s: Startup; onUploaded: (url: string) => void
     <label title="Carica un logo dal computer"
       className={`relative shrink-0 cursor-pointer group ${busy ? 'opacity-60 pointer-events-none' : ''}`}>
       {(!s.logo_url || err) ? (
-        <div aria-hidden className="w-10 h-10 rounded-xl bg-room/20 text-room flex items-center justify-center font-extrabold">
+        <div aria-hidden className="w-10 h-10 rounded-xl bg-room/20 text-room flex items-center justify-center font-semibold">
           {s.name.charAt(0).toUpperCase()}
         </div>
       ) : (
@@ -45,7 +45,7 @@ function Logo({ s, onUploaded }: { s: Startup; onUploaded: (url: string) => void
         // eslint-disable-next-line @next/next/no-img-element
         <img src={s.logo_url} alt="" className="w-10 h-10 rounded-xl object-contain bg-zinc-900" onError={() => setErr(true)} loading="lazy" />
       )}
-      <span className="absolute inset-0 rounded-xl bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[9px] font-black uppercase text-white">
+      <span className="absolute inset-0 rounded-xl bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[9px] font-semibold text-white">
         Logo
       </span>
       <input type="file" accept="image/*" className="hidden" aria-label={`Carica logo di ${s.name}`}
@@ -175,7 +175,7 @@ export default function StartupTab() {
 
   return (
     <div>
-      <h2 className="text-[15px] font-extrabold tracking-tight mb-1">Le tue startup.</h2>
+      <h2 className="text-[15px] font-semibold tracking-tight mb-1">Le tue startup.</h2>
       <p className="text-sm text-zinc-400 mb-6">Revenue sotto = auto-dichiarata. Collega Stripe per quella verificata (✓), ben distinta.</p>
       {err && <div className="mb-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold rounded-xl" role="alert">{err}</div>}
       {msg && <div className="mb-4 p-3 bg-room/10 border border-room/20 text-room-bright text-xs font-bold rounded-xl" role="status">{msg}</div>}
@@ -210,12 +210,12 @@ export default function StartupTab() {
                 <button onClick={() => remove(s.id)} aria-label={`Elimina ${s.name}`} className="p-2 text-zinc-600 hover:text-red-400"><Trash2 size={16} /></button>
               </div>
               <div className="grid grid-cols-2 gap-3 mt-4">
-                <label className="text-[10px] font-mono font-black uppercase tracking-widest text-zinc-500">Stadio
+                <label className="text-[10px] font-mono font-semibold text-zinc-500">Stadio
                   <select aria-label="Stadio" className={`${input} mt-1`} value={s.stage} onChange={(e) => update(s.id, { stage: e.target.value })}>
                     {STAGES.map((st) => <option key={st} value={st}>{st}</option>)}
                   </select>
                 </label>
-                <label className="text-[10px] font-mono font-black uppercase tracking-widest text-zinc-500">Revenue/mese € (dichiarata)
+                <label className="text-[10px] font-mono font-semibold text-zinc-500">Revenue/mese € (dichiarata)
                   <input aria-label="Revenue auto-dichiarata" type="number" min={0} step={1} className={`${input} mt-1`}
                     defaultValue={s.revenue_self_cents != null ? s.revenue_self_cents / 100 : ''}
                     placeholder="0"

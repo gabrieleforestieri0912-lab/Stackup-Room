@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin } from '../../../../lib/supabase-admin';
+import { supabaseAdmin, freshAuthClient } from '../../../../lib/supabase-admin';
 import { rateLimit, rateLimitKey } from '../../../../lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const emailLower = email.toLowerCase();
-    const { data: signInData, error: signInError } = await supabaseAdmin.auth.signInWithPassword({
+    const { data: signInData, error: signInError } = await freshAuthClient().auth.signInWithPassword({
       email: emailLower,
       password,
     });

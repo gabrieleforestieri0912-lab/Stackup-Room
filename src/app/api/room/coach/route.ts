@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { unauthorized } from '@/lib/room/api';
 import { requireMember } from '@/lib/room/community';
-import { COACH_MODES, buildContext, systemPrompt, streamCoach, checkUsage, bumpUsage, aiAllowed, type CoachMode } from '@/lib/room/coach';
+import { COACH_MODES, buildContext, systemPrompt, streamCoach, checkUsage, reserveUsage, releaseUsage, aiAllowed, type CoachMode } from '@/lib/room/coach';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -59,6 +59,10 @@ export async function POST(req: NextRequest) {
     content: m.content.slice(0, 4000),
   })), { role: 'user' as const, content: text }];
 
+  // Prenotazione atomica del limite giornaliero subito prima del provider.
+  const slot = await reserveUsage(user.id);
+  if (!slot.ok) return sseError(`Limite giornaliero raggiunto (${slot.limit} messaggi). Riprova domani.`);
+
   const stream = new ReadableStream({
     async start(controller) {
       const enc = new TextEncoder();
@@ -68,10 +72,12 @@ export async function POST(req: NextRequest) {
         const { text: full } = await streamCoach(system, messages, (t) => send({ text: t }));
         if (full) {
           await supabaseAdmin.from('ai_messages').insert({ session_id: sessionId, user_id: user!.id, role: 'assistant', content: full.slice(0, 12000) });
-          await bumpUsage(user!.id);
+        } else {
+          await releaseUsage(user!.id, slot.day);
         }
         send({ done: true });
       } catch (e) {
+        await releaseUsage(user!.id, slot.day).catch(() => undefined);
         const code = e instanceof Error ? e.message : 'COACH_FAILED';
         send({
           error: code === 'COACH_NOT_CONFIGURED'

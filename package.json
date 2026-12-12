@@ -13,7 +13,7 @@
     "lint:mobile": "cd mobile && flutter analyze",
     "verify": "npm run lint && npm run typecheck && npm test && npm run build",
     "verify:mobile": "npm run lint:mobile && npm run test:mobile",
-    "verify:db": "./scripts/verify-migrations.sh"
+    "verify:db": "bash ./scripts/verify-migrations.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

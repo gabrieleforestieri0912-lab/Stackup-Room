@@ -1,7 +1,9 @@
 # Stackup Room — App Mobile (Flutter)
 
 App Flutter della **sezione Room** di Stackup Room: Oggi (standup, streak, task),
-Club (chat live), Coach (AI) e Tu (profilo, startup, GitHub).
+Room (chat live e classifiche), Coach (AI) e Tu (profilo, startup, GitHub).
+Nomi delle sezioni, copy e token di colore sono allineati alla Room web
+(`src/app/room/**`, `src/app/globals.css`).
 
 Parla con le **stesse API Next.js** del sito web (deploy Vercel), quindi non serve
 alcun backend extra: stesso account, stessi dati.
@@ -33,14 +35,11 @@ Tutto passa da `--dart-define`:
 ```bash
 # API su un altro dominio (es. build di preview)
 flutter run --dart-define=API_BASE=https://il-tuo-dominio.vercel.app
-
-# Accesso via codice email (OTP): serve l'URL Supabase del progetto
-flutter run --dart-define=SUPABASE_URL=https://xxxx.supabase.co
 ```
 
-Di default l'accesso è con **email + password** (le stesse credenziali del sito).
-L'OTP via email richiede `SUPABASE_URL` perché il codice va scambiato con una
-sessione direttamente su Supabase.
+Come sul web, l'accesso di default è con **codice via email** (OTP); in alternativa
+email + password. Il server restituisce direttamente il token di sessione, quindi
+non serve configurare Supabase nell'app. Un 401 riporta al login.
 
 ## Struttura
 
@@ -57,7 +56,7 @@ lib/
 ├── widgets/common.dart       # SectionCard, righe, formattazione date
 └── screens/
     ├── login_screen.dart     # Accesso (password o codice email)
-    ├── shell_screen.dart     # Navigazione: Oggi · Club · Coach · Tu
+    ├── shell_screen.dart     # Navigazione: Oggi, Room, Coach, Tu
     ├── today_screen.dart     # Saluto, streak, standup, task
     ├── club_screen.dart      # Chat live (polling 5s)
     ├── coach_screen.dart     # Coach AI in streaming (SSE)
@@ -71,8 +70,8 @@ lib/
 |---|---|
 | Login | `POST /api/auth/login`, `POST /api/auth/otp/request`, `POST /api/auth/otp/verify` |
 | Oggi | `GET /api/room/streak`, `POST /api/room/streak`, `GET/POST /api/room/standups`, `GET /api/room/tasks`, `PATCH /api/room/tasks/:id` |
-| Club | `GET /api/room/chat?since=…`, `POST /api/room/chat` |
-| Coach | `POST /api/room/coach` (SSE: `session_id`, `text`, `done`, `error`) |
+| Room | `GET /api/room/chat?limit=60` (polling 5 s, lista intera), `POST /api/room/chat`, `GET /api/room/leaderboard?type=revenue\|points` |
+| Coach | `POST /api/room/coach` (SSE: `session_id`, `text`, `done`, `error`; `NEED_CONSENT` apre il consenso AI) |
 | Tu | `GET /api/room/profile`, `PATCH /api/room/profile`, `GET /api/room/startups`, `GET /api/room/github` |
 
 ## Build release

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
-/// Card sezione con kicker maiuscolo, come nella web app.
+/// Card sezione con etichetta in sentence case, come le card della Room web.
 class SectionCard extends StatelessWidget {
   const SectionCard({super.key, required this.kicker, required this.child});
 
@@ -13,25 +13,24 @@ class SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: RoomTheme.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: RoomTheme.border),
+        border: Border.all(color: RoomTheme.hairline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            kicker.toUpperCase(),
+            kicker,
             style: const TextStyle(
               color: RoomTheme.textFaint,
-              fontSize: 11,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.6,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           child,
         ],
       ),
@@ -70,8 +69,9 @@ class SettingRow extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: RoomTheme.surface,
-                borderRadius: BorderRadius.circular(12),
+                color: const Color(0x0AFFFFFF),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: RoomTheme.hairline),
               ),
               child: Icon(icon, size: 18, color: RoomTheme.textDim),
             ),
@@ -85,7 +85,7 @@ class SettingRow extends StatelessWidget {
                     style: const TextStyle(
                       color: RoomTheme.text,
                       fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   if (desc != null)
@@ -138,3 +138,57 @@ String hhmm(DateTime t) =>
 
 String ddmmyyyy(DateTime t) =>
     '${t.day.toString().padLeft(2, '0')}/${t.month.toString().padLeft(2, '0')}/${t.year}';
+
+/// Titolo di pagina, come `RoomHeader` sul web (senza eyebrow).
+class PageTitle extends StatelessWidget {
+  const PageTitle(this.title, {super.key, this.sub, this.trailing});
+
+  final String title;
+  final String? sub;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  color: RoomTheme.text,
+                  fontSize: 24,
+                  height: 1.15,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.2,
+                ),
+              ),
+              if (sub != null) ...[
+                const SizedBox(height: 4),
+                Text(sub!, style: const TextStyle(color: RoomTheme.textFaint, fontSize: 13)),
+              ],
+            ],
+          ),
+        ),
+        if (trailing != null) trailing!,
+      ],
+    );
+  }
+}
+
+/// Iniziali (due lettere) come `initials()` di src/lib/avatar.ts.
+String initialsOf(String name) {
+  final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+  if (parts.isEmpty) return 'U';
+  if (parts.length == 1) {
+    final p = parts.first;
+    return (p.length >= 2 ? p.substring(0, 2) : p).toUpperCase();
+  }
+  return (parts.first[0] + parts.last[0]).toUpperCase();
+}
+
+/// Data del giorno come la usa il server (UTC, `YYYY-MM-DD`), identica al web.
+String utcDay([DateTime? t]) => (t ?? DateTime.now()).toUtc().toIso8601String().substring(0, 10);

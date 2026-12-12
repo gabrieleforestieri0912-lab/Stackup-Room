@@ -11,19 +11,24 @@ export const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
 });
 
 /**
- * Client con la anon key, per le chiamate pubbliche di auth (es. `verifyOtp`).
+ * Client anon usa-e-getta per i flussi che CREANO una sessione
+ * (`signInWithPassword`, `verifyOtp`).
  *
- * Da usare al posto di `supabaseAdmin.auth.verifyOtp`: l'endpoint /auth/v1/verify
- * autentica l'utente tramite il token OTP, e un JWT di servizio non è un
- * profilo utente valido per quel flusso.
+ * Mai chiamarli su `supabaseAdmin`: auth-js tiene la sessione in memoria anche
+ * con `persistSession: false`, e da lì in poi il client userebbe il JWT di
+ * quell'utente al posto della service key per tutte le query dell'istanza
+ * (RLS dell'utente sulle scritture di sistema, rate limit, webhook…).
+ * Un client nuovo per richiesta isola anche gli utenti tra loro.
  */
-export const supabaseAuth = createClient(supabaseUrl, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
-  auth: {
-    autoRefreshToken: false,
-    persistSession: false,
-    detectSessionInUrl: false,
-  },
-});
+export function freshAuthClient() {
+  return createClient(supabaseUrl, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
 
 export async function getAuthUser(token: string) {
   const { data: { user }, error } = await supabaseAdmin.auth.getUser(token);

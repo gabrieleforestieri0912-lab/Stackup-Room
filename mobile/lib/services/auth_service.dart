@@ -31,7 +31,11 @@ class AppUser {
 
 /// Autenticazione: riusa le API di login del sito (stesso account Supabase).
 class AuthService extends ChangeNotifier {
-  AuthService(this.api);
+  AuthService(this.api) {
+    api.onUnauthorized = () {
+      if (user != null) logout();
+    };
+  }
 
   final ApiClient api;
   AppUser? user;

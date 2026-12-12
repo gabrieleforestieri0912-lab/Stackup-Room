@@ -9,7 +9,7 @@ export default function TermsPage() {
  return (
   <div className="min-h-screen bg-black pt-20 md:pt-24 pb-16">
    <div className="max-w-3xl mx-auto px-6">
-    <h1 className="text-4xl font-jakarta font-black text-zinc-100 mb-8">Termini e Condizioni</h1>
+    <h1 className="text-4xl font-jakarta font-semibold text-zinc-100 mb-8">Termini e Condizioni</h1>
     <p className="text-sm text-zinc-400 mb-8">Ultimo aggiornamento: 5 settembre 2026</p>
     <div className="prose prose-slate max-w-none space-y-6 text-zinc-400">
      <p>Benvenuto su Stackup Room. Utilizzando la piattaforma accetti i seguenti termini.</p>

@@ -51,24 +51,24 @@ const Guide: React.FC = () => {
 <Badge small>Guida Startup AI</Badge>
   <h1 className="max-w-5xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl mb-6">
   Lancia la tua<br />
-  <span className="text-orange-400">
+  
   Startup AI da Solo.
-  </span>
+  
   </h1>
   <p className="text-lg text-zinc-400 font-medium leading-relaxed max-w-lg">
   Tutto quello che ti serve per passare dall'idea al primo utente pagante.
   Nessun fluff. Solo strategia pratica per sviluppatori solitari.
   </p>
   <div className="flex flex-wrap items-center gap-3 mt-6">
-  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-500/10 text-orange-400 text-[10px] font-bold uppercase tracking-wider rounded-lg">
+  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-500/10 text-orange-400 text-[10px] font-bold rounded-lg">
   <Zap size={12} />
   Per sviluppatori
   </span>
-  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-zinc-400 text-[10px] font-bold uppercase tracking-wider rounded-lg">
+  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-zinc-400 text-[10px] font-bold rounded-lg">
   <Cpu size={12} />
   AI-first
   </span>
-  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-zinc-400 text-[10px] font-bold uppercase tracking-wider rounded-lg">
+  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-zinc-400 text-[10px] font-bold rounded-lg">
   <DollarSign size={12} />
   Zero budget
   </span>
@@ -91,8 +91,8 @@ const Guide: React.FC = () => {
       { value: 'Gratis', label: 'Accesso immediato' },
     ].map((stat, i) => (
       <div key={i} className="p-5 bg-black/40 border border-zinc-800 rounded-xl text-center">
-        <div className="text-xl sm:text-2xl font-black text-white">{stat.value}</div>
-        <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] mt-1">{stat.label}</div>
+        <div className="text-xl sm:text-2xl font-semibold text-white">{stat.value}</div>
+        <div className="text-[10px] font-bold text-zinc-500 mt-1">{stat.label}</div>
       </div>
     ))}
   </motion.div>
@@ -104,17 +104,17 @@ const Guide: React.FC = () => {
   <Link
   key={card.id}
   href={card.href}
-   className="p-5 bg-black border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 group flex flex-col no-underline"
+   className="p-5 bg-black border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors group flex flex-col no-underline"
   >
   <div className="flex items-center gap-3 mb-3">
-   <div className="w-9 h-9 bg-orange-500/10 text-orange-300 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-orange-500/20 transition-all duration-500">
+   <div className="w-9 h-9 bg-orange-500/10 text-orange-300 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-orange-500/20 transition-colors">
   <Icon size={18} />
   </div>
-  <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{card.tag}</span>
+  <span className="text-[9px] font-semibold text-zinc-500">{card.tag}</span>
   </div>
-  <h3 className="text-sm font-black text-white mb-1.5 group-hover:text-orange-300 transition-colors">{card.title}</h3>
+  <h3 className="text-sm font-semibold text-white mb-1.5 group-hover:text-orange-300 transition-colors">{card.title}</h3>
   <p className="text-xs text-zinc-400 font-medium leading-relaxed line-clamp-2 flex-1">{card.desc}</p>
-  <span className="mt-3 text-xs font-black text-orange-300 group-hover:text-orange-200 transition-colors inline-flex items-center gap-1">
+  <span className="mt-3 text-xs font-semibold text-orange-300 group-hover:text-orange-200 transition-colors inline-flex items-center gap-1">
   Leggi guida <ArrowRight size={12} />
   </span>
   </Link>
@@ -129,8 +129,8 @@ const Guide: React.FC = () => {
     viewport={{ once: true, margin: "-60px" }}
     transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
   >
-    <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight text-center mb-8">
-      Cosa troverai nelle <span className="text-orange-400">guide</span>
+    <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight text-center mb-8">
+      Cosa troverai nelle guide
     </h2>
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
       {[
@@ -144,7 +144,7 @@ const Guide: React.FC = () => {
             <div className="w-10 h-10 bg-orange-500/10 text-orange-400 rounded-xl flex items-center justify-center mx-auto mb-4">
               <Icon size={20} />
             </div>
-            <h3 className="text-sm font-black text-white mb-2">{feat.title}</h3>
+            <h3 className="text-sm font-semibold text-white mb-2">{feat.title}</h3>
             <p className="text-xs text-zinc-400 font-medium leading-relaxed">{feat.desc}</p>
           </div>
         );
@@ -154,7 +154,6 @@ const Guide: React.FC = () => {
 
   {/* CTA */}
   <section className="bg-[#111] border border-zinc-800 p-10 sm:p-14 text-center relative overflow-hidden rounded-2xl">
-  <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-orange-500/5 blur-[120px] -z-10" />
   <div className="relative z-10 max-w-2xl mx-auto space-y-6">
  <motion.span
    initial={{ opacity: 0, y: 10 }}
@@ -168,10 +167,10 @@ const Guide: React.FC = () => {
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true }}
   transition={{ delay: 0.1 }}
-  className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-black text-white tracking-tight"
+  className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight"
   >
   Guide più approfondite,<br className="sm:hidden" />
-  <span className="text-orange-400">esempi e mentoring 1:1.</span>
+  esempi e mentoring 1:1
   </motion.h2>
   <motion.p
   initial={{ opacity: 0, y: 10 }}
@@ -191,13 +190,13 @@ const Guide: React.FC = () => {
   >
   <Link
  href="/register"
-   className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all shadow-lg shadow-orange-500/20 inline-flex items-center gap-2 rounded-xl"
+   className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-colors inline-flex items-center gap-2 rounded-xl"
   >
   Entra in Stackup Room <ArrowRight size={16} />
   </Link>
   <Link
  href="/courses"
-   className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-all rounded-xl"
+   className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl"
   >
   Esplora i Corsi
   </Link>

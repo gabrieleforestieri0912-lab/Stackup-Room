@@ -55,8 +55,6 @@ const Contact: React.FC = () => {
 
  return (
  <div className="min-h-screen bg-black/50 pt-24 lg:pt-28 pb-16 overflow-hidden relative">
- <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-orange-500/5 blur-[200px] -z-10"></div>
- <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-orange-500/5 blur-[150px] -z-10"></div>
 
  <div className="max-w-7xl mx-auto px-6">
  <div className="grid lg:grid-cols-12 gap-12 items-start">
@@ -66,8 +64,8 @@ const Contact: React.FC = () => {
  initial={{ opacity: 0, x: -20 }}
  animate={{ opacity: 1, x: 0 }}
  >
- <span className="text-orange-400 font-mono text-[10px] font-black uppercase tracking-[0.3em] mb-4 block">Contattaci</span>
- <h1 className="text-4xl sm:text-4xl font-jakarta font-black text-zinc-100 tracking-tight leading-[1.1] mb-8">
+ <span className="text-orange-400 font-mono text-[10px] font-semibold mb-4 block">Contattaci</span>
+ <h1 className="text-4xl sm:text-4xl font-jakarta font-semibold text-zinc-100 tracking-tight leading-[1.1] mb-8">
  Parliamo del tuo <span className="text-orange-400 italic">Futuro.</span>
  </h1>
  <p className="text-lg text-zinc-400 font-medium leading-relaxed mb-8">
@@ -87,11 +85,11 @@ const Contact: React.FC = () => {
  transition={{ delay: 0.1 * i }}
  className="flex gap-6 group"
  >
- <div className="w-14 h-14 bg-black border border-zinc-800 shadow-sm flex items-center justify-center group-hover:border-orange-200 group-hover:shadow-lg group-hover:shadow-orange-500/5 transition-all duration-300 shrink-0 rounded-xl">
+ <div className="w-14 h-14 bg-black border border-zinc-800 shadow-sm flex items-center justify-center group-hover:border-orange-200 group-hover:shadow-lg group-hover:shadow-orange-500/5 transition-colors duration-300 shrink-0 rounded-xl">
  {item.i}
  </div>
  <div>
- <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-1">{item.t}</p>
+ <p className="text-xs font-bold text-zinc-400 mb-1">{item.t}</p>
  <p className="text-lg font-bold text-zinc-100 mb-1">{item.v}</p>
  <p className="text-sm text-zinc-400 font-medium">{item.s}</p>
  </div>
@@ -100,7 +98,7 @@ const Contact: React.FC = () => {
  </div>
 
  <div className="mt-16 pt-10 border-t border-zinc-800">
- <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-6">Seguici</p>
+ <p className="text-xs font-bold text-zinc-400 mb-6">Seguici</p>
  <div className="flex gap-4">
  {[
  { i: <Github size={20} />, h:"hover:bg-black", l:"GitHub" },
@@ -112,7 +110,7 @@ const Contact: React.FC = () => {
   key={i}
   href="#"
   aria-label={soc.l}
-  className={`w-12 h-12 bg-black border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white ${soc.h} transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 rounded-xl`}
+  className={`w-12 h-12 bg-black border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white ${soc.h} transition-colors duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 rounded-xl`}
   >
   {soc.i}
   </Link>
@@ -135,7 +133,7 @@ const Contact: React.FC = () => {
  <form className="space-y-6" onSubmit={handleSubmit}>
  <div className="grid sm:grid-cols-2 gap-6">
  <div className="space-y-2">
- <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1">Nome Completo</label>
+ <label className="text-xs font-bold text-zinc-400 ml-1">Nome Completo</label>
  <input
  type="text"
  name="name"
@@ -143,11 +141,11 @@ const Contact: React.FC = () => {
  onChange={handleChange}
  required
 placeholder="Mario Rossi"
-  className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-all outline-none text-zinc-100 font-medium placeholder:text-zinc-500 rounded-xl"
+  className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-colors outline-none text-zinc-100 font-medium placeholder:text-zinc-500 rounded-xl"
   />
   </div>
   <div className="space-y-2">
-  <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1">Email</label>
+  <label className="text-xs font-bold text-zinc-400 ml-1">Email</label>
  <input
  type="email"
  name="email"
@@ -155,15 +153,15 @@ placeholder="Mario Rossi"
  onChange={handleChange}
  required
 placeholder="mario@email.it"
-  className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-all outline-none text-zinc-100 font-medium placeholder:text-zinc-500 rounded-xl"
+  className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-colors outline-none text-zinc-100 font-medium placeholder:text-zinc-500 rounded-xl"
   />
   </div>
   </div>
 
  <div className="space-y-2">
- <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1">Oggetto</label>
+ <label className="text-xs font-bold text-zinc-400 ml-1">Oggetto</label>
  <div className="relative">
- <select name="subject" value={formData.subject} onChange={handleChange} className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-all outline-none text-zinc-100 font-medium appearance-none rounded-xl">
+ <select name="subject" value={formData.subject} onChange={handleChange} className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-colors outline-none text-zinc-100 font-medium appearance-none rounded-xl">
  <option>Informazioni Corsi</option>
  <option>Collaborazione Aziendale</option>
  <option>Mentoring Privato</option>
@@ -174,7 +172,7 @@ placeholder="mario@email.it"
  </div>
 
  <div className="space-y-2">
- <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1">Messaggio</label>
+ <label className="text-xs font-bold text-zinc-400 ml-1">Messaggio</label>
  <textarea
  name="message"
  value={formData.message}
@@ -182,14 +180,14 @@ placeholder="mario@email.it"
  required
  rows={5}
 placeholder="Come possiamo aiutarti?"
-  className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-all outline-none text-zinc-100 font-medium resize-none placeholder:text-zinc-500 rounded-xl"
+  className="w-full px-5 py-3 bg-black border border-zinc-800 focus:bg-black focus:border-orange-500 focus:ring-4 focus:ring-orange-500/5 transition-colors outline-none text-zinc-100 font-medium resize-none placeholder:text-zinc-500 rounded-xl"
   ></textarea>
  </div>
 
  <button
  type="submit"
  disabled={sending}
- className="w-full py-5 bg-black text-white font-jakarta font-black hover:bg-orange-600 active:scale-[0.98] transition-all shadow-xl shadow-black/10 flex items-center justify-center gap-3 group disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
+ className="w-full py-5 bg-black text-white font-jakarta font-semibold hover:bg-orange-600 active:scale-[0.98] transition-colors shadow-xl shadow-black/10 flex items-center justify-center gap-3 group disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
  >
  {sending ?'INVIO IN CORSO...' :'INVIA MESSAGGIO'}
  {sending ? (

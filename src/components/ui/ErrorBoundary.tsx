@@ -48,7 +48,7 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProps, E
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-3 bg-orange-600 text-white font-bold text-sm hover:bg-orange-500 transition-all rounded-xl"
+              className="px-6 py-3 bg-orange-600 text-white font-bold text-sm hover:bg-orange-500 transition-colors rounded-xl"
             >
               Ricarica pagina
             </button>

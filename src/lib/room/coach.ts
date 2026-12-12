@@ -21,13 +21,13 @@ export async function buildContext(userId: string): Promise<string> {
   let standups: Array<Record<string, unknown>> = [];
   if (sids.length > 0) {
     const [t, g] = await Promise.all([
-      supabaseAdmin.from('tasks').select('startup_id,title,priority,status,due_date').in('startup_id', sids).neq('status', 'done').order('created_at').limit(50),
-      supabaseAdmin.from('goals').select('startup_id,title,status,proof_note').in('startup_id', sids).eq('status', 'open').limit(30),
+      supabaseAdmin.from('tasks').select('startup_id,title,priority,status,due_date').eq('user_id', userId).in('startup_id', sids).neq('status', 'done').order('created_at').limit(50),
+      supabaseAdmin.from('goals').select('startup_id,title,status,proof_note').eq('user_id', userId).in('startup_id', sids).eq('status', 'open').limit(30),
     ]);
     tasks = t.data || [];
     goals = g.data || [];
     const today = new Date().toISOString().slice(0, 10);
-    const { data: su } = await supabaseAdmin.from('standups').select('startup_id,done,todo,blockers').in('startup_id', sids).eq('day', today);
+    const { data: su } = await supabaseAdmin.from('standups').select('startup_id,done,todo,blockers').eq('user_id', userId).in('startup_id', sids).eq('day', today);
     standups = su || [];
   }
   const nameOf = (sid: string) => (startups || []).find((s: { id: string }) => s.id === sid)?.name || sid;
@@ -124,11 +124,47 @@ export async function checkUsage(userId: string): Promise<{ used: number; limit:
   return { used, limit, ok: used < limit };
 }
 
-export async function bumpUsage(userId: string): Promise<void> {
+/**
+ * Prenota un messaggio del limite giornaliero in modo atomico (RPC), prima di
+ * chiamare il provider. `ok: false` = limite raggiunto.
+ */
+export async function reserveUsage(userId: string): Promise<{ ok: boolean; used: number; limit: number; day: string }> {
+  const limit = dailyLimit();
   const day = new Date().toISOString().slice(0, 10);
+  const { data, error } = await supabaseAdmin.rpc('reserve_ai_message', { p_user: userId, p_day: day, p_limit: limit });
+  // Database senza la migrazione 016 (funzione inesistente): vecchio conteggio,
+  // così codice e migrazione si possono rilasciare in qualunque ordine.
+  if (error && isMissingFunction(error)) return legacyReserve(userId, day, limit);
+  // Fail-closed: se il contatore non risponde il coach non parte.
+  if (error || !data) return { ok: false, used: limit, limit, day };
+  const res = data as { ok: boolean; used: number };
+  return { ok: Boolean(res.ok), used: Number(res.used) || 0, limit, day };
+}
+
+/** Restituisce il posto prenotato quando la risposta del coach fallisce. */
+export async function releaseUsage(userId: string, day: string): Promise<void> {
+  const { error } = await supabaseAdmin.rpc('release_ai_message', { p_user: userId, p_day: day });
+  if (error && isMissingFunction(error)) {
+    const { data } = await supabaseAdmin.from('ai_usage').select('messages').eq('user_id', userId).eq('day', day).maybeSingle();
+    if (data && data.messages > 0) {
+      await supabaseAdmin.from('ai_usage').update({ messages: data.messages - 1 }).eq('user_id', userId).eq('day', day);
+    }
+  }
+}
+
+/** PostgREST: funzione RPC non trovata (PGRST202) o Postgres 42883. */
+export function isMissingFunction(error: { code?: string; message?: string }): boolean {
+  return error.code === 'PGRST202' || error.code === '42883' || /could not find the function/i.test(error.message || '');
+}
+
+// Conteggio pre-016: lettura e incremento separati (non atomico).
+async function legacyReserve(userId: string, day: string, limit: number) {
   const { data } = await supabaseAdmin.from('ai_usage').select('messages').eq('user_id', userId).eq('day', day).maybeSingle();
-  if (data) await supabaseAdmin.from('ai_usage').update({ messages: data.messages + 1 }).eq('user_id', userId).eq('day', day);
+  const used = data?.messages || 0;
+  if (used >= limit) return { ok: false, used, limit, day };
+  if (data) await supabaseAdmin.from('ai_usage').update({ messages: used + 1 }).eq('user_id', userId).eq('day', day);
   else await supabaseAdmin.from('ai_usage').insert({ user_id: userId, day, messages: 1 });
+  return { ok: true, used: used + 1, limit, day };
 }
 
 // Speech-to-text dedicato (chiave solo server). Claude non accetta audio: senza provider

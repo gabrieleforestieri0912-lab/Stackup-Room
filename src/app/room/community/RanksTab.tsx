@@ -91,7 +91,7 @@ export default function RanksTab() {
 
   const revenue = (r: Row) => (
     <>
-      <p className="text-sm font-extrabold text-white whitespace-nowrap">
+      <p className="text-sm font-semibold text-white whitespace-nowrap">
         €{(amount(r) / 100).toLocaleString('it-IT')}
       </p>
       {r.verified
@@ -106,7 +106,7 @@ export default function RanksTab() {
 
   return (
     <div className="w-full">
-      <h2 className="text-[15px] font-extrabold tracking-tight">
+      <h2 className="text-[15px] font-semibold tracking-tight">
         {view === 'revenue' ? 'Chi ha guadagnato di più.' : 'Chi ha più punti.'}
       </h2>
       <p className="text-sm text-zinc-400 mt-1 mb-4">
@@ -119,7 +119,7 @@ export default function RanksTab() {
       <div className="grid grid-cols-2 gap-1 p-1 bg-zinc-950 border border-zinc-800 rounded-2xl mb-5" role="tablist" aria-label="Tipo di classifica">
         {([['revenue', 'Ricavi'], ['points', 'Punti']] as const).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={view === id} onClick={() => setView(id)}
-            className={`py-2.5 text-[13px] font-bold rounded-xl transition-all ${view === id ? 'bg-zinc-900 text-white border border-zinc-700' : 'text-zinc-500 hover:text-zinc-300 border border-transparent'}`}>
+            className={`py-2.5 text-[13px] font-bold rounded-xl transition-colors ${view === id ? 'bg-zinc-900 text-white border border-zinc-700' : 'text-zinc-500 hover:text-zinc-300 border border-transparent'}`}>
             {label}
           </button>
         ))}
@@ -139,7 +139,7 @@ export default function RanksTab() {
           <>
             {hasPodium && (
               <section aria-label="Podio" className="mb-8">
-                <h3 className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.18em] text-zinc-500 mb-3">
+                <h3 className="flex items-center gap-2 text-[11px] font-semibold text-zinc-500 mb-3">
                   <Trophy size={13} className="text-gold" /> Podio
                 </h3>
                 <ol className="grid grid-cols-3 items-end gap-2">
@@ -149,15 +149,15 @@ export default function RanksTab() {
                     const mine = isMine(r.owner);
                     return (
                       <li key={r.rank} className={`min-w-0 border rounded-2xl p-3 text-center ${m.ring} ${mine ? 'ring-1 ring-room/60' : ''} ${r.rank === 1 ? 'pb-5' : ''}`}>
-                        <span className={`block text-2xl font-black ${m.color}`}>{m.label}</span>
+                        <span className={`block text-2xl font-semibold ${m.color}`}>{m.label}</span>
                         <p className="mt-1 text-[13px] font-bold text-white truncate">
                           {r.owner} {mine && <span className="text-room">(tu)</span>}
                         </p>
                         <p className="text-[11px] text-zinc-500 truncate">{subtitle(r)}</p>
-                        <p className="mt-2 text-base font-extrabold text-white whitespace-nowrap">
+                        <p className="mt-2 text-base font-semibold text-white whitespace-nowrap">
                           €{(amount(r) / 100).toLocaleString('it-IT')}
                         </p>
-                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                        <p className="mt-1 text-[10px] font-bold text-zinc-500">
                           {r.verified ? '✓ verificato' : 'dichiarato'}
                         </p>
                       </li>
@@ -169,13 +169,13 @@ export default function RanksTab() {
 
             {rest.length > 0 && (
               <>
-                <h3 className="text-[11px] font-black uppercase tracking-[0.18em] text-zinc-500 mb-3">
+                <h3 className="text-[11px] font-semibold text-zinc-500 mb-3">
                   Classifica completa
                 </h3>
                 <ol className="space-y-2">
                   {rest.map((r) => (
                     <li key={`${r.rank}-${r.owner}`} className={`flex items-center gap-3 border rounded-2xl p-4 ${isMine(r.owner) ? 'border-room/60 bg-room/5' : 'border-zinc-800 bg-black'}`}>
-                      <span className="font-mono font-extrabold text-zinc-500 w-8">#{r.rank}</span>
+                      <span className="font-mono font-semibold text-zinc-500 w-8">#{r.rank}</span>
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-sm text-white truncate">{r.owner} {isMine(r.owner) && <span className="text-room">(tu)</span>}</p>
                         <p className="text-xs text-zinc-500 truncate">
@@ -202,7 +202,7 @@ export default function RanksTab() {
         <>
           {hasPointsPodium && (
             <section aria-label="Podio punti" className="mb-8">
-              <h3 className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.18em] text-zinc-500 mb-3">
+              <h3 className="flex items-center gap-2 text-[11px] font-semibold text-zinc-500 mb-3">
                 <Trophy size={13} className="text-gold" /> Podio
               </h3>
               <ol className="grid grid-cols-3 items-end gap-2">
@@ -211,11 +211,11 @@ export default function RanksTab() {
                   const mine = isMine(r.owner);
                   return (
                     <li key={r.rank} className={`min-w-0 border rounded-2xl p-3 text-center ${m.ring} ${mine ? 'ring-1 ring-room/60' : ''} ${r.rank === 1 ? 'pb-5' : ''}`}>
-                      <span className={`block text-2xl font-black ${m.color}`}>{m.label}</span>
+                      <span className={`block text-2xl font-semibold ${m.color}`}>{m.label}</span>
                       <p className="mt-1 text-[13px] font-bold text-white truncate">
                         {r.owner} {mine && <span className="text-room">(tu)</span>}
                       </p>
-                      <p className="mt-1 text-lg font-black text-white">{r.total} <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">punti</span></p>
+                      <p className="mt-1 text-lg font-semibold text-white">{r.total} <span className="text-[10px] font-bold text-zinc-500">punti</span></p>
                       <div className="mt-2 flex justify-center"><StatChips r={r} /></div>
                     </li>
                   );
@@ -226,19 +226,19 @@ export default function RanksTab() {
 
           {points.rest.length > 0 && (
             <>
-              <h3 className="text-[11px] font-black uppercase tracking-[0.18em] text-zinc-500 mb-3">
+              <h3 className="text-[11px] font-semibold text-zinc-500 mb-3">
                 Classifica completa
               </h3>
               <ol className="space-y-2">
                 {points.rest.map((r) => (
                   <li key={`${r.rank}-${r.owner}`} className={`flex items-start gap-3 border rounded-2xl p-4 ${isMine(r.owner) ? 'border-room/60 bg-room/5' : 'border-zinc-800 bg-black'}`}>
-                    <span className="font-mono font-extrabold text-zinc-500 w-8 shrink-0 pt-0.5">#{r.rank}</span>
+                    <span className="font-mono font-semibold text-zinc-500 w-8 shrink-0 pt-0.5">#{r.rank}</span>
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-sm text-white truncate">{r.owner} {isMine(r.owner) && <span className="text-room">(tu)</span>}</p>
                       <div className="mt-1"><StatChips r={r} /></div>
                     </div>
-                    <p className="text-sm font-extrabold text-white whitespace-nowrap shrink-0">
-                      {r.total} <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">punti</span>
+                    <p className="text-sm font-semibold text-white whitespace-nowrap shrink-0">
+                      {r.total} <span className="text-[10px] font-bold text-zinc-500">punti</span>
                     </p>
                   </li>
                 ))}

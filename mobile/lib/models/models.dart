@@ -8,10 +8,12 @@ class Startup {
     this.logoUrl,
     this.stage = 'idea',
     this.tagline,
+    this.archived = false,
   });
 
   final String id;
   final String name;
+  final bool archived;
   final String? domain;
   final String? logoUrl;
   final String stage;
@@ -24,6 +26,7 @@ class Startup {
         logoUrl: j['logo_url'] as String?,
         stage: j['stage']?.toString() ?? 'idea',
         tagline: j['tagline'] as String?,
+        archived: j['archived'] == true,
       );
 }
 
@@ -48,6 +51,8 @@ class ChatMessage {
 
   factory ChatMessage.fromJson(Map<String, dynamic> j) {
     final reply = j['reply'] as Map<String, dynamic>?;
+    // Il server marca `hidden` le anteprime di autori bloccati: non mostrarle.
+    final showReply = reply != null && reply['hidden'] != true;
     return ChatMessage(
       id: j['id']?.toString() ?? '',
       body: j['body']?.toString() ?? '',
@@ -55,8 +60,8 @@ class ChatMessage {
       mine: j['mine'] == true,
       createdAt: DateTime.tryParse(j['created_at']?.toString() ?? '') ??
           DateTime.now(),
-      replyAuthor: reply?['author'] as String?,
-      replyBody: reply?['body'] as String?,
+      replyAuthor: showReply ? reply['author'] as String? : null,
+      replyBody: showReply ? reply['body'] as String? : null,
     );
   }
 }
@@ -131,4 +136,44 @@ class CoachTurn {
   CoachTurn({required this.role, required this.text});
   final String role; // 'user' | 'assistant'
   final String text;
+}
+
+/// Riga della classifica (GET /api/room/leaderboard).
+class RankRow {
+  RankRow({
+    required this.rank,
+    required this.owner,
+    this.cents = 0,
+    this.currency = 'eur',
+    this.verified = false,
+    this.points = 0,
+    this.streak = 0,
+    this.apps = 0,
+    this.contributions = 0,
+    this.startups = const [],
+  });
+
+  final int rank;
+  final String owner;
+  final int cents;
+  final String currency;
+  final bool verified;
+  final int points;
+  final int streak;
+  final int apps;
+  final int contributions;
+  final List<String> startups;
+
+  factory RankRow.fromJson(Map<String, dynamic> j) => RankRow(
+        rank: (j['rank'] as num?)?.toInt() ?? 0,
+        owner: j['owner']?.toString() ?? 'Founder',
+        cents: ((j['total_cents'] ?? j['mrr_cents']) as num?)?.toInt() ?? 0,
+        currency: j['currency']?.toString() ?? 'eur',
+        verified: j['verified'] == true || j['mrr_verified'] == true,
+        points: (j['total'] as num?)?.toInt() ?? 0,
+        streak: (j['streak'] as num?)?.toInt() ?? 0,
+        apps: (j['apps'] as num?)?.toInt() ?? 0,
+        contributions: (j['contributions'] as num?)?.toInt() ?? 0,
+        startups: (j['startups'] as List? ?? []).map((e) => e.toString()).toList(),
+      );
 }

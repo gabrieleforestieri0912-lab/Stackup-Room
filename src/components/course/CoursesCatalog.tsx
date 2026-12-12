@@ -212,7 +212,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
   return (
     <Link
       href={href}
-      className="flex flex-col h-full group bg-black/60 border border-zinc-800 hover:border-orange-300/30 transition-all duration-500 overflow-hidden rounded-2xl no-underline"
+      className="flex flex-col h-full group bg-black/60 border border-zinc-800 hover:border-orange-300/30 transition-colors overflow-hidden rounded-2xl no-underline"
     >
       <div className="relative aspect-4/3 w-full overflow-hidden bg-linear-to-br from-zinc-900 via-black to-zinc-950 flex items-center justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -228,14 +228,14 @@ const CourseCard: React.FC<CourseCardProps> = ({
         <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent" />
 
         <div className="absolute bottom-3 left-3">
-          <div className="w-9 h-9 bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white shadow-lg rounded-xl group-hover:border-orange-300/40 group-hover:bg-black/80 transition-all duration-500">
+          <div className="w-9 h-9 bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white shadow-lg rounded-xl group-hover:border-orange-300/40 group-hover:bg-black/80 transition-colors">
             <Icon size={18} />
           </div>
         </div>
 
         {!isEnrolled && locked && (
           <div className="absolute bottom-3 right-3">
-            <div className="px-3.5 py-1.5 bg-orange-500/20 text-orange-300 font-black text-xs shadow-xl rounded-lg">
+            <div className="px-3.5 py-1.5 bg-orange-500/20 text-orange-300 font-semibold text-xs shadow-xl rounded-lg">
               Solo Membri
             </div>
           </div>
@@ -245,11 +245,11 @@ const CourseCard: React.FC<CourseCardProps> = ({
       <div className="p-5 flex flex-col grow gap-3">
         <div className="flex items-center gap-2">
           {tag && (
-            <span className="px-2.5 py-1 bg-orange-500/20 text-orange-300 text-[9px] rounded-lg font-black uppercase tracking-[0.2em]">
+            <span className="px-2.5 py-1 bg-orange-500/20 text-orange-300 text-[9px] rounded-lg font-semibold">
               {tag}
             </span>
           )}
-          <span className="px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[9px] font-black uppercase tracking-[0.2em] rounded-lg">
+          <span className="px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[9px] font-semibold rounded-lg">
             {level}
           </span>
         </div>
@@ -277,7 +277,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
                 e.stopPropagation();
                 router.push(`/courses/${slug}`);
               }}
-              className="flex-1 py-3.5 bg-orange-500/20 text-orange-400 border border-orange-400/20 font-bold text-sm text-center hover:bg-orange-500/30 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3.5 bg-orange-500/20 text-orange-400 border border-orange-400/20 font-bold text-sm text-center hover:bg-orange-500/30 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <CheckCircle2 size={16} />
               <span>Continua</span>
@@ -290,7 +290,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
                 e.stopPropagation();
                 router.push(`/courses/preview/${slug}`);
               }}
-              className="flex-1 py-3.5 bg-black text-white border border-zinc-800 font-bold text-sm text-center hover:border-orange-300 hover:text-orange-300 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3.5 bg-black text-white border border-zinc-800 font-bold text-sm text-center hover:border-orange-300 hover:text-orange-300 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Sblocca con Room</span>
               <ArrowRight size={14} />
@@ -302,7 +302,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
                 e.stopPropagation();
                 router.push(`/courses/${slug}`);
               }}
-              className="flex-1 py-3.5 bg-orange-600 text-white font-bold text-sm text-center hover:bg-orange-500 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 cursor-pointer"
+              className="flex-1 py-3.5 bg-orange-600 text-white font-bold text-sm text-center hover:bg-orange-500 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Inizia Gratis</span>
               <ArrowRight size={14} />
@@ -413,7 +413,7 @@ const CoursesCatalog: React.FC = () => {
         <div className="absolute inset-0 bg-orange-500/5 blur-3xl -z-10" />
         <div>
           <Badge>Il Metodo Stackup</Badge>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-jakarta font-black text-white mb-6 leading-[0.9] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-jakarta font-semibold text-white mb-6 leading-[0.9] tracking-tight">
             Più della teoria, <br />
             <span className="text-orange-400">risultati reali.</span>
           </h2>
@@ -434,7 +434,7 @@ const CoursesCatalog: React.FC = () => {
       {courses.length === 0 ? (
         <section>
           <div className="flex flex-col items-center mb-10 text-center">
-            <h2 className="text-2xl sm:text-3xl font-jakarta font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-jakarta font-semibold text-white tracking-tight">
               Esplora il Catalogo
             </h2>
             <p className="text-zinc-500 font-medium text-sm mt-2">
@@ -470,7 +470,7 @@ const CoursesCatalog: React.FC = () => {
             return (
               <section key={section}>
                 <div className="mb-8">
-                  <h2 className="text-2xl sm:text-3xl font-jakarta font-black text-white tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-jakarta font-semibold text-white tracking-tight">
                     {SECTION_CONFIG[section].title}
                   </h2>
                   <p className="text-zinc-500 font-medium text-sm mt-1">
@@ -509,10 +509,9 @@ const CoursesCatalog: React.FC = () => {
       )}
 
       <section className="bg-linear-to-br from-orange-500/10 via-black to-orange-600/5 border border-orange-500/10 p-10 sm:p-14 rounded-2xl relative overflow-hidden text-center">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/5 blur-[120px] -z-10" />
         <div className="relative z-10 max-w-2xl mx-auto space-y-6">
           <Badge>Stackup Room</Badge>
-          <h2 className="text-3xl sm:text-4xl font-jakarta font-black text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-jakarta font-semibold text-white tracking-tight">
             Sblocca <span className="text-orange-400">tutti i corsi.</span>
           </h2>
           <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
@@ -522,22 +521,22 @@ const CoursesCatalog: React.FC = () => {
           </p>
           <div className="grid grid-cols-3 gap-6 max-w-md mx-auto pt-4">
             <div className="text-center">
-              <div className="text-2xl font-black text-white">
+              <div className="text-2xl font-semibold text-white">
                 {courses.length}+
               </div>
-              <div className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">
+              <div className="text-[10px] text-zinc-500 font-bold">
                 Corsi
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-black text-white">100%</div>
-              <div className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">
+              <div className="text-2xl font-semibold text-white">100%</div>
+              <div className="text-[10px] text-zinc-500 font-bold">
                 Hands-on
               </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-black text-white">1:1</div>
-              <div className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">
+              <div className="text-2xl font-semibold text-white">1:1</div>
+              <div className="text-[10px] text-zinc-500 font-bold">
                 Mentoring
               </div>
             </div>
@@ -545,13 +544,13 @@ const CoursesCatalog: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link
               href="/register"
-              className="px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors inline-flex items-center gap-2"
             >
               Entra in Stackup Room <ArrowRight size={16} />
             </Link>
             <Link
               href="/paths"
-              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-all rounded-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl inline-flex items-center gap-2"
             >
               Esplora i percorsi <ArrowRight size={16} />
             </Link>

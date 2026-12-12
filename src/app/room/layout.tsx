@@ -23,13 +23,6 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
       {/* Cielo notturno stellato dietro tutti i contenuti Room */}
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
         <div className="absolute inset-0" style={{ background: '#05070b' }} />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(900px 500px at 15% -5%, rgba(77,224,201,0.08), transparent 60%), radial-gradient(1000px 600px at 85% 110%, rgba(79,70,229,0.10), transparent 60%), radial-gradient(600px 400px at 80% 0%, rgba(255,138,61,0.05), transparent 60%)',
-          }}
-        />
         <Starfield />
         <div
           className="absolute inset-0"
@@ -40,7 +33,7 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
       {/* Sidebar FISSA e sempre visibile su desktop (non apribibile/chiudibile) */}
       <aside
         aria-label="Navigazione Room"
-        className="hidden lg:flex fixed inset-y-0 left-0 z-50 w-64 shrink-0 bg-room-bg border-r border-zinc-800 flex-col"
+        className="hidden lg:flex fixed inset-y-0 left-0 z-50 w-64 shrink-0 bg-room-bg/95 backdrop-blur-sm border-r border-white/[0.06] flex-col"
       >
         <div className="flex-1 min-h-0 p-3 overflow-y-auto">
           <Suspense>
@@ -58,13 +51,13 @@ export default function RoomLayout({ children }: { children: React.ReactNode }) 
 
       {/* Navigazione mobile: barra fissa in basso (la sidebar non si apre/chiude) */}
       <nav aria-label="Navigazione Room mobile"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-room-bg border-t border-zinc-800 pb-[env(safe-area-inset-bottom)]">
+        className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-room-bg/95 backdrop-blur-sm border-t border-white/[0.06] pb-[env(safe-area-inset-bottom)]">
         <div className="flex">
           {LINKS.map((n) => {
             const active = pathname === n.match || pathname.startsWith(`${n.match}/`);
             return (
               <Link key={n.href} href={n.href} aria-current={active ? 'page' : undefined}
-                className={`flex-1 flex flex-col items-center gap-1 py-2.5 text-[10px] font-bold transition-colors ${active ? 'text-room-bright' : 'text-zinc-500'}`}>
+                className={`flex-1 flex flex-col items-center gap-1 py-2 text-[11px] font-medium transition-colors ${active ? 'text-room-bright' : 'text-zinc-500'}`}>
                 <n.icon size={18} className={active ? 'text-room' : ''} />
                 {n.label}
               </Link>

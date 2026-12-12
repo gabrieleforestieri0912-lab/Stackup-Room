@@ -55,7 +55,7 @@ export default function TopicPage({ params }: { params: Promise<{ id: string }> 
   return (
     <div>
       <Link href="/room/community" className="text-xs font-bold text-room">← Forum</Link>
-      <h1 className="text-xl font-extrabold mt-2 break-words">{topic.title}</h1>
+      <h1 className="text-xl font-semibold mt-2 break-words">{topic.title}</h1>
       <p className="text-[11px] text-zinc-500">{topic.author} · {topic.tag}</p>
       {topic.body && <p className="text-sm text-zinc-300 mt-3 break-words [overflow-wrap:anywhere]">{stripEmoji(topic.body)}</p>}
 

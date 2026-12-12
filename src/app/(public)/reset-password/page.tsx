@@ -74,13 +74,13 @@ const ResetPasswordForm: React.FC = () => {
 <div className="w-14 h-14 bg-orange-500/20 text-orange-400 flex items-center justify-center mx-auto mb-4 rounded-xl">
   <CheckCircle2 size={28} />
  </div>
- <h1 className="text-2xl font-jakarta font-extrabold text-zinc-100 mb-2">Password reimpostata!</h1>
+ <h1 className="text-2xl font-jakarta font-semibold text-zinc-100 mb-2">Password reimpostata!</h1>
  <p className="text-sm text-zinc-400 font-medium mb-8">
  La tua password &egrave; stata aggiornata con successo. Ora puoi accedere con la nuova password.
  </p>
  <Link
  href="/login"
- className="inline-flex items-center gap-2 px-8 py-3.5 bg-black text-white font-bold hover:bg-orange-600 transition-all shadow-lg rounded-xl"
+ className="inline-flex items-center gap-2 px-8 py-3.5 bg-black text-white font-bold hover:bg-orange-600 transition-colors shadow-lg rounded-xl"
  >
  Accedi ora
  <ArrowLeft size={16} className="rotate-180" />
@@ -92,7 +92,7 @@ const ResetPasswordForm: React.FC = () => {
 <div className="w-14 h-14 bg-orange-500/20 text-orange-400 flex items-center justify-center mx-auto mb-4 rounded-xl">
   <Lock size={28} />
  </div>
- <h1 className="text-2xl font-jakarta font-extrabold text-zinc-100">Nuova Password</h1>
+ <h1 className="text-2xl font-jakarta font-semibold text-zinc-100">Nuova Password</h1>
  <p className="text-sm text-zinc-400 mt-1 font-medium">
  Scegli una nuova password per il tuo account.
  </p>
@@ -100,14 +100,14 @@ const ResetPasswordForm: React.FC = () => {
 
  <form onSubmit={handleSubmit} className="space-y-5">
  <div>
- <label className="block text-[10px] font-mono font-black uppercase tracking-widest text-zinc-400 mb-1.5">Nuova Password</label>
+ <label className="block text-[10px] font-mono font-semibold text-zinc-400 mb-1.5">Nuova Password</label>
  <div className="relative">
  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" size={16} />
  <input
  type="password"
  required
  minLength={6}
- className="w-full pl-11 pr-4 py-3.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-all font-medium text-zinc-100 text-sm rounded-xl"
+ className="w-full pl-11 pr-4 py-3.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-colors font-medium text-zinc-100 text-sm rounded-xl"
  placeholder="Almeno 6 caratteri"
   value={password}
   disabled={loading}
@@ -117,14 +117,14 @@ const ResetPasswordForm: React.FC = () => {
  </div>
 
  <div>
- <label className="block text-[10px] font-mono font-black uppercase tracking-widest text-zinc-400 mb-1.5">Conferma Password</label>
+ <label className="block text-[10px] font-mono font-semibold text-zinc-400 mb-1.5">Conferma Password</label>
  <div className="relative">
  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" size={16} />
  <input
  type="password"
  required
  minLength={6}
- className="w-full pl-11 pr-4 py-3.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-all font-medium text-zinc-100 text-sm rounded-xl"
+ className="w-full pl-11 pr-4 py-3.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-colors font-medium text-zinc-100 text-sm rounded-xl"
  placeholder="Reinserisci la password"
   value={confirmPassword}
   disabled={loading}
@@ -143,7 +143,7 @@ const ResetPasswordForm: React.FC = () => {
  <button
  type="submit"
  disabled={loading || !token}
- className="w-full py-3.5 bg-black text-white font-bold hover:bg-orange-600 transition-all shadow-lg shadow-orange-500/10 disabled:opacity-60 disabled:cursor-not-allowed rounded-xl flex items-center justify-center gap-2"
+ className="w-full py-3.5 bg-black text-white font-bold hover:bg-orange-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed rounded-xl flex items-center justify-center gap-2"
  >
  {loading ? (
   <>

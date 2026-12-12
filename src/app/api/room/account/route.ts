@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin, getAuthUser } from '@/lib/supabase-admin';
+import { supabaseAdmin, getAuthUser, freshAuthClient } from '@/lib/supabase-admin';
 import { unauthorized } from '@/lib/room/api';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 
@@ -64,7 +64,7 @@ export async function DELETE(req: NextRequest) {
     if (!currentPassword) {
       return NextResponse.json({ message: 'Inserisci la password attuale per confermare.' }, { status: 400 });
     }
-    const { error: signInError } = await supabaseAdmin.auth.signInWithPassword({ email, password: currentPassword });
+    const { error: signInError } = await freshAuthClient().auth.signInWithPassword({ email, password: currentPassword });
     if (signInError) {
       return NextResponse.json({ message: 'Password attuale non corretta.' }, { status: 401 });
     }

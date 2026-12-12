@@ -25,7 +25,8 @@ export interface AuthContextType {
  user: User | null;
  loading: boolean;
  login: (email: string, password: string) => Promise<User>;
- register: (name: string, email: string, password: string) => Promise<User>;
+ /** Senza `code` invia il codice di verifica e restituisce null; con `code` crea l'account. */
+ register: (name: string, email: string, password: string, code?: string) => Promise<User | null>;
  requestOtp: (email: string) => Promise<void>;
  verifyOtp: (email: string, code: string) => Promise<User>;
  logout: () => void;
@@ -131,14 +132,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   return data.user as User;
  }, [establishSession]);
 
- const register = useCallback(async (name: string, email: string, password: string) => {
+ const register = useCallback(async (name: string, email: string, password: string, code?: string) => {
   const response = await fetch('/api/auth/register', {
    method: 'POST',
    headers: { 'Content-Type': 'application/json' },
-   body: JSON.stringify({ name, email, password }),
+   body: JSON.stringify({ name, email, password, ...(code ? { code } : {}) }),
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.message || 'Errore durante la registrazione');
+  // Passo 1: il server ha inviato il codice di verifica all'email.
+  if (data.requiresEmailConfirmation) return null;
 
   if (data.token) {
    await establishSession(data.token, data.refreshToken);

@@ -50,6 +50,9 @@ const SettingsPage: React.FC = () => {
  const [showCurrent, setShowCurrent] = useState<boolean>(false);
  const [showNew, setShowNew] = useState<boolean>(false);
  const [savingProfile, setSavingProfile] = useState<boolean>(false);
+ // Cambio email: il server invia un codice al nuovo indirizzo prima di applicarlo.
+ const [emailCodeSent, setEmailCodeSent] = useState<boolean>(false);
+ const [emailCode, setEmailCode] = useState<string>('');
  const [savingPassword, setSavingPassword] = useState<boolean>(false);
 
  useEffect(() => {
@@ -76,10 +79,17 @@ const SettingsPage: React.FC = () => {
  'Content-Type': 'application/json',
  Authorization: `Bearer ${token}`,
  },
- body: JSON.stringify({ name, email }),
+ body: JSON.stringify({ name, email, ...(emailCodeSent && emailCode ? { code: emailCode.trim() } : {}) }),
  });
  const data = await res.json();
  if (!res.ok) throw new Error(data.message);
+ if (data.requiresEmailCode) {
+ setEmailCodeSent(true);
+ toast.success(data.message);
+ return;
+ }
+ setEmailCodeSent(false);
+ setEmailCode('');
  await refreshUser();
  toast.success(data.message || 'Profilo aggiornato');
  } catch (err: any) {
@@ -154,7 +164,7 @@ const SettingsPage: React.FC = () => {
   <aside className="hidden lg:flex w-72 bg-zinc-900/30 border-r border-zinc-800 flex-col sticky top-0 h-screen pt-20">
   <div className="px-6 py-8">
   <div className="flex items-center gap-3 mb-8">
-  <div className="w-11 h-11 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-orange-500/20">
+  <div className="w-11 h-11 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">
   {user.name.charAt(0)}
   </div>
   <div>
@@ -204,7 +214,7 @@ const SettingsPage: React.FC = () => {
   <div className="space-y-6">
   <div className="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6 sm:p-8">
   <div className="flex items-center gap-4 mb-8">
-  <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-orange-500/20">
+  <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">
   {user.name.charAt(0)}
   </div>
   <div>
@@ -241,18 +251,35 @@ const SettingsPage: React.FC = () => {
   required
   className="w-full pl-11 pr-4 py-3 bg-zinc-900/60 border border-zinc-800 focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 outline-none transition-all font-medium text-zinc-100 text-sm rounded-xl"
   value={email}
-  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
+  onChange={(e: React.ChangeEvent<HTMLInputElement>) => { setEmail(e.target.value); setEmailCodeSent(false); setEmailCode(''); }}
   />
   </div>
   </div>
 
+  {emailCodeSent && (
+  <div>
+  <label htmlFor="email-code" className="block text-xs font-medium text-zinc-400 mb-1.5">Codice inviato al nuovo indirizzo</label>
+  <input
+  id="email-code"
+  inputMode="numeric"
+  autoComplete="one-time-code"
+  pattern="[0-9]{6}"
+  maxLength={6}
+  required
+  className="w-full px-4 py-3 bg-zinc-900/60 border border-zinc-800 focus:border-orange-500/50 outline-none transition-colors font-mono tracking-[0.3em] text-zinc-100 text-sm rounded-xl"
+  value={emailCode}
+  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmailCode(e.target.value.replace(/\D/g, ''))}
+  />
+  </div>
+  )}
+
   <button
   type="submit"
   disabled={savingProfile}
-  className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-2.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all shadow-lg shadow-orange-500/20 disabled:opacity-50 rounded-xl"
+  className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-2.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all disabled:opacity-50 rounded-xl"
   >
   <Save size={15} />
-  <span>{savingProfile ? 'Salvataggio...' : 'Salva modifiche'}</span>
+  <span>{savingProfile ? 'Salvataggio...' : emailCodeSent ? 'Conferma email' : 'Salva modifiche'}</span>
   </button>
   </form>
   </div>
@@ -313,7 +340,7 @@ const SettingsPage: React.FC = () => {
   <button
   type="submit"
   disabled={savingPassword}
-  className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-2.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all shadow-lg shadow-orange-500/20 disabled:opacity-50 rounded-xl"
+  className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-2.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all disabled:opacity-50 rounded-xl"
   >
   <Save size={15} />
   <span>{savingPassword ? 'Salvataggio...' : 'Aggiorna password'}</span>

@@ -37,15 +37,15 @@ export default async function PublicProfile({ params }: { params: Promise<{ hand
   return (
     <main className="min-h-screen bg-black text-zinc-100 px-4 py-10">
       <div className="max-w-xl mx-auto bg-black border border-zinc-800 rounded-2xl p-8">
-        <p className="text-orange-300 text-xs font-semibold uppercase tracking-[0.12em] mb-2">Founder</p>
+        <p className="text-orange-300 text-xs font-semibold mb-2">Founder</p>
         {profile.anonymous ? (
           <>
-            <h1 className="text-2xl font-extrabold">@{profile.handle} (anonimo)</h1>
+            <h1 className="text-2xl font-semibold">@{profile.handle} (anonimo)</h1>
             <p className="text-sm text-zinc-400 mt-2">Questo founder ha attivato l&apos;Anonymous Mode.</p>
           </>
         ) : (
           <>
-            <h1 className="text-2xl font-extrabold">{profile.name || `@${profile.handle}`}</h1>
+            <h1 className="text-2xl font-semibold">{profile.name || `@${profile.handle}`}</h1>
             <p className="text-sm text-zinc-500">@{profile.handle}{profile.locality ? ` · ${profile.locality}` : ''}</p>
             {profile.bio && <p className="text-sm text-zinc-300 mt-4">{profile.bio}</p>}
             {profile.github_username && (
@@ -66,7 +66,7 @@ export default async function PublicProfile({ params }: { params: Promise<{ hand
 
         {!profile.anonymous && startups.length > 0 && (
           <div className="mt-6">
-            <h2 className="text-xs font-mono font-black uppercase tracking-widest text-zinc-500 mb-2">Startup</h2>
+            <h2 className="text-xs font-mono font-semibold text-zinc-500 mb-2">Startup</h2>
             <ul className="space-y-2">
               {startups.map((s) => (
                 <li key={s.id} className="border border-zinc-800 rounded-xl p-3">
@@ -80,7 +80,7 @@ export default async function PublicProfile({ params }: { params: Promise<{ hand
 
         {!profile.anonymous && gh.length > 0 && (
           <div className="mt-6">
-            <h2 className="text-xs font-mono font-black uppercase tracking-widest text-zinc-500 mb-2">Attività GitHub (30gg)</h2>
+            <h2 className="text-xs font-mono font-semibold text-zinc-500 mb-2">Attività GitHub (30gg)</h2>
             <div className="flex items-end gap-1 h-12" aria-label="Contributi GitHub">
               {gh.map((d) => (
                 <div key={d.day} title={`${d.day}: ${d.count}`} className="flex-1 rounded-sm bg-orange-600/70" style={{ height: `${Math.min(100, d.count * 25 + 8)}%`, opacity: d.count > 0 ? 1 : 0.2 }} />

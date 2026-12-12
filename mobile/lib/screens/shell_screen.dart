@@ -6,12 +6,11 @@ import '../state/room_state.dart';
 import '../theme.dart';
 import 'club_screen.dart';
 import 'coach_screen.dart';
-import 'settings_screen.dart';
 import 'today_screen.dart';
 import 'you_screen.dart';
 
 /// Contenitore con la navigazione in basso della Room:
-/// Oggi · Club · Coach · Tu.
+/// Oggi, Room, Coach, Tu: stesse voci e stesso ordine della Room web.
 class ShellScreen extends StatefulWidget {
   const ShellScreen({super.key});
 
@@ -43,26 +42,21 @@ class _ShellScreenState extends State<ShellScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: RoomTheme.hairline)),
+        ),
+        child: BottomNavigationBar(
         currentIndex: _index,
         onTap: (i) => setState(() => _index = i),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.today_outlined), label: 'Oggi'),
-          BottomNavigationBarItem(icon: Icon(Icons.forum_outlined), label: 'Club'),
-          BottomNavigationBarItem(icon: Icon(Icons.auto_awesome), label: 'Coach'),
+          BottomNavigationBarItem(icon: Icon(Icons.event_note_outlined), label: 'Oggi'),
+          BottomNavigationBarItem(icon: Icon(Icons.group_outlined), label: 'Room'),
+          BottomNavigationBarItem(icon: Icon(Icons.auto_awesome_outlined), label: 'Coach'),
           BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Tu'),
         ],
+        ),
       ),
-      floatingActionButton: _index == 3
-          ? FloatingActionButton(
-              backgroundColor: RoomTheme.card,
-              foregroundColor: RoomTheme.room,
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-              ),
-              child: const Icon(Icons.settings_outlined),
-            )
-          : null,
     );
   }
 }

@@ -20,11 +20,11 @@ const ResourceSlugPage: React.FC = () => {
   if (!resource) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <h1 className="text-2xl font-black text-white mb-4">Risorsa non trovata</h1>
+        <h1 className="text-2xl font-semibold text-white mb-4">Risorsa non trovata</h1>
         <p className="text-zinc-400 font-medium mb-8">La risorsa che cerchi non esiste o &egrave; stata rimossa.</p>
         <Link
           href="/resources"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors"
         >
           Torna alle risorse <ArrowRight size={16} />
         </Link>
@@ -72,11 +72,11 @@ const ResourceSlugPage: React.FC = () => {
             <Icon size={24} />
           </div>
           <div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-orange-400 block">{resource.category}</span>
+            <span className="text-[10px] font-semibold text-orange-400 block">{resource.category}</span>
             {resource.free ? (
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">Gratuita</span>
+              <span className="text-[10px] font-semibold text-emerald-400">Gratuita</span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-zinc-500">
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-500">
                 <Lock size={10} /> Membri
               </span>
             )}
@@ -98,7 +98,7 @@ const ResourceSlugPage: React.FC = () => {
           </span>
           <div className="flex flex-wrap gap-1.5">
             {resource.tags.map((t, i) => (
-              <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[10px] font-bold uppercase tracking-wider rounded-lg">
+              <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[10px] font-bold rounded-lg">
                 <Tag size={10} />
                 {t}
               </span>
@@ -151,7 +151,7 @@ const ResourceSlugPage: React.FC = () => {
 
           <section className="mb-16">
             <div className="bg-black/40 border border-zinc-800 p-6 sm:p-8 rounded-2xl">
-              <h2 className="text-lg font-black text-white mb-5">Checklist</h2>
+              <h2 className="text-lg font-semibold text-white mb-5">Checklist</h2>
               <ul className="space-y-2.5">
                 {content.checklist.map((c, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
@@ -167,7 +167,7 @@ const ResourceSlugPage: React.FC = () => {
       {/* Anteprima contenuto */}
       <section className="mb-16">
         <div className="bg-black/40 border border-zinc-800 p-6 sm:p-8 rounded-2xl">
-          <h2 className="text-lg font-black text-white mb-6">Cosa imparerai</h2>
+          <h2 className="text-lg font-semibold text-white mb-6">Cosa imparerai</h2>
           <ul className="space-y-4">
             {steps.map((step, i) => (
               <li key={i} className="flex items-start gap-4">
@@ -184,12 +184,11 @@ const ResourceSlugPage: React.FC = () => {
       {/* CTA */}
       {resource.free ? (
         <section className="bg-linear-to-br from-emerald-500/10 to-transparent border border-emerald-500/20 p-8 sm:p-10 text-center rounded-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-emerald-500/8 blur-[100px] -z-10" />
           <div className="relative z-10 space-y-4">
             <div className="w-14 h-14 mx-auto bg-emerald-500/15 text-emerald-400 rounded-2xl flex items-center justify-center">
               <Sparkles size={24} />
             </div>
-            <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight">
               Risorsa gratuita.
             </h2>
             <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
@@ -197,7 +196,7 @@ const ResourceSlugPage: React.FC = () => {
             </p>
             <Link
               href={resource.href}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-400 transition-all rounded-xl"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-400 transition-colors rounded-xl"
             >
               Scarica Gratis <ArrowRight size={16} />
             </Link>
@@ -205,12 +204,11 @@ const ResourceSlugPage: React.FC = () => {
         </section>
       ) : (
         <section className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 p-8 sm:p-10 text-center rounded-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-orange-500/8 blur-[100px] -z-10" />
           <div className="relative z-10 space-y-5">
             <div className="w-14 h-14 mx-auto bg-orange-500/15 text-orange-400 rounded-2xl flex items-center justify-center">
               <Lock size={24} />
             </div>
-            <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight">
               Anteprima riservata ai membri.
             </h2>
             <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
@@ -219,13 +217,13 @@ const ResourceSlugPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link
                 href="/register"
-                className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all shadow-lg shadow-orange-500/20 inline-flex items-center gap-2 rounded-xl"
+                className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-colors inline-flex items-center gap-2 rounded-xl"
               >
                 Entra in Stackup Room <ArrowRight size={16} />
               </Link>
               <Link
                 href="/resources"
-                className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-all rounded-xl"
+                className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl"
               >
                 Altre risorse
               </Link>

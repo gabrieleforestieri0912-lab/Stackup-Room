@@ -14,9 +14,6 @@ const AISkillPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
       <section className="pt-24 pb-12 relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-orange-500/5 blur-[120px]" />
-        </div>
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -36,10 +33,10 @@ const AISkillPage: React.FC = () => {
                 <skill.icon size={28} />
               </div>
               <div>
-                <span className="inline-block px-3 py-1 rounded-lg bg-orange-500/10 text-orange-400 text-[10px] font-black uppercase tracking-widest mb-2">
+                <span className="inline-block px-3 py-1 rounded-lg bg-orange-500/10 text-orange-400 text-[10px] font-semibold mb-2">
                   {skill.category}
                 </span>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-jakarta font-black text-white tracking-tight">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-jakarta font-semibold text-white tracking-tight">
                   {skill.title}
                 </h1>
               </div>
@@ -75,7 +72,7 @@ const AISkillPage: React.FC = () => {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="bg-[#111] border border-zinc-800 rounded-2xl p-8"
               >
-                <h2 className="text-2xl font-black text-white mb-4">
+                <h2 className="text-2xl font-semibold text-white mb-4">
                   Cosa include questa skill
                 </h2>
                 <div className="space-y-3">
@@ -102,7 +99,7 @@ const AISkillPage: React.FC = () => {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="bg-[#111] border border-zinc-800 rounded-2xl p-8"
               >
-                <h2 className="text-2xl font-black text-white mb-4">
+                <h2 className="text-2xl font-semibold text-white mb-4">
                   Come funziona
                 </h2>
                 <p className="text-zinc-400 font-medium leading-relaxed">
@@ -128,7 +125,7 @@ const AISkillPage: React.FC = () => {
                     {skill.memberNote}
                   </p>
                 </div>
-                <button className="w-full py-3 bg-orange-400 text-black rounded-xl font-bold text-sm hover:bg-orange-300 transition-all flex items-center justify-center gap-2">
+                <button className="w-full py-3 bg-orange-400 text-black rounded-xl font-bold text-sm hover:bg-orange-300 transition-colors flex items-center justify-center gap-2">
                   <Download size={16} />
                   Scarica la Skill
                 </button>
@@ -142,7 +139,7 @@ const AISkillPage: React.FC = () => {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6"
               >
-                <h3 className="text-lg font-black text-white mb-3">
+                <h3 className="text-lg font-semibold text-white mb-3">
                   Requisiti
                 </h3>
                 <ul className="space-y-2 text-sm text-zinc-400 font-medium">

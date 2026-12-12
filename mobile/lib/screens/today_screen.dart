@@ -52,7 +52,7 @@ class _TodayScreenState extends State<TodayScreen> {
     setState(() => _loadingTasks = true);
     try {
       final t = await api.get('/api/room/tasks?startup_id=$sid');
-      final s = await api.get('/api/room/standups?startup_id=$sid');
+      final s = await api.get('/api/room/standups?startup_id=$sid&day=${utcDay()}');
       setState(() {
         _tasks = (t['tasks'] as List? ?? [])
             .whereType<Map<String, dynamic>>()
@@ -79,7 +79,8 @@ class _TodayScreenState extends State<TodayScreen> {
     return 'Buonasera';
   }
 
-  String get _today => DateTime.now().toIso8601String().substring(0, 10);
+  // Stessa data del web e del server (UTC), così lo standup salvato si ritrova.
+  String get _today => utcDay();
 
   Future<void> _toggleTask(TaskItem t) async {
     final api = context.read<ApiClient>();
@@ -106,11 +107,11 @@ class _TodayScreenState extends State<TodayScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: RoomTheme.card,
-        title: const Text('Nuovo task', style: TextStyle(color: RoomTheme.text)),
+        title: const Text('Nuovo task', style: TextStyle(color: RoomTheme.text, fontWeight: FontWeight.w600)),
         content: TextField(
           controller: title,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Cosa devi fare?'),
+          decoration: const InputDecoration(hintText: 'Aggiungi qualcosa da shippare oggi'),
         ),
         actions: [
           TextButton(
@@ -161,7 +162,7 @@ class _TodayScreenState extends State<TodayScreen> {
       });
       await state.refreshStreak();
       messenger.showSnackBar(
-        const SnackBar(content: Text('Standup salvato. Buon shipping!')),
+        const SnackBar(content: Text('Standup salvato')),
       );
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.toString())));
@@ -171,7 +172,7 @@ class _TodayScreenState extends State<TodayScreen> {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<RoomState>();
-    final name = state.displayName;
+    final name = state.firstName;
 
     // Carica task/standup appena la startup attiva è disponibile.
     if (!_loadingTasks &&
@@ -188,26 +189,7 @@ class _TodayScreenState extends State<TodayScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           // Saluto
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '$_greeting, $name',
-                  style: const TextStyle(
-                    color: RoomTheme.text,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ),
-              const Icon(Icons.wb_sunny_outlined, color: RoomTheme.room),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            ddmmyyyy(DateTime.now()),
-            style: const TextStyle(color: RoomTheme.textFaint, fontSize: 12),
-          ),
+          PageTitle('$_greeting, $name.', sub: ddmmyyyy(DateTime.now())),
           const SizedBox(height: 16),
 
           // Selettore startup
@@ -229,30 +211,62 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
           const SizedBox(height: 16),
 
-          // Streak
+          // Streak: ember/gold come sul web (il teal resta per le azioni)
           SectionCard(
-            kicker: 'Streak di shipping',
+            kicker: 'Streak',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.local_fire_department,
-                        color: RoomTheme.room, size: 28),
-                    const SizedBox(width: 10),
-                    Text(
-                      '${state.streak.current} giorni',
-                      style: const TextStyle(
-                        color: RoomTheme.text,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: state.streak.todayDone
+                            ? RoomTheme.ember
+                            : RoomTheme.ember.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        Icons.local_fire_department_outlined,
+                        size: 22,
+                        color: state.streak.todayDone
+                            ? RoomTheme.inkOnTeal
+                            : RoomTheme.ember,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${state.streak.current} giorni',
+                            style: const TextStyle(
+                              color: RoomTheme.ember,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                          Text(
+                            state.streak.todayDone
+                                ? 'Shippato oggi · torna domani'
+                                : 'Completa un task per iniziare la streak',
+                            style: const TextStyle(
+                                color: RoomTheme.textFaint, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
                     Text(
                       'record ${state.streak.longest}',
                       style: const TextStyle(
-                          color: RoomTheme.textFaint, fontSize: 12),
+                        color: RoomTheme.textFaint,
+                        fontSize: 12,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
                     ),
                   ],
                 ),
@@ -274,7 +288,7 @@ class _TodayScreenState extends State<TodayScreen> {
                     size: 18,
                   ),
                   label: Text(state.streak.todayDone
-                      ? 'Oggi hai shippato ✓'
+                      ? 'Shippato oggi'
                       : 'Ho shippato oggi'),
                 ),
               ],
@@ -284,24 +298,24 @@ class _TodayScreenState extends State<TodayScreen> {
 
           // Standup
           SectionCard(
-            kicker: 'Standup di oggi',
+            kicker: 'Standup quotidiano',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _StandupField(
                   controller: _done,
-                  label: 'Cosa hai fatto',
-                  hint: 'Le cose completate oggi…',
+                  label: 'Fatto',
+                  hint: 'Fatto ieri/oggi',
                 ),
                 _StandupField(
                   controller: _todo,
-                  label: 'Cosa farai',
-                  hint: 'I prossimi passi…',
+                  label: 'Da fare',
+                  hint: 'Da fare oggi',
                 ),
                 _StandupField(
                   controller: _blockers,
-                  label: 'Bloccanti',
-                  hint: 'Cosa ti sta fermando…',
+                  label: 'Blocchi',
+                  hint: 'Cosa ti blocca',
                   maxLines: 2,
                 ),
                 const SizedBox(height: 4),
@@ -316,7 +330,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
           // Task
           SectionCard(
-            kicker: 'Task',
+            kicker: 'Task di oggi',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -335,7 +349,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 else if (_tasks.isEmpty)
                   const EmptyState(
                     icon: Icons.checklist_outlined,
-                    text: 'Nessun task. Aggiungi il prossimo passo.',
+                    text: 'Nessun task in lista. Cosa shippi oggi?',
                   )
                 else
                   for (final t in _tasks)
@@ -344,7 +358,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
                       activeColor: RoomTheme.room,
-                      checkColor: RoomTheme.bg,
+                      checkColor: RoomTheme.inkOnTeal,
                       title: Text(
                         t.title,
                         style: TextStyle(
@@ -395,8 +409,8 @@ class _StandupField extends StatelessWidget {
             label,
             style: const TextStyle(
               color: RoomTheme.textDim,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: 6),

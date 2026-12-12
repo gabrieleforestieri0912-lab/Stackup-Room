@@ -52,7 +52,7 @@ Le migrazioni stanno in `supabase/migrations/`. Per verificarle senza Supabase
 Cloud si usa Postgres in Docker con uno stub di `auth`/`storage`:
 
 ```bash
-npm run verify:db    # applica 002 -> 014 e controlla l'isolamento RLS
+npm run verify:db    # applica tutte le migrazioni e controlla RLS e privilegi
 ```
 
 Lo script è `scripts/verify-migrations.sh` (richiede Docker attivo). Fallisce

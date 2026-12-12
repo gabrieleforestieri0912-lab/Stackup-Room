@@ -38,8 +38,8 @@ export function RoomHeader({
     <div className="mb-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-room text-xs font-semibold uppercase tracking-[0.12em] mb-2">{eyebrow}</p>
-          <h1 className="text-3xl font-extrabold tracking-tight mb-1">{title}</h1>
+          <p className="text-zinc-500 text-sm font-medium mb-1">{eyebrow}</p>
+          <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.01em] text-white mb-1">{title}</h1>
           {sub && <p className="text-sm text-zinc-400">{sub}</p>}
         </div>
         {actions && <div className="flex items-center gap-2">{actions}</div>}
@@ -57,10 +57,10 @@ export function RoomCard({
   className?: string;
   href?: string;
 }) {
-  const cls = `bg-room-bg border border-zinc-800 rounded-2xl p-6 transition-all ${className}`;
+  const cls = `bg-room-bg border border-white/[0.07] rounded-2xl p-6 transition-colors ${className}`;
   if (href) {
     return (
-      <Link href={href} className={`${cls} block hover:border-room/40`}>
+      <Link href={href} className={`${cls} block hover:border-white/15`}>
         {children}
       </Link>
     );
@@ -85,13 +85,15 @@ export function StatCard({
     accent === 'ember' ? 'text-ember' : accent === 'gold' ? 'text-gold' : 'text-room';
   const body = (
     <>
-      <Icon size={18} className={`${color} mb-2`} />
-      <p className="text-2xl font-black text-white">{value}</p>
-      <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest">{label}</p>
+      <div className="flex items-center gap-2 text-zinc-500">
+        <Icon size={16} className={color} />
+        <p className="text-[13px] font-medium">{label}</p>
+      </div>
+      <p className="mt-2 font-mono text-2xl font-medium text-white tabular-nums">{value}</p>
     </>
   );
   const cls =
-    'bg-room-bg border border-zinc-800 rounded-2xl p-4 transition-all hover:border-room/40';
+    'bg-room-bg border border-white/[0.07] rounded-2xl p-4 transition-colors hover:border-white/15';
   if (href) {
     return (
       <Link href={href} className={cls}>
@@ -110,17 +112,17 @@ export function RoomButton({
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'ghost' }) {
   const base =
     variant === 'primary'
-      ? 'bg-room text-[#0B0D12] hover:bg-room-bright font-bold'
-      : 'bg-zinc-900 border border-zinc-700 text-zinc-100 hover:border-room font-bold';
+      ? 'bg-room text-[#0B0D12] hover:bg-room-bright font-semibold'
+      : 'bg-white/[0.04] border border-white/10 text-zinc-100 hover:bg-white/[0.07] font-medium';
   return (
-    <button className={`px-4 py-2.5 text-sm rounded-xl transition-colors disabled:opacity-60 ${base} ${className}`} {...rest}>
+    <button className={`h-10 px-4 text-sm rounded-[10px] transition-[background-color,border-color,transform] active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 ${base} ${className}`} {...rest}>
       {children}
     </button>
   );
 }
 
 export const roomInput =
-  'w-full px-4 py-2.5 bg-black border border-zinc-800 focus:border-room outline-none text-zinc-100 text-sm rounded-xl';
+  'w-full h-10 px-3.5 bg-black/40 border border-white/10 focus:border-room/70 outline-none text-zinc-100 text-sm rounded-[10px] placeholder:text-zinc-600 transition-colors';
 
 // Colonne di contenuto: centralizzate e non a tutta la larghezza.
 export const roomNarrow = 'w-full max-w-2xl mx-auto'; // form e impostazioni

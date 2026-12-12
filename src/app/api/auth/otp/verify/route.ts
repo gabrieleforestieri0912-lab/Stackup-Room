@@ -1,9 +1,9 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin, supabaseAuth } from '@/lib/supabase-admin';
+import { supabaseAdmin, freshAuthClient } from '@/lib/supabase-admin';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 import { EMAIL_RE } from '@/lib/room/validation';
-import { hashOtp } from '@/lib/room/otp';
+import { codeErrorMessage, consumeEmailCode, findAuthUserByEmail } from '@/lib/room/emailProof';
 
 export const runtime = 'nodejs';
 
@@ -21,34 +21,6 @@ function buildUserPayload(profile: Record<string, unknown>, enrollments: string[
   };
 }
 
-/**
- * Cerca l'utente auth per email.
- *
- * `admin.listUsers()` senza paginazione restituisce solo i primi 50 utenti:
- * oltre la 50esima posizione l'utente non veniva trovato e il login OTP
- * falliva. Qui si guarda prima nel profilo (indicizzato per email) e, come
- * fallback, si scandiscono le pagine di listUsers.
- */
-async function findAuthUserByEmail(email: string): Promise<{ id: string } | null> {
-  const { data: profile } = await supabaseAdmin
-    .from('profiles')
-    .select('id')
-    .ilike('email', email)
-    .maybeSingle();
-  if (profile?.id) {
-    const { data } = await supabaseAdmin.auth.admin.getUserById(profile.id as string);
-    if (data?.user) return { id: data.user.id };
-  }
-  for (let page = 1; page <= 20; page++) {
-    const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage: 1000 });
-    if (error || !data?.users?.length) break;
-    const found = data.users.find((u) => u.email?.toLowerCase() === email);
-    if (found) return { id: found.id };
-    if (data.users.length < 1000) break;
-  }
-  return null;
-}
-
 // Verifica OTP -> crea utente se nuovo (passwordless), restituisce sessione.
 export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
@@ -64,24 +36,14 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { data: row } = await supabaseAdmin.from('otp_codes')
-      .select('*').eq('email', email).is('consumed_at', null)
-      .order('created_at', { ascending: false }).limit(1).maybeSingle();
-
-    if (!row || new Date(row.expires_at).getTime() < Date.now()) {
-      return NextResponse.json({ message: 'Codice scaduto. Richiedine uno nuovo.' }, { status: 401 });
+    const check = await consumeEmailCode(email, code);
+    if (check !== 'ok') {
+      const { message, status } = codeErrorMessage(check);
+      return NextResponse.json({ message }, { status });
     }
-    if ((row.attempts || 0) >= 5) {
-      return NextResponse.json({ message: 'Troppi tentativi. Richiedi un nuovo codice.' }, { status: 429 });
-    }
-    if (row.code_hash !== hashOtp(code, email)) {
-      await supabaseAdmin.from('otp_codes').update({ attempts: (row.attempts || 0) + 1 }).eq('id', row.id);
-      return NextResponse.json({ message: 'Codice non valido' }, { status: 401 });
-    }
-    await supabaseAdmin.from('otp_codes').update({ consumed_at: new Date().toISOString() }).eq('id', row.id);
 
     // Utente esistente?
-    let authUser = await findAuthUserByEmail(email);
+    const authUser = await findAuthUserByEmail(email);
 
     let userId: string;
     if (authUser) {
@@ -103,16 +65,14 @@ export async function POST(req: NextRequest) {
     const { data: magic, error: magicErr } = await supabaseAdmin.auth.admin.generateLink({ type: 'magiclink', email });
     if (magicErr || !magic?.properties) throw magicErr || new Error('generateLink failed');
 
-    // Lo scambio avviene con la anon key (path documentato di Supabase per
-    // `verifyOtp`); il client admin è il fallback. Si prova prima l'email_otp
-    // (stesso percorso del vecchio flusso client-side), poi il token_hash.
+    // Lo scambio avviene con un client anon usa-e-getta (mai con il service
+    // role, che resterebbe con la sessione dell'utente in memoria): prima
+    // l'email_otp, poi il token_hash.
     const attempts: Array<() => Promise<{ data: { session: { access_token: string; refresh_token: string } | null } | null; error: Error | null }>> = [];
     if (magic.properties.email_otp) {
-      attempts.push(() => supabaseAuth.auth.verifyOtp({ email, token: magic.properties.email_otp as string, type: 'email' }));
+      attempts.push(() => freshAuthClient().auth.verifyOtp({ email, token: magic.properties.email_otp as string, type: 'email' }));
     }
-    attempts.push(() => supabaseAuth.auth.verifyOtp({ token_hash: magic.properties.hashed_token, type: 'email' }));
-    attempts.push(() => supabaseAdmin.auth.verifyOtp({ email, token: magic.properties.email_otp as string, type: 'email' }));
-    attempts.push(() => supabaseAdmin.auth.verifyOtp({ token_hash: magic.properties.hashed_token, type: 'email' }));
+    attempts.push(() => freshAuthClient().auth.verifyOtp({ token_hash: magic.properties.hashed_token, type: 'email' }));
 
     let session: { access_token: string; refresh_token: string } | null = null;
     let sessionErr: Error | null = null;

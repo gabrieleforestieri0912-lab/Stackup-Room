@@ -77,7 +77,7 @@ export default function RoomHome() {
             <Flame size={22} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-extrabold text-white">
+            <p className="font-semibold text-white">
               {streak?.current ?? user.studyStreak ?? 0} giorni di streak{' '}
               <span className="text-zinc-500 font-bold">· {todayDone ? 'obiettivo di oggi completato ✓' : 'obiettivo di oggi da fare'}</span>
             </p>
@@ -136,10 +136,10 @@ export default function RoomHome() {
         },
       ].map((s) => (
         <section key={s.group} className="mb-6">
-          <h2 className="text-[10px] font-black uppercase tracking-[0.14em] text-zinc-600 mb-2">{s.group}</h2>
+          <h2 className="text-[10px] font-semibold text-zinc-600 mb-2">{s.group}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {s.items.map((c) => (
-              <Link key={c.href + c.title} href={c.href} className="bg-room-bg border border-zinc-800 rounded-2xl p-4 flex items-center gap-3 hover:border-room/40 transition-all">
+              <Link key={c.href + c.title} href={c.href} className="bg-room-bg border border-zinc-800 rounded-2xl p-4 flex items-center gap-3 hover:border-room/40 transition-colors">
                 <c.icon size={18} className="text-room shrink-0" />
                 <span className="min-w-0">
                   <span className="block font-bold text-sm text-white">{c.title}</span>

@@ -15,11 +15,12 @@ class CoachMode {
   final String label;
 }
 
+// Stesso ordine, etichette e default della pagina web (/room/coach).
 const _modes = <CoachMode>[
+  CoachMode('standup', 'Standup'),
   CoachMode('planner', 'Pianificatore'),
   CoachMode('advisor', 'Consulente'),
-  CoachMode('standup', 'Standup'),
-  CoachMode('ask', 'Domande'),
+  CoachMode('ask', 'Chiedi alla room'),
 ];
 
 /// Chat con il coach AI: la risposta arriva in streaming (SSE),
@@ -36,9 +37,11 @@ class _CoachScreenState extends State<CoachScreen> {
   final _scroll = ScrollController();
   final List<CoachTurn> _turns = [];
 
-  String _mode = 'planner';
+  String _mode = 'standup';
   String? _sessionId;
   bool _busy = false;
+  bool _needConsent = false;
+  bool _granting = false;
 
   @override
   void dispose() {
@@ -103,26 +106,63 @@ class _CoachScreenState extends State<CoachScreen> {
             } else if (data['text'] is String) {
               buffer.write(data['text'] as String);
               _setLastAssistant(buffer.toString());
+            } else if (data['error'] == 'NEED_CONSENT') {
+              _onNeedConsent();
             } else if (data['error'] is String) {
-              buffer.write('\n⚠ ${data['error']}');
+              buffer.write('${buffer.isEmpty ? '' : '\n'}${data['error']}');
               _setLastAssistant(buffer.toString());
             }
           }
         }
       }
-      if (buffer.isEmpty) {
+      if (buffer.isEmpty && !_needConsent) {
         _setLastAssistant('Il coach non ha risposto. Riprova.');
       }
     } catch (e) {
-      _setLastAssistant('⚠ ${e.toString()}');
+      _setLastAssistant(e.toString());
     } finally {
       if (mounted) setState(() => _busy = false);
       _scrollDown();
     }
   }
 
-  void _setLastAssistant(String text) {
+  /// Il server richiede il consenso AI: togli il turno vuoto e mostra la card.
+  void _onNeedConsent() {
     if (!mounted) return;
+    setState(() {
+      _needConsent = true;
+      if (_turns.length >= 2) _turns.removeRange(_turns.length - 2, _turns.length);
+    });
+  }
+
+  Future<void> _grantConsent() async {
+    setState(() => _granting = true);
+    try {
+      await context.read<RoomState>().saveProfile({'ai_consent': true});
+      if (mounted) setState(() => _needConsent = false);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    } finally {
+      if (mounted) setState(() => _granting = false);
+    }
+  }
+
+  /// Una sessione appartiene a una modalità: cambiandola si riparte da zero,
+  /// altrimenti il server risponde "Modalità diversa dalla sessione".
+  void _selectMode(String id) {
+    if (id == _mode || _busy) return;
+    setState(() {
+      _mode = id;
+      _sessionId = null;
+      _turns.clear();
+    });
+  }
+
+  void _setLastAssistant(String text) {
+    if (!mounted || _turns.isEmpty) return;
     setState(() {
       _turns[_turns.length - 1] = CoachTurn(role: 'assistant', text: text);
     });
@@ -133,21 +173,8 @@ class _CoachScreenState extends State<CoachScreen> {
     return Column(
       children: [
         const Padding(
-          padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Row(
-            children: [
-              Icon(Icons.auto_awesome, color: RoomTheme.room, size: 20),
-              SizedBox(width: 8),
-              Text(
-                'Coach',
-                style: TextStyle(
-                  color: RoomTheme.text,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ],
-          ),
+          padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: PageTitle('Coach'),
         ),
         // Modalità
         SizedBox(
@@ -162,16 +189,21 @@ class _CoachScreenState extends State<CoachScreen> {
                   child: ChoiceChip(
                     label: Text(m.label),
                     selected: _mode == m.id,
-                    onSelected: (_) => setState(() => _mode = m.id),
-                    selectedColor: RoomTheme.room.withValues(alpha: 0.2),
-                    backgroundColor: RoomTheme.surface,
+                    onSelected: (_) => _selectMode(m.id),
+                    selectedColor: const Color(0x14FFFFFF),
+                    backgroundColor: Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                     labelStyle: TextStyle(
-                      color: _mode == m.id ? RoomTheme.room : RoomTheme.textDim,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                      color: _mode == m.id ? RoomTheme.text : RoomTheme.textFaint,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
                     ),
                     side: BorderSide(
-                      color: _mode == m.id ? RoomTheme.room : RoomTheme.border,
+                      color: _mode == m.id
+                          ? const Color(0x26FFFFFF)
+                          : RoomTheme.hairline,
                     ),
                     showCheckmark: false,
                   ),
@@ -180,10 +212,12 @@ class _CoachScreenState extends State<CoachScreen> {
           ),
         ),
         Expanded(
-          child: _turns.isEmpty
+          child: _needConsent
+              ? _ConsentCard(busy: _granting, onAccept: _grantConsent)
+              : _turns.isEmpty
               ? const EmptyState(
                   icon: Icons.auto_awesome_outlined,
-                  text: 'Chiedi al coach: strategia, pricing, lancio, standup.',
+                  text: 'Chiedi una decisione, una diagnosi o un piano.',
                 )
               : ListView.builder(
                   controller: _scroll,
@@ -205,13 +239,13 @@ class _CoachScreenState extends State<CoachScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: mine
-                              ? RoomTheme.room.withValues(alpha: 0.15)
+                              ? RoomTheme.room.withValues(alpha: 0.12)
                               : RoomTheme.card,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: mine
-                                ? RoomTheme.room.withValues(alpha: 0.4)
-                                : RoomTheme.border,
+                                ? RoomTheme.room.withValues(alpha: 0.3)
+                                : RoomTheme.hairline,
                           ),
                         ),
                         child: Text(
@@ -231,7 +265,7 @@ class _CoachScreenState extends State<CoachScreen> {
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
           decoration: const BoxDecoration(
             color: RoomTheme.surface,
-            border: Border(top: BorderSide(color: RoomTheme.border)),
+            border: Border(top: BorderSide(color: RoomTheme.hairline)),
           ),
           child: Row(
             children: [
@@ -241,27 +275,75 @@ class _CoachScreenState extends State<CoachScreen> {
                   minLines: 1,
                   maxLines: 4,
                   style: const TextStyle(color: RoomTheme.text, fontSize: 14),
+                  enabled: !_needConsent,
                   decoration: const InputDecoration(
-                      hintText: 'Chiedi al coach…'),
+                      hintText: 'Chiedi una decisione, una diagnosi o un piano'),
                   onSubmitted: (_) => _send(),
                 ),
               ),
               const SizedBox(width: 8),
               IconButton.filled(
-                onPressed: _busy ? null : _send,
-                style: FilledButton.styleFrom(
+                onPressed: _busy || _needConsent ? null : _send,
+                tooltip: 'Invia',
+                style: IconButton.styleFrom(
                   backgroundColor: RoomTheme.room,
-                  foregroundColor: RoomTheme.bg,
+                  foregroundColor: RoomTheme.inkOnTeal,
                   padding: const EdgeInsets.all(12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
                 icon: _busy
                     ? const SizedBox(
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: RoomTheme.bg),
+                            strokeWidth: 2, color: RoomTheme.inkOnTeal),
                       )
-                    : const Icon(Icons.send, size: 18),
+                    : const Icon(Icons.arrow_upward, size: 18),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Consenso al trattamento AI: stesso passaggio della pagina coach web.
+class _ConsentCard extends StatelessWidget {
+  const _ConsentCard({required this.busy, required this.onAccept});
+
+  final bool busy;
+  final VoidCallback onAccept;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        SectionCard(
+          kicker: 'Consenso AI',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final line in const [
+                'Cosa viene inviato: startup attive, task aperti, standup, obiettivi e founder background.',
+                'Destinatario: xkiro.com (gateway AI, modello Claude). La chiave resta sul nostro server.',
+                'La community (chat, forum, annunci, eventi) non viene mai inviata.',
+                'Revocabile in Impostazioni, Funzioni IA.',
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    line,
+                    style: const TextStyle(color: RoomTheme.textDim, fontSize: 14, height: 1.45),
+                  ),
+                ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: busy ? null : onAccept,
+                child: Text(busy ? 'Attivazione' : 'Ho capito, attiva il coach'),
               ),
             ],
           ),

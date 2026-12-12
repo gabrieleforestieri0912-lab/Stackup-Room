@@ -355,7 +355,7 @@ export interface ResourceLink {
 
 export const FREE_RESOURCES: ResourceLink[] = [
   {
-    category: 'TEMPLATE',
+    category: 'Template',
     title: 'Template landing page',
     desc: 'Una landing page pronta all\'uso con Next.js e Tailwind. Deploy su Vercel in 5 minuti.',
     href: '/resources/template-landing',
@@ -366,7 +366,7 @@ export const FREE_RESOURCES: ResourceLink[] = [
     minutes: 15,
   },
   {
-    category: 'CHECKLIST',
+    category: 'Checklist',
     title: 'Checklist pre-lancio',
     desc: 'Tutti i passaggi da verificare prima di mandare live il tuo prodotto: 32 item essenziali.',
     href: '/resources/checklist-pre-lancio',
@@ -377,7 +377,7 @@ export const FREE_RESOURCES: ResourceLink[] = [
     minutes: 5,
   },
   {
-    category: 'GUIDA',
+    category: 'Guida',
     title: 'Domini e hosting',
     desc: 'Come scegliere dominio, DNS e hosting. Guida pratica per evitare errori costosi.',
     href: '/resources/domini-hosting',
@@ -399,7 +399,7 @@ export const FREE_RESOURCES: ResourceLink[] = [
     minutes: 20,
   },
   {
-    category: 'RISORSA',
+    category: 'Risorsa',
     title: 'Roadmap sviluppatore 2026',
     desc: 'Tecnologie, tool e competenze richieste dal mercato: la mappa aggiornata per orientarti.',
     href: '/resources/roadmap-2026',
@@ -413,7 +413,7 @@ export const FREE_RESOURCES: ResourceLink[] = [
 
 export const SHIP_RESOURCES: ResourceLink[] = [
   {
-    category: 'INIZIA DA QUI',
+    category: 'Inizia da qui',
     title: 'Piano di 30 giorni per il primo dollaro',
     desc: "Utilizzate questa sequenza come schema generale per passare dall'idea al segnale di pagamento.",
     href: '/resources/piano-30-giorni',
@@ -424,7 +424,7 @@ export const SHIP_RESOURCES: ResourceLink[] = [
     minutes: 25,
   },
   {
-    category: 'CONVALIDARE',
+    category: 'Convalidare',
     title: 'Kit di validazione delle idee',
     desc: 'Prima di procedere con la compilazione, verifica che il problema sia sufficientemente specifico.',
     href: '/resources/kit-validazione-idee',
@@ -435,7 +435,7 @@ export const SHIP_RESOURCES: ResourceLink[] = [
     minutes: 15,
   },
   {
-    category: 'RICHIESTA DI TEST',
+    category: 'Richiesta di test',
     title: 'Offerta + Kit di test per landing page',
     desc: "Formula un'offerta chiara e verifica se le persone sono sufficientemente interessate da rispondere.",
     href: '/resources/kit-test-landing',
@@ -446,7 +446,7 @@ export const SHIP_RESOURCES: ResourceLink[] = [
     minutes: 20,
   },
   {
-    category: 'COSTRUIRE',
+    category: 'Costruire',
     title: 'La tua prima app del fine settimana',
     desc: 'Realizza una prima versione di piccole dimensioni, con una struttura sufficiente a poterla mostrare a qualcuno.',
     href: '/resources/prima-app-weekend',
@@ -457,7 +457,7 @@ export const SHIP_RESOURCES: ResourceLink[] = [
     minutes: 30,
   },
   {
-    category: 'CRESCITA',
+    category: 'Crescita',
     title: 'Playbook di distribuzione organica',
     desc: 'Strategie testate per acquisire i primi 100 utenti senza budget pubblicitario.',
     href: '/resources/playbook-distribuzione',
@@ -468,7 +468,7 @@ export const SHIP_RESOURCES: ResourceLink[] = [
     minutes: 18,
   },
   {
-    category: 'MONETIZZARE',
+    category: 'Monetizzare',
     title: 'Foglio di calcolo pricing & margini',
     desc: 'Modella costi API, margini e tier di prezzo per trovare il punto di equilibrio.',
     href: '/resources/foglio-pricing',

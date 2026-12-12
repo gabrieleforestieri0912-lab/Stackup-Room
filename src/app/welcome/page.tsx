@@ -62,8 +62,8 @@ export default function WelcomePage() {
             priority
             className="mb-4 h-16 w-16 object-contain drop-shadow-[0_0_30px_rgba(77,224,201,0.3)]"
           />
-          <h1 className="text-sm font-black uppercase tracking-[0.35em] text-room">Stackup Room</h1>
-          <p className="mt-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+          <h1 className="text-sm font-semibold text-room">Stackup Room</h1>
+          <p className="mt-6 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             Spedisci ogni giorno.
             <br />
             Fai crescere la tua startup.
@@ -90,7 +90,7 @@ export default function WelcomePage() {
         {/* CTA */}
         <button
           onClick={start}
-          className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-room px-6 py-3.5 text-sm font-black uppercase tracking-wider text-[#04120f] transition-all hover:bg-room-bright hover:shadow-[0_0_30px_rgba(77,224,201,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-room"
+          className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-room px-6 py-3.5 text-sm font-semibold text-[#04120f] transition-colors hover:bg-room-bright hover:shadow-[0_0_30px_rgba(77,224,201,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-room"
         >
           Inizia ora
           <ArrowRight size={18} />

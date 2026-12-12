@@ -49,7 +49,7 @@ const ForgotPassword: React.FC = () => {
 <div className="w-14 h-14 bg-orange-500/20 text-orange-400 flex items-center justify-center mx-auto mb-4 rounded-xl">
   <CheckCircle2 size={28} />
  </div>
- <h1 className="text-2xl font-jakarta font-extrabold text-zinc-100 mb-2">Controlla la tua email</h1>
+ <h1 className="text-2xl font-jakarta font-semibold text-zinc-100 mb-2">Controlla la tua email</h1>
  <p className="text-sm text-zinc-400 font-medium leading-relaxed mb-6">
  Se esiste un account con l&apos;email <strong className="text-zinc-300">{email}</strong>,
  riceverai un link per reimpostare la password.
@@ -71,7 +71,7 @@ const ForgotPassword: React.FC = () => {
 <div className="w-14 h-14 bg-orange-500/20 text-orange-400 flex items-center justify-center mx-auto mb-4 rounded-xl">
   <Mail size={28} />
  </div>
- <h1 className="text-2xl font-jakarta font-extrabold text-zinc-100">Recupera Password</h1>
+ <h1 className="text-2xl font-jakarta font-semibold text-zinc-100">Recupera Password</h1>
  <p className="text-sm text-zinc-400 mt-1 font-medium">
  Inserisci la tua email e ti invieremo un link per reimpostare la password.
  </p>
@@ -79,13 +79,13 @@ const ForgotPassword: React.FC = () => {
 
  <form onSubmit={handleSubmit} className="space-y-5">
  <div>
- <label className="block text-[10px] font-mono font-black uppercase tracking-widest text-zinc-400 mb-1.5">Email</label>
+ <label className="block text-[10px] font-mono font-semibold text-zinc-400 mb-1.5">Email</label>
  <div className="relative">
  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" size={16} />
  <input
  type="email"
  required
- className="w-full pl-11 pr-4 py-3.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-all font-medium text-zinc-100 text-sm rounded-xl"
+ className="w-full pl-11 pr-4 py-3.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none transition-colors font-medium text-zinc-100 text-sm rounded-xl"
  placeholder="nome@esempio.it"
   value={email}
   disabled={loading}
@@ -104,7 +104,7 @@ const ForgotPassword: React.FC = () => {
  <button
  type="submit"
  disabled={loading}
- className="w-full py-3.5 bg-black text-white font-bold hover:bg-orange-600 transition-all shadow-lg shadow-orange-500/10 disabled:opacity-60 disabled:cursor-not-allowed rounded-xl flex items-center justify-center gap-2"
+ className="w-full py-3.5 bg-black text-white font-bold hover:bg-orange-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed rounded-xl flex items-center justify-center gap-2"
  >
  {loading ? (
   <>

@@ -61,7 +61,11 @@ export async function DELETE(req: NextRequest, ctx: { params: Promise<{ id: stri
   if (!msg) return NextResponse.json({ message: 'Messaggio non trovato' }, { status: 404 });
   const admin = isAdminEmail(user.email);
   if (msg.user_id !== user.id && !admin) return NextResponse.json({ message: 'Non autorizzato' }, { status: 403 });
-  if (msg.audio_path) await supabaseAdmin.storage.from('voice-notes').remove([msg.audio_path]);
+  // Si rimuove solo un file nella cartella dell'autore del messaggio: un
+  // audio_path che punta al file di un altro utente non va mai cancellato.
+  if (msg.audio_path && String(msg.audio_path).startsWith(`${msg.user_id}/`)) {
+    await supabaseAdmin.storage.from('voice-notes').remove([msg.audio_path]);
+  }
   await supabaseAdmin.from('chat_messages').delete().eq('id', id);
   return NextResponse.json({ message: 'Messaggio eliminato' });
 }

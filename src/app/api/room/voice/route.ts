@@ -69,7 +69,10 @@ export async function GET(req: NextRequest) {
       .eq('audio_path', path)
       .limit(1);
     const msg = (msgs || [])[0];
-    if (!msg) return NextResponse.json({ message: 'Audio non disponibile' }, { status: 404 });
+    // Il file deve stare nella cartella di chi ha pubblicato il messaggio.
+    if (!msg || !path.startsWith(`${msg.user_id}/`)) {
+      return NextResponse.json({ message: 'Audio non disponibile' }, { status: 404 });
+    }
     const blocked = await blockedIds(user.id);
     if (blocked.has(msg.user_id)) return NextResponse.json({ message: 'Audio non disponibile' }, { status: 404 });
   }

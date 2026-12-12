@@ -137,7 +137,7 @@ export default function ContributionsTab() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-[15px] font-extrabold tracking-tight">Fonti collegate.</h2>
+        <h2 className="text-[15px] font-semibold tracking-tight">Fonti collegate.</h2>
         <p className="text-sm text-zinc-400 mt-1">Sola lettura. Mai dati di carta: solo MRR riassuntivo e conteggi pubblici.</p>
       </div>
       {err && <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold rounded-xl" role="alert">{err}</div>}
@@ -227,7 +227,7 @@ export default function ContributionsTab() {
                 // eslint-disable-next-line @next/next/no-img-element -- avatar da URL arbitrario
                 <img src={ghPreview.profile.avatar_url} alt={`Avatar GitHub di ${ghPreview.profile.login}`} className="w-12 h-12 rounded-full object-cover border border-room/40 shrink-0" />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-room/20 flex items-center justify-center text-room font-black shrink-0" aria-hidden>
+                <div className="w-12 h-12 rounded-full bg-room/20 flex items-center justify-center text-room font-semibold shrink-0" aria-hidden>
                   {ghPreview.profile.login.charAt(0).toUpperCase()}
                 </div>
               )}

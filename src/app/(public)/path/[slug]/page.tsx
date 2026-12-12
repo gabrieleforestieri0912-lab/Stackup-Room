@@ -423,11 +423,11 @@ const PathSlugPage: React.FC = () => {
   if (!path) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <h1 className="text-2xl font-black text-white mb-4">Percorso non trovato</h1>
+        <h1 className="text-2xl font-semibold text-white mb-4">Percorso non trovato</h1>
         <p className="text-zinc-400 font-medium mb-8">Il percorso che cerchi non esiste o è stato rimosso.</p>
         <Link
           href="/paths"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors"
         >
           Torna ai percorsi <ArrowRight size={16} />
         </Link>
@@ -490,7 +490,7 @@ const PathSlugPage: React.FC = () => {
 
       {modules && (
         <section className="mb-16">
-          <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight mb-8">
+          <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight mb-8">
             Curriculum del percorso
           </h2>
           <div className="space-y-6">
@@ -504,7 +504,7 @@ const PathSlugPage: React.FC = () => {
                 className="bg-black/40 border border-zinc-800 rounded-2xl overflow-hidden"
               >
                 <div className="px-6 py-4 bg-zinc-900/50 border-b border-zinc-800 flex items-center justify-between">
-                  <h3 className="text-sm font-black text-white">
+                  <h3 className="text-sm font-semibold text-white">
                     <span className="text-zinc-500 mr-2">Modulo {mi + 1}</span>
                     {mod.title}
                   </h3>
@@ -531,7 +531,7 @@ const PathSlugPage: React.FC = () => {
                         {lesson.name}
                       </span>
                       {lesson.free ? (
-                        <span className="text-[9px] font-black text-emerald-500 uppercase tracking-wider">
+                        <span className="text-[9px] font-semibold text-emerald-500">
                           Gratis
                         </span>
                       ) : (
@@ -547,7 +547,7 @@ const PathSlugPage: React.FC = () => {
       )}
 
       <section className="mb-16">
-        <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight mb-6">
+        <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight mb-6">
           Cosa imparerai
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -565,7 +565,7 @@ const PathSlugPage: React.FC = () => {
 
       {/* ===== SKILLS SECTION ===== */}
       <section className="mb-16">
-        <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight mb-6">
+        <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight mb-6">
           Competenze che acquisirai
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -583,9 +583,9 @@ const PathSlugPage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="p-5 bg-black/40 border border-zinc-800 rounded-xl hover:border-orange-300/30 transition-all duration-500"
+              className="p-5 bg-black/40 border border-zinc-800 rounded-xl hover:border-orange-300/30 transition-colors"
             >
-              <h3 className="text-sm font-black text-white mb-1.5">{item.skill}</h3>
+              <h3 className="text-sm font-semibold text-white mb-1.5">{item.skill}</h3>
               <p className="text-xs text-zinc-400 font-medium leading-relaxed">{item.desc}</p>
             </motion.div>
           ))}
@@ -609,8 +609,8 @@ const PathSlugPage: React.FC = () => {
               transition={{ duration: 0.4, delay: i * 0.06 }}
               className="p-5 bg-black/40 border border-zinc-800 rounded-xl text-center"
             >
-              <div className="text-xl sm:text-2xl font-black text-white">{stat.value}</div>
-              <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] mt-1">{stat.label}</div>
+              <div className="text-xl sm:text-2xl font-semibold text-white">{stat.value}</div>
+              <div className="text-[10px] font-bold text-zinc-500 mt-1">{stat.label}</div>
             </motion.div>
           ))}
         </div>
@@ -618,7 +618,7 @@ const PathSlugPage: React.FC = () => {
 
       {/* ===== FAQ PERCORSO ===== */}
       <section className="mb-16">
-        <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight mb-6">
+        <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight mb-6">
           Domande frequenti sul percorso
         </h2>
         <div className="space-y-4">
@@ -644,12 +644,11 @@ const PathSlugPage: React.FC = () => {
       </section>
 
       <section className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 p-8 sm:p-10 text-center rounded-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-orange-500/8 blur-[100px] -z-10" />
         <div className="relative z-10 space-y-5">
           <div className="w-14 h-14 mx-auto bg-orange-500/15 text-orange-400 rounded-2xl flex items-center justify-center">
             <Lock size={24} />
           </div>
-          <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight">
             Sblocca il percorso {path.title} completo
           </h2>
           <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
@@ -658,13 +657,13 @@ const PathSlugPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href="/register"
-              className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all shadow-lg shadow-orange-500/20 inline-flex items-center gap-2 rounded-xl"
+              className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-colors inline-flex items-center gap-2 rounded-xl"
             >
               Entra in Stackup Room <ArrowRight size={16} />
             </Link>
             <Link
               href="/paths"
-              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-all rounded-xl"
+              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl"
             >
               Altri percorsi
             </Link>

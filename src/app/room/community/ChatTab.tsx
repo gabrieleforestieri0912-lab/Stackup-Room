@@ -251,7 +251,7 @@ export default function ChatTab({ onPresence }: { onPresence?: (p: { online: num
             && new Date(m.created_at).getTime() - new Date(prev.created_at).getTime() < 5 * 60 * 1000);
           return (
           <li key={m.id} className={`relative group flex items-start gap-3 w-full min-w-0 px-2 py-1 rounded-lg hover:bg-zinc-900/50 transition-colors animate-in fade-in duration-150 ${grouped ? 'mt-0' : 'mt-2'}`}>
-            <span className={`shrink-0 w-9 h-9 rounded-full overflow-hidden flex items-center justify-center text-[11px] font-black mt-0.5 ${m.mine ? 'bg-room/20 border border-room/40 text-room-bright' : 'bg-zinc-800 border border-zinc-700 text-zinc-300'} ${grouped ? 'invisible' : ''}`}>
+            <span className={`shrink-0 w-9 h-9 rounded-full overflow-hidden flex items-center justify-center text-[11px] font-semibold mt-0.5 ${m.mine ? 'bg-room/20 border border-room/40 text-room-bright' : 'bg-zinc-800 border border-zinc-700 text-zinc-300'} ${grouped ? 'invisible' : ''}`}>
               {m.mine && user?.avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element -- avatar utente
                 <img src={user.avatar} alt="Tu" className="w-full h-full object-cover" />

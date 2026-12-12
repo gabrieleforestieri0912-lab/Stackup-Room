@@ -1,5 +1,24 @@
 -- Verifica comportamentale RLS: due utenti non devono vedere i dati l'uno
 -- dell'altro (tasks, chat_messages) e non devono poter scrivere per altri.
+
+-- 0) Privilegi lasciati dalle migrazioni (prima di ri-concedere tutto sotto):
+--    il client non deve avere privilegi di scrittura su profili e tabelle Room.
+DO $$
+DECLARE
+  t TEXT;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['profiles', 'tasks', 'standups', 'ship_days', 'chat_messages', 'ai_usage', 'tracker_entries', 'startups'] LOOP
+    IF has_table_privilege('authenticated', t, 'INSERT')
+       OR has_table_privilege('authenticated', t, 'UPDATE')
+       OR has_table_privilege('authenticated', t, 'DELETE') THEN
+      RAISE EXCEPTION 'FAIL privilegi: authenticated può ancora scrivere su %', t;
+    END IF;
+  END LOOP;
+  RAISE NOTICE 'OK privilegi: nessuna scrittura client su profili e tabelle Room';
+END $$;
+
+-- Da qui si simulano i GRANT di default di Supabase (ALL ad authenticated):
+-- così si verifica che anche le sole policy RLS blocchino le scritture.
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
@@ -8,6 +27,13 @@ GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO anon, authenticated;
 INSERT INTO auth.users (id, email) VALUES
   ('11111111-1111-1111-1111-111111111111', 'a@test.it'),
   ('22222222-2222-2222-2222-222222222222', 'b@test.it')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO profiles (id, email, name, auth_method) VALUES
+  ('11111111-1111-1111-1111-111111111111', 'a@test.it', 'A', 'local')
+ON CONFLICT DO NOTHING;
+INSERT INTO ai_usage (user_id, day, messages) VALUES
+  ('11111111-1111-1111-1111-111111111111', CURRENT_DATE, 20)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO startups (id, user_id, name) VALUES
@@ -99,4 +125,62 @@ BEGIN
   RAISE NOTICE 'OK RLS: chat di A invisibile a B';
 END $$;
 
+-- Il client non scrive nemmeno sui PROPRI dati: tutto passa dalle API.
+SET request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+DO $$
+DECLARE
+  v_method TEXT;
+  v_usage INT;
+  v_ship INT;
+BEGIN
+  -- profilo: auth_method non modificabile (bypass ri-autenticazione)
+  UPDATE profiles SET auth_method = 'otp' WHERE id = '11111111-1111-1111-1111-111111111111';
+  SELECT auth_method INTO v_method FROM profiles WHERE id = '11111111-1111-1111-1111-111111111111';
+  IF v_method IS DISTINCT FROM 'local' THEN RAISE EXCEPTION 'FAIL RLS: il client ha modificato profiles.auth_method'; END IF;
+
+  -- ai_usage: la riga del limite giornaliero non si cancella
+  DELETE FROM ai_usage WHERE user_id = '11111111-1111-1111-1111-111111111111';
+  SELECT count(*) INTO v_usage FROM ai_usage WHERE user_id = '11111111-1111-1111-1111-111111111111';
+  IF v_usage <> 1 THEN RAISE EXCEPTION 'FAIL RLS: il client ha azzerato ai_usage'; END IF;
+
+  -- ship_days: niente streak inventati
+  BEGIN
+    INSERT INTO ship_days (user_id, day) VALUES ('11111111-1111-1111-1111-111111111111', CURRENT_DATE - 1);
+    RAISE EXCEPTION 'FAIL RLS: il client ha inserito uno ship_day';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+    WHEN check_violation THEN NULL;
+  END;
+  SELECT count(*) INTO v_ship FROM ship_days WHERE user_id = '11111111-1111-1111-1111-111111111111';
+  IF v_ship <> 0 THEN RAISE EXCEPTION 'FAIL RLS: ship_day persistito'; END IF;
+
+  -- task sul proprio startup: bloccato anche questo (le scritture passano dalle API)
+  BEGIN
+    INSERT INTO tasks (user_id, startup_id, title) VALUES ('11111111-1111-1111-1111-111111111111', 'aaaaaaaa-0000-0000-0000-000000000001', 'task diretto');
+    RAISE EXCEPTION 'FAIL RLS: il client ha scritto un task via PostgREST';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+    WHEN check_violation THEN NULL;
+  END;
+
+  RAISE NOTICE 'OK RLS: profilo, ai_usage, ship_days e tasks non scrivibili dal client';
+END $$;
+
 RESET ROLE;
+
+-- Limite coach: la prenotazione atomica non supera mai il limite.
+DO $$
+DECLARE
+  r1 JSONB; r2 JSONB; r3 JSONB;
+  v INT;
+BEGIN
+  r1 := reserve_ai_message('22222222-2222-2222-2222-222222222222', CURRENT_DATE, 2);
+  r2 := reserve_ai_message('22222222-2222-2222-2222-222222222222', CURRENT_DATE, 2);
+  r3 := reserve_ai_message('22222222-2222-2222-2222-222222222222', CURRENT_DATE, 2);
+  IF NOT (r1->>'ok')::BOOLEAN OR NOT (r2->>'ok')::BOOLEAN THEN RAISE EXCEPTION 'FAIL coach: prenotazioni valide rifiutate'; END IF;
+  IF (r3->>'ok')::BOOLEAN THEN RAISE EXCEPTION 'FAIL coach: superato il limite giornaliero'; END IF;
+  PERFORM release_ai_message('22222222-2222-2222-2222-222222222222', CURRENT_DATE);
+  SELECT messages INTO v FROM ai_usage WHERE user_id = '22222222-2222-2222-2222-222222222222' AND day = CURRENT_DATE;
+  IF v <> 1 THEN RAISE EXCEPTION 'FAIL coach: release non ha restituito il posto (messages=%)', v; END IF;
+  RAISE NOTICE 'OK coach: limite giornaliero atomico e release funzionante';
+END $$;

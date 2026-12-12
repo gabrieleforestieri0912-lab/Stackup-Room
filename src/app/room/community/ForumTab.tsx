@@ -70,7 +70,7 @@ export default function ForumTab() {
             {topics.map((t) => (
               <li key={t.id} className="border border-zinc-800 bg-black rounded-2xl p-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-zinc-900 text-room-bright">{t.tag === 'ask' ? 'ask' : t.tag}</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-zinc-900 text-room-bright">{t.tag === 'ask' ? 'ask' : t.tag}</span>
                   <span className="text-[11px] text-zinc-500">{t.author} · {t.replies} risposte</span>
                   <span className="ml-auto flex gap-1">
                     {!t.mine && (

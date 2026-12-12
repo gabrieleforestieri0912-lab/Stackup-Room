@@ -367,7 +367,7 @@ const CourseDetailPage = () => {
  <div className="grid lg:grid-cols-2 gap-12 items-center">
  <div>
   <div className="flex items-center gap-4 mb-6">
-   <span className="px-3 py-1 bg-orange-100 text-orange-600 text-sm font-bold uppercase tracking-wider">
+   <span className="px-3 py-1 bg-orange-100 text-orange-600 text-sm font-bold">
    {course.level}
    </span>
    {course.stackVersion && (
@@ -395,7 +395,7 @@ const CourseDetailPage = () => {
   <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 mb-8">
   <div className="flex items-center gap-2 mb-2">
   <Target size={18} className="text-orange-400" />
-  <span className="text-xs font-black text-orange-300 uppercase tracking-widest">Cosa saprai fare alla fine</span>
+  <span className="text-xs font-semibold text-orange-300">Cosa saprai fare alla fine</span>
   </div>
   <p className="text-zinc-200 font-medium leading-relaxed">{course.outcome}</p>
   </div>
@@ -424,7 +424,7 @@ const CourseDetailPage = () => {
 
   {course.prerequisites && course.prerequisites.length > 0 && (
   <div className="mb-8">
-  <span className="text-xs font-black text-zinc-500 uppercase tracking-widest">Prerequisiti</span>
+  <span className="text-xs font-semibold text-zinc-500">Prerequisiti</span>
   <ul className="mt-2 space-y-1">
   {course.prerequisites.map((p, i) => (
   <li key={i} className="flex items-start gap-2 text-sm text-zinc-400">
@@ -501,7 +501,7 @@ const CourseDetailPage = () => {
   <button 
   onClick={handlePurchase}
   disabled={purchaseLoading}
-  className="px-8 py-4 bg-black text-white font-bold text-base hover:bg-orange-600 transition-all flex items-center gap-2 disabled:opacity-50"
+  className="px-8 py-4 bg-black text-white font-bold text-base hover:bg-orange-600 transition-colors flex items-center gap-2 disabled:opacity-50"
   >
   <Lock size={20} />
   <span>{purchaseLoading ?'Elaborazione...' :`Acquista ora a €${course.price}`}</span>
@@ -604,7 +604,7 @@ const CourseDetailPage = () => {
  <div className="mt-2 p-2.5 border border-orange-500/30 bg-orange-500/5 rounded-lg">
  <div className="flex items-center gap-2 mb-1">
  <Flag size={14} className="text-orange-400" />
- <span className="text-xs font-black text-orange-300 uppercase tracking-wider">Checkpoint del modulo</span>
+ <span className="text-xs font-semibold text-orange-300">Checkpoint del modulo</span>
  </div>
  <p className="text-xs text-zinc-400 font-medium">{section.checkpointTitle}</p>
  {section.checkpointPassed && (
@@ -642,7 +642,7 @@ const CourseDetailPage = () => {
  <p className="text-zinc-400">{section.description}</p>
  </div>
  {section.hasCheckpoint && (
- <span className="ml-auto px-2.5 py-1 bg-orange-500/10 border border-orange-500/30 text-orange-300 text-[10px] font-black uppercase tracking-widest rounded-lg flex items-center gap-1 shrink-0">
+ <span className="ml-auto px-2.5 py-1 bg-orange-500/10 border border-orange-500/30 text-orange-300 text-[10px] font-semibold rounded-lg flex items-center gap-1 shrink-0">
  <Flag size={11} /> Checkpoint
  </span>
  )}
@@ -651,7 +651,7 @@ const CourseDetailPage = () => {
  {section.objective && !sectionLocked && (
  <div className="flex items-start gap-2 p-3 bg-zinc-900/60 border border-zinc-800 rounded-xl mb-6">
  <Target size={16} className="text-orange-400 shrink-0 mt-0.5" />
- <p className="text-sm text-zinc-300 leading-relaxed"><span className="font-black text-zinc-200">Obiettivo del modulo: </span>{section.objective}</p>
+ <p className="text-sm text-zinc-300 leading-relaxed"><span className="font-semibold text-zinc-200">Obiettivo del modulo: </span>{section.objective}</p>
  </div>
  )}
 
@@ -697,13 +697,13 @@ const CourseDetailPage = () => {
   )}
   {section.cheatSheet && (
    <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-xl">
-    <span className="text-xs font-black text-zinc-500 uppercase tracking-widest">Cheat sheet</span>
+    <span className="text-xs font-semibold text-zinc-500">Cheat sheet</span>
     <pre className="mt-2 text-sm text-zinc-300 whitespace-pre-wrap font-mono leading-relaxed">{section.cheatSheet}</pre>
    </div>
   )}
   {section.docsLinks && section.docsLinks.length > 0 && (
    <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-xl">
-    <span className="text-xs font-black text-zinc-500 uppercase tracking-widest">Documentazione</span>
+    <span className="text-xs font-semibold text-zinc-500">Documentazione</span>
     <div className="mt-2 flex flex-wrap gap-2">
      {section.docsLinks.map((doc, i) => (
       <a key={i} href={doc.url} target="_blank" rel="noopener noreferrer" className="text-sm text-orange-400 hover:text-orange-300 font-medium inline-flex items-center gap-1">
@@ -715,7 +715,7 @@ const CourseDetailPage = () => {
   )}
   {section.aiPrompt && (
    <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-xl">
-    <span className="text-xs font-black text-zinc-500 uppercase tracking-widest">AI coding agent — prompt suggerito</span>
+    <span className="text-xs font-semibold text-zinc-500">AI coding agent — prompt suggerito</span>
     <p className="mt-2 text-sm text-zinc-400 leading-relaxed italic">{section.aiPrompt}</p>
    </div>
   )}
@@ -723,7 +723,7 @@ const CourseDetailPage = () => {
    <div className="p-4 bg-zinc-900/60 border border-zinc-800 rounded-xl">
     <div className="flex items-center gap-2 mb-2">
      <AlertTriangle size={15} className="text-amber-400" />
-     <span className="text-xs font-black text-zinc-500 uppercase tracking-widest">Se qualcosa non funziona</span>
+     <span className="text-xs font-semibold text-zinc-500">Se qualcosa non funziona</span>
     </div>
     <div className="space-y-2">
      {section.troubleshooting.map((item, i) => (
@@ -763,7 +763,7 @@ const CourseDetailPage = () => {
  <div className="flex items-center gap-2 mb-2">
  <h4 className="text-lg font-bold text-zinc-100">{exercise.title}</h4>
  {exercise.isCheckpoint && (
-  <span className="px-2 py-0.5 bg-orange-500/10 border border-orange-500/30 text-orange-300 text-[10px] font-black uppercase tracking-widest rounded-md flex items-center gap-1">
+  <span className="px-2 py-0.5 bg-orange-500/10 border border-orange-500/30 text-orange-300 text-[10px] font-semibold rounded-md flex items-center gap-1">
    <Flag size={10} /> Checkpoint
   </span>
  )}
@@ -783,7 +783,7 @@ const CourseDetailPage = () => {
 
  {exercise.why && (
  <div className="mb-3">
-  <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Perché</span>
+  <span className="text-[10px] font-semibold text-zinc-500">Perché</span>
   <p className="text-sm text-zinc-400 leading-relaxed">{exercise.why}</p>
  </div>
  )}
@@ -795,7 +795,7 @@ const CourseDetailPage = () => {
  {exercise.checkpoint && (
  <div className="flex items-start gap-2 p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl mb-4">
  <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
- <p className="text-sm text-zinc-300"><span className="font-black text-emerald-300">Come capire se è giusto: </span>{exercise.checkpoint}</p>
+ <p className="text-sm text-zinc-300"><span className="font-semibold text-emerald-300">Come capire se è giusto: </span>{exercise.checkpoint}</p>
  </div>
  )}
 

@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin } from '../../../../lib/supabase-admin';
+import { supabaseAdmin, freshAuthClient } from '../../../../lib/supabase-admin';
 import { rateLimit, rateLimitKey } from '../../../../lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { data: verifyData, error: verifyError } = await supabaseAdmin.auth.verifyOtp({
+    const { data: verifyData, error: verifyError } = await freshAuthClient().auth.verifyOtp({
       token_hash: token,
       type: 'recovery',
     });

@@ -12,7 +12,7 @@ type Task = { id: string; title: string; priority: string; status: string; due_d
 type Block = { id: string; start_time: string; end_time: string; label: string };
 
 const today = () => new Date().toISOString().slice(0, 10);
-const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const WEEK = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
 
 const localISO = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -158,7 +158,7 @@ export default function TodayPage() {
     <div className="max-w-5xl mx-auto space-y-5">
       {/* Testata: saluto + avatar */}
       <div className="flex items-center gap-4">
-        <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white flex-1">
+        <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight text-white flex-1">
           {greeting}, {firstName}.
         </h1>
         <Link href="/room/you" aria-label="Vai al tuo profilo" className="shrink-0">
@@ -166,7 +166,7 @@ export default function TodayPage() {
             // eslint-disable-next-line @next/next/no-img-element -- avatar da URL arbitrario
             <img src={user.avatar} alt="" className="w-11 h-11 rounded-full object-cover border-2 border-zinc-700 hover:border-room transition-colors" />
           ) : (
-            <span className="w-11 h-11 rounded-full bg-room/20 border-2 border-zinc-700 flex items-center justify-center text-room font-black text-sm">
+            <span className="w-11 h-11 rounded-full bg-room/20 border-2 border-zinc-700 flex items-center justify-center text-room font-semibold text-sm">
               {firstName.slice(0, 2).toUpperCase()}
             </span>
           )}
@@ -180,17 +180,17 @@ export default function TodayPage() {
             className="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-600 hover:text-white hover:bg-zinc-900 transition-colors">
             <X size={16} />
           </button>
-          <p className="text-[11px] font-mono font-black uppercase tracking-[0.18em] text-zinc-500 flex items-center gap-2 mb-3">
+          <p className="text-[11px] font-mono font-semibold text-zinc-500 flex items-center gap-2 mb-3">
             <Users size={14} className="text-room" aria-hidden /> Giorno {note.day} · Nota una tantum
           </p>
-          <h2 className="text-lg font-extrabold text-white">{noteTitle}</h2>
+          <h2 className="text-lg font-semibold text-white">{noteTitle}</h2>
           <p className="text-sm text-zinc-400 leading-relaxed mt-1.5">
             È l&apos;abitudine su cui nasce la Room — una room a pagamento di founder solitari con ranking verificati,
             coaching giornaliero e feedback reali su ciò che shippi. Un&apos;occhiata e questa card sparisce per sempre.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-4">
             <a href="/room/community" onClick={dismissNote}
-              className="flex-1 py-3.5 bg-zinc-900 border border-zinc-700 hover:border-room text-white font-bold rounded-xl transition-all text-center">
+              className="flex-1 py-3.5 bg-zinc-900 border border-zinc-700 hover:border-room/60 text-white font-medium rounded-xl transition-colors text-center">
               Scopri cosa c&apos;è dentro
             </a>
             <button onClick={dismissNote} className="px-5 py-3 text-zinc-500 hover:text-zinc-300 font-bold text-sm transition-colors">
@@ -207,7 +207,7 @@ export default function TodayPage() {
           <section id="standup" className="scroll-mt-20 bg-teal-500/5 border border-teal-500/30 rounded-2xl p-5">
             <div className="flex items-center gap-2 mb-3">
               <Sparkles size={14} className="text-teal-400" aria-hidden />
-              <p className="text-[11px] font-mono font-black uppercase tracking-[0.18em] text-teal-400">Standup quotidiano</p>
+              <p className="text-[11px] font-mono font-semibold text-teal-400">Standup quotidiano</p>
             </div>
             <p className="text-sm text-zinc-300 leading-relaxed">
               Ieri, oggi, blocchi — tre note veloci, trasformate in una task list actionable per la giornata.
@@ -224,7 +224,7 @@ export default function TodayPage() {
                 <textarea aria-label="Fatto" rows={2} className={ta} placeholder="Fatto ieri/oggi" value={standup.done} onChange={(e) => setStandup({ ...standup, done: e.target.value })} maxLength={2000} />
                 <textarea aria-label="Da fare" rows={2} className={ta} placeholder="Da fare oggi" value={standup.todo} onChange={(e) => setStandup({ ...standup, todo: e.target.value })} maxLength={2000} />
                 <textarea aria-label="Blocchi" rows={2} className={ta} placeholder="Blocchi" value={standup.blockers} onChange={(e) => setStandup({ ...standup, blockers: e.target.value })} maxLength={2000} />
-                <button className="w-full py-2.5 bg-zinc-900 border border-zinc-700 text-sm font-bold rounded-xl hover:border-room transition-all">Salva standup</button>
+                <button className="w-full py-2.5 bg-zinc-900 border border-zinc-700 text-sm font-bold rounded-xl hover:border-room transition-colors">Salva standup</button>
               </form>
             )}
           </section>
@@ -236,7 +236,7 @@ export default function TodayPage() {
                 <Flame size={22} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xl font-extrabold text-orange-400">{streak?.current ?? 0} giorni</p>
+                <p className="text-xl font-semibold text-orange-400">{streak?.current ?? 0} giorni</p>
                 <p className="text-xs text-zinc-500">
                   {streak?.todayDone ? 'Shippato oggi ✓ · torna domani' : 'Completa un task per iniziare la streak'}
                 </p>
@@ -257,12 +257,12 @@ export default function TodayPage() {
           {/* Task di oggi */}
           <section id="task" className="scroll-mt-20 bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
             <div className="flex items-center gap-3 mb-3">
-              <p className="text-[11px] font-mono font-black uppercase tracking-[0.18em] text-zinc-500 flex-1">Task di oggi</p>
+              <p className="text-[11px] font-mono font-semibold text-zinc-500 flex-1">Task di oggi</p>
               <span className="text-xs font-mono font-bold text-zinc-400">{doneCount}/{tasks.length}</span>
             </div>
             <div className="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden mb-4" role="progressbar"
               aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={Math.max(tasks.length, 1)} aria-label="Task completati">
-              <div className="h-full bg-orange-500 rounded-full transition-all" style={{ width: `${pct}%` }} />
+              <div className="h-full bg-orange-500 rounded-full transition-[width] duration-500" style={{ width: `${pct}%` }} />
             </div>
             {tasks.length === 0 ? (
               <p className="text-sm text-zinc-500 mb-3">Nessun task in lista. Cosa shippi oggi?</p>
@@ -280,7 +280,7 @@ export default function TodayPage() {
                       await fetch(`/api/room/tasks/${t.id}`, { method: 'DELETE', headers: await roomAuthHeaders() });
                       setTasks((p) => p.filter((x) => x.id !== t.id));
                     }} aria-label="Elimina task"
-                      className="p-1.5 text-zinc-700 hover:text-red-400 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all">
+                      className="p-1.5 text-zinc-700 hover:text-red-400 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-colors">
                       <Trash2 size={14} />
                     </button>
                   </li>
@@ -291,7 +291,7 @@ export default function TodayPage() {
               <input aria-label="Nuovo task" className={`${input} flex-1`} value={newTask} onChange={(e) => setNewTask(e.target.value)}
                 placeholder="Aggiungi qualcosa da shippare oggi..." maxLength={200} />
               <button aria-label="Aggiungi task"
-                className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white hover:border-room transition-all shrink-0">
+                className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white hover:border-room transition-colors shrink-0">
                 <Plus size={18} />
               </button>
             </form>
@@ -300,16 +300,16 @@ export default function TodayPage() {
 
         {/* Colonna destra: schedule di oggi */}
         <section aria-label="Schedule di oggi" className="bg-zinc-950 border border-zinc-800 rounded-2xl p-5">
-          <p className="text-[11px] font-mono font-black uppercase tracking-[0.18em] text-zinc-500 mb-3">Piano di oggi</p>
+          <p className="text-[11px] font-mono font-semibold text-zinc-500 mb-3">Piano di oggi</p>
           {blocks.length === 0 ? (
             <>
-              <h2 className="text-lg font-extrabold text-white">Nessun piano per oggi</h2>
+              <h2 className="text-lg font-semibold text-white">Nessun piano per oggi</h2>
               <p className="text-sm text-zinc-500 mt-1.5 mb-4">
                 Lascia che il coach trasformi i tuoi task in uno schedule reale, oppure costruiscilo a mano in «Il mio piano».
               </p>
               <a href="/room/coach?plan=1"
-                className="w-full flex items-center justify-center gap-2 py-3.5 bg-zinc-900 border border-zinc-700 hover:border-room text-white font-bold rounded-xl transition-all">
-                ✨ Pianifica la mia giornata con il Coach
+                className="w-full flex items-center justify-center gap-2 py-3.5 bg-zinc-900 border border-zinc-700 hover:border-room/60 text-white font-medium rounded-xl transition-colors">
+                <Sparkles size={16} strokeWidth={1.75} className="text-room" aria-hidden /> Pianifica la mia giornata con il Coach
               </a>
             </>
           ) : (
@@ -324,11 +324,11 @@ export default function TodayPage() {
               </ul>
               <div className="flex gap-2">
                 <a href="/room/coach?plan=1"
-                  className="flex-1 py-3 bg-zinc-900 border border-zinc-700 hover:border-room text-white text-sm font-bold rounded-xl transition-all text-center">
-                  ✨ Riallaccia con il Coach
+                  className="flex-1 flex items-center justify-center gap-2 py-3 bg-zinc-900 border border-zinc-700 hover:border-room/60 text-white text-sm font-medium rounded-xl transition-colors">
+                  <Sparkles size={16} strokeWidth={1.75} className="text-room" aria-hidden /> Riallaccia con il Coach
                 </a>
                 <Link href="/room/myplan"
-                  className="px-4 py-3 border border-zinc-800 hover:border-room text-zinc-400 text-sm font-bold rounded-xl transition-all text-center whitespace-nowrap">
+                  className="px-4 py-3 border border-zinc-800 hover:border-room text-zinc-400 text-sm font-bold rounded-xl transition-colors text-center whitespace-nowrap">
                   Il mio piano
                 </Link>
               </div>

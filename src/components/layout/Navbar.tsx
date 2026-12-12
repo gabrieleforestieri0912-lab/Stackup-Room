@@ -83,7 +83,7 @@ const Navbar = () => {
     <div
      className={`
        fixed top-0 left-0 w-full z-[2000] pointer-events-none
-       transition-all duration-500 ease-out
+       transition-colors ease-out
         ${scrolled || isOpen ? 'p-2' : 'p-0'}
      `}
     >
@@ -92,7 +92,7 @@ const Navbar = () => {
        pointer-events-auto
        flex items-center justify-between h-[72px]
         px-3
-        transition-all duration-500 ease-out
+        transition-colors ease-out
       ${scrolled || isOpen
          ? 'py-1.5 mx-auto w-[95%] max-w-[1000px] bg-black/95 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.6)]'
          : 'py-1.5 mx-auto w-full max-w-[1200px] bg-black/80'
@@ -111,7 +111,7 @@ const Navbar = () => {
        className="relative w-7 h-7 sm:w-9 sm:h-9 object-contain drop-shadow-sm"
       />
      </div>
-      <span className="font-extrabold text-base text-white tracking-tight">
+      <span className="font-semibold text-base text-white tracking-tight">
         Stackup Room
       </span>
     </Link>
@@ -125,7 +125,7 @@ const Navbar = () => {
         key={link.path}
         href={link.path}
           className={`
-           relative px-3 py-1 text-sm font-medium transition-all duration-300
+           relative px-3 py-1 text-sm font-medium transition-colors duration-300
            ${isActive
              ? 'text-white'
              : 'text-white/70 hover:text-white'
@@ -141,7 +141,7 @@ const Navbar = () => {
         )}
         {link.name}
         {link.path === '/room' && (
-          <span className="ml-1.5 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider bg-orange-600 text-white rounded">
+          <span className="ml-1.5 px-1.5 py-0.5 text-[9px] font-semibold bg-orange-600 text-white rounded">
             Nuovo
           </span>
         )}
@@ -154,7 +154,7 @@ const Navbar = () => {
       <div className="hidden md:flex items-center gap-3">
         <Link
          href="/resources"
-          className="px-4 py-1.5 rounded-md border border-zinc-700 hover:border-orange-500 text-white text-sm font-bold transition-all"
+          className="px-4 py-1.5 rounded-md border border-zinc-700 hover:border-orange-500 text-white text-sm font-bold transition-colors"
         >
          Risorse
         </Link>
@@ -168,7 +168,7 @@ const Navbar = () => {
            aria-label="Menu profilo"
            aria-haspopup="menu"
            aria-expanded={isProfileOpen}
-           className="flex items-center gap-1.5 pl-2 pr-1.5 py-1 rounded-lg bg-zinc-900/80 border border-zinc-800 hover:border-orange-400/40 transition-all group"
+           className="flex items-center gap-1.5 pl-2 pr-1.5 py-1 rounded-lg bg-zinc-900/80 border border-zinc-800 hover:border-orange-400/40 transition-colors group"
         >
          {user.avatar && !desktopAvatarError ? (
           <Image
@@ -181,7 +181,7 @@ const Navbar = () => {
           />
           ) : (
            <div
-            className="w-7 h-7 flex items-center justify-center text-white text-[11px] font-black shadow-lg rounded-full"
+            className="w-7 h-7 flex items-center justify-center text-white text-[11px] font-semibold shadow-lg rounded-full"
             style={{ background: avatarGradient(user.handle || user.name) }}
            >
             {initials(user.name)}
@@ -204,21 +204,21 @@ const Navbar = () => {
             </div>
 
             <div className="p-1">
-             <Link href="/room" role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-orange-300 hover:text-orange-200 hover:bg-zinc-800 transition-all rounded-lg">
+             <Link href="/room" role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-orange-300 hover:text-orange-200 hover:bg-zinc-800 transition-colors rounded-lg">
               <BookOpen size={14} className="text-orange-400" />
               La Room
              </Link>
              {(user as { handle?: string | null }).handle && (
-               <Link href={`/u/${(user as { handle?: string }).handle}`} role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all rounded-lg">
+               <Link href={`/u/${(user as { handle?: string }).handle}`} role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors rounded-lg">
                 <UserIcon size={14} className="text-zinc-500" />
                 Il mio profilo pubblico
                </Link>
              )}
-             <Link href="/room/you?tab=profile" role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all rounded-lg">
+             <Link href="/room/you?tab=profile" role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors rounded-lg">
               <UserIcon size={14} className="text-zinc-500" />
               Profilo e impostazioni
              </Link>
-             <Link href="/room" role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all rounded-lg">
+             <Link href="/room" role="menuitem" className="flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors rounded-lg">
             <BookOpen size={14} className="text-zinc-500" />
             Dashboard
            </Link>
@@ -228,7 +228,7 @@ const Navbar = () => {
            <button
              onClick={logout}
              role="menuitem"
-             className="w-full flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all rounded-lg"
+             className="w-full flex items-center gap-2.5 px-3 py-1.5 text-[12px] font-semibold text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors rounded-lg"
            >
             <LogOut size={14} />
             Esci
@@ -243,7 +243,7 @@ const Navbar = () => {
      ) : (
          <Link
           href="/login"
-           className="px-4 py-1.5 rounded-md bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold transition-all shadow-lg shadow-orange-600/20"
+           className="px-4 py-1.5 rounded-md bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold transition-colors"
          >
           Accedi
          </Link>
@@ -265,7 +265,7 @@ const Navbar = () => {
         />
         ) : (
          <div
-          className="w-7 h-7 flex items-center justify-center text-white text-[11px] font-black shadow-lg rounded-full"
+          className="w-7 h-7 flex items-center justify-center text-white text-[11px] font-semibold shadow-lg rounded-full"
           style={{ background: avatarGradient(user.handle || user.name) }}
          >
           {initials(user.name)}
@@ -277,7 +277,7 @@ const Navbar = () => {
      ) : (
       <Link
        href="/login"
-       className="px-3 py-1 rounded-md bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition-all shadow-lg shadow-orange-600/20"
+       className="px-3 py-1 rounded-md bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition-colors"
       >
        Accedi
       </Link>
@@ -345,7 +345,7 @@ const Navbar = () => {
           >
            {link.name}
          {link.path === '/room' && (
-           <span className="ml-1.5 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider bg-orange-600 text-white rounded">
+           <span className="ml-1.5 px-1.5 py-0.5 text-[9px] font-semibold bg-orange-600 text-white rounded">
              Nuovo
            </span>
          )}
@@ -356,7 +356,7 @@ const Navbar = () => {
 
         <Link
           href="/resources"
-          className="w-full py-2.5 rounded-md border border-zinc-700 text-center text-xs font-bold text-white hover:border-orange-500 transition-all"
+          className="w-full py-2.5 rounded-md border border-zinc-700 text-center text-xs font-bold text-white hover:border-orange-500 transition-colors"
          >
           Risorse
          </Link>
@@ -364,19 +364,19 @@ const Navbar = () => {
            <>
              <Link
                href="/room"
-               className="w-full py-2.5 rounded-md bg-orange-600 text-center text-xs font-bold text-white hover:bg-orange-500 transition-all"
+               className="w-full py-2.5 rounded-md bg-orange-600 text-center text-xs font-bold text-white hover:bg-orange-500 transition-colors"
              >
                La Room
              </Link>
              <Link
                href="/room/you?tab=profile"
-               className="w-full py-2.5 rounded-md border border-zinc-700 text-center text-xs font-bold text-white hover:border-orange-500 transition-all"
+               className="w-full py-2.5 rounded-md border border-zinc-700 text-center text-xs font-bold text-white hover:border-orange-500 transition-colors"
              >
                Profilo e impostazioni
              </Link>
              <button
                onClick={logout}
-               className="w-full py-2.5 rounded-md border border-red-500/40 text-center text-xs font-bold text-red-400 transition-all"
+               className="w-full py-2.5 rounded-md border border-red-500/40 text-center text-xs font-bold text-red-400 transition-colors"
              >
                Esci
              </button>

@@ -13,7 +13,7 @@ type Streak = { current: number; longest: number; todayDone: boolean; heatmap: s
 type GhDay = { day: string; count: number };
 
 const card = 'bg-black border border-zinc-800 rounded-2xl p-4';
-const kicker = 'text-[11px] font-mono font-black uppercase tracking-[0.16em] text-zinc-500';
+const kicker = 'text-[11px] font-mono font-semibold text-zinc-500';
 
 function StatRow({ icon, label, hint, value, hintClass = 'text-room font-bold' }: {
   icon: React.ReactNode; label: string; hint?: string; value: React.ReactNode; hintClass?: string;
@@ -25,7 +25,7 @@ function StatRow({ icon, label, hint, value, hintClass = 'text-room font-bold' }
         <span className="block font-bold text-[13px] text-white">{label}</span>
         {hint && <span className={`block text-xs ${hintClass}`}>{hint}</span>}
       </span>
-      <span className="font-extrabold text-white text-base shrink-0">{value}</span>
+      <span className="font-semibold text-white text-base shrink-0">{value}</span>
     </div>
   );
 }
@@ -35,7 +35,7 @@ function DashLogo({ s }: { s: Startup }) {
   const [err, setErr] = useState(false);
   if (!s.logo_url || err) {
     return (
-      <span className="w-9 h-9 rounded-lg bg-room/15 flex items-center justify-center text-room font-black text-sm shrink-0" aria-hidden>
+      <span className="w-9 h-9 rounded-lg bg-room/15 flex items-center justify-center text-room font-semibold text-sm shrink-0" aria-hidden>
         {s.name.slice(0, 1).toUpperCase()}
       </span>
     );
@@ -141,9 +141,9 @@ export default function YouDashboard() {
   return (
     <div>
       <div className="flex items-start gap-3 mb-5">
-        <h1 className="text-xl font-extrabold tracking-tight text-white flex-1">Tu</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-white flex-1">Tu</h1>
         <button onClick={() => router.replace('/room/settings', { scroll: false })} aria-label="Impostazioni"
-          className="w-11 h-11 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white hover:border-room transition-all">
+          className="w-11 h-11 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white hover:border-room transition-colors">
           <Settings size={18} />
         </button>
       </div>
@@ -157,19 +157,19 @@ export default function YouDashboard() {
                 // eslint-disable-next-line @next/next/no-img-element -- avatar da URL arbitrario
                 <img src={avatar} alt={name} className="w-16 h-16 rounded-full object-cover border border-room/40 shrink-0" />
               ) : (
-                <div className="w-16 h-16 rounded-full bg-room/20 border border-room/40 flex items-center justify-center text-room font-black shrink-0" aria-hidden>
+                <div className="w-16 h-16 rounded-full bg-room/20 border border-room/40 flex items-center justify-center text-room font-semibold shrink-0" aria-hidden>
                   {name.slice(0, 2).toUpperCase()}
                 </div>
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-start gap-2">
                   <div className="flex-1 min-w-0">
-                    <h2 className="font-extrabold text-white text-lg leading-tight truncate">{name}</h2>
+                    <h2 className="font-semibold text-white text-lg leading-tight truncate">{name}</h2>
                     {handle && <p className="text-sm text-zinc-400">@{handle}</p>}
                     {locality && <p className="text-xs text-zinc-500 mt-1 flex items-center gap-1"><MapPin size={12} /> {locality}</p>}
                   </div>
                   <Link href="/room/you?tab=profile" aria-label="Modifica profilo"
-                    className="px-3 py-1.5 bg-zinc-900 border border-zinc-700 rounded-xl text-xs font-bold text-zinc-200 hover:border-room transition-all flex items-center gap-1.5 shrink-0">
+                    className="px-3 py-1.5 bg-zinc-900 border border-zinc-700 rounded-xl text-xs font-bold text-zinc-200 hover:border-room transition-colors flex items-center gap-1.5 shrink-0">
                     <Pencil size={12} /> Modifica
                   </Link>
                 </div>
@@ -198,13 +198,13 @@ export default function YouDashboard() {
             <div className="flex items-center gap-3 mb-4">
               <h2 className={`${kicker} flex-1`}>Le tue startup</h2>
               <Link href="/room/you?tab=startup" aria-label="Aggiungi startup"
-                className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-all">
+                className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-colors">
                 <Plus size={16} />
               </Link>
             </div>
             <div className="flex items-baseline gap-3 pb-4 mb-2 border-b border-zinc-900">
-              <span className="text-xl font-extrabold text-white">€{(mrr / 100).toLocaleString('it-IT')}</span>
-              <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-md bg-zinc-900 border border-zinc-700 text-zinc-400">
+              <span className="text-xl font-semibold text-white">€{(mrr / 100).toLocaleString('it-IT')}</span>
+              <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-zinc-900 border border-zinc-700 text-zinc-400">
                 {verifiedMrr > 0 ? 'verificato' : 'pre-rev'}
               </span>
               <span className="text-xs text-zinc-500">MRR vs mese scorso</span>
@@ -222,8 +222,8 @@ export default function YouDashboard() {
                         <span className="block text-xs text-zinc-500 truncate">{s.domain || s.url || s.tagline || '—'}</span>
                       </span>
                       <span className="text-right shrink-0">
-                        <span className="block font-extrabold text-white">€{((verified[s.id]?.mrr_cents || s.revenue_self_cents || 0) / 100).toLocaleString('it-IT')}</span>
-                        <span className="inline-block px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded bg-zinc-900 border border-zinc-700 text-zinc-400 mt-0.5">
+                        <span className="block font-semibold text-white">€{((verified[s.id]?.mrr_cents || s.revenue_self_cents || 0) / 100).toLocaleString('it-IT')}</span>
+                        <span className="inline-block px-1.5 py-0.5 text-[9px] font-semibold rounded bg-zinc-900 border border-zinc-700 text-zinc-400 mt-0.5">
                           {verified[s.id] ? 'verificato' : s.stage}
                         </span>
                       </span>
@@ -241,7 +241,7 @@ export default function YouDashboard() {
               <div className="flex gap-1.5" role="tablist" aria-label="Sorgente attività">
                 {(['room', 'github'] as const).map((k) => (
                   <button key={k} role="tab" aria-selected={source === k} onClick={() => setSource(k)}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all capitalize ${
+                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors capitalize ${
                       source === k
                         ? k === 'github' ? 'border-emerald-500 bg-emerald-500/15 text-emerald-400' : 'border-room bg-room/15 text-room-bright'
                         : 'border-zinc-800 text-zinc-500 hover:text-zinc-300'}`}>
@@ -314,7 +314,7 @@ export default function YouDashboard() {
                 <GitBranch size={15} />
               </span>
               <span className="flex-1 font-bold text-sm text-white">Risposte date</span>
-              <span className="font-extrabold text-white">0</span>
+              <span className="font-semibold text-white">0</span>
             </div>
           </section>
         </div>

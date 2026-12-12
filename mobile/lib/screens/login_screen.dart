@@ -59,38 +59,36 @@ class _LoginScreenState extends State<LoginScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.rocket_launch, size: 44, color: RoomTheme.room),
-                  const SizedBox(height: 12),
+                  Image.asset('assets/stackup.png', width: 44, height: 44),
+                  const SizedBox(height: 16),
                   const Text(
-                    'Stackup Room',
+                    'Bentornato.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: RoomTheme.text,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w900,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.2,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   const Text(
-                    'La community dei builder, in tasca.',
+                    'Inserisci le tue credenziali.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: RoomTheme.textDim, fontSize: 13),
+                    style: TextStyle(color: RoomTheme.textDim, fontSize: 14),
                   ),
                   const SizedBox(height: 28),
                   Container(
                     decoration: BoxDecoration(
                       color: RoomTheme.surface,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: RoomTheme.border),
+                      border: Border.all(color: RoomTheme.hairline),
                     ),
                     child: TabBar(
                       controller: _tabs,
-                      labelColor: RoomTheme.room,
-                      unselectedLabelColor: RoomTheme.textFaint,
-                      indicatorColor: RoomTheme.room,
                       tabs: const [
-                        Tab(text: 'Password'),
                         Tab(text: 'Codice email'),
+                        Tab(text: 'Password'),
                       ],
                     ),
                   ),
@@ -100,8 +98,8 @@ class _LoginScreenState extends State<LoginScreen>
                     child: TabBarView(
                       controller: _tabs,
                       children: [
-                        _passwordForm(auth),
                         _otpForm(auth),
+                        _passwordForm(auth),
                       ],
                     ),
                   ),
@@ -175,17 +173,18 @@ class _LoginScreenState extends State<LoginScreen>
             onPressed: _busy
                 ? null
                 : () => _run(() => auth.verifyOtp(_email.text, _code.text)),
-            child: const Text('Verifica e entra'),
+            child: const Text('Verifica e accedi'),
           ),
           TextButton(
+            // Come sul web: torna al passo email per correggerla o reinviare.
             onPressed: _busy
                 ? null
-                : () => _run(() async {
-                      await auth.requestOtp(_email.text);
-                      setState(() => _otpSent = true);
+                : () => setState(() {
+                      _otpSent = false;
+                      _code.clear();
                     }),
             child: const Text(
-              'Richiedi un nuovo codice',
+              "Usa un'altra email o reinvia",
               style: TextStyle(color: RoomTheme.textDim, fontSize: 13),
             ),
           ),
@@ -197,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen>
                       await auth.requestOtp(_email.text);
                       setState(() => _otpSent = true);
                     }),
-            child: const Text('Invia codice via email'),
+            child: const Text('Invia codice'),
           ),
       ],
     );

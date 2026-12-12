@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { getAccessToken } from '@/lib/auth-token';
-import { User, CalendarClock, Users, Sparkles, Settings, Mail, Lightbulb, Rocket } from 'lucide-react';
+import { User, CalendarClock, Users, Sparkles, Settings, Mail, Lightbulb, Bug } from 'lucide-react';
 import { initials, avatarGradient } from '@/lib/avatar';
 
 export const LINKS = [
@@ -15,10 +15,10 @@ export const LINKS = [
   { href: '/room/you', label: 'Tu', icon: User, match: '/room/you' },
 ];
 
-const SUPPORT: Array<{ href: string; label: string; icon: typeof Mail; external?: boolean; color?: string }> = [
+const SUPPORT: Array<{ href: string; label: string; icon: typeof Mail; external?: boolean }> = [
   { href: 'mailto:gabriele.forestieri0912@gmail.com', label: 'Scrivici', icon: Mail },
-  { href: '/room/feature', label: 'Richiedi una funzione', icon: Lightbulb, color: 'text-yellow-400' },
-  { href: '/room/report', label: 'Segnala un bug', icon: Rocket, color: 'text-red-400' },
+  { href: '/room/feature', label: 'Richiedi una funzione', icon: Lightbulb },
+  { href: '/room/report', label: 'Segnala un bug', icon: Bug },
 ];
 
 export default function RoomSidebar() {
@@ -43,15 +43,15 @@ export default function RoomSidebar() {
   return (
     <div className="room-sidebar flex flex-col h-full">
       {/* Logo */}
-      <Link href="/room" className="flex items-center gap-3 px-2 py-4 mb-1">
+      <Link href="/room" className="flex items-center gap-2.5 px-3 h-14 mb-1">
         {/* eslint-disable-next-line @next/next/no-img-element -- logo statico del progetto */}
-        <img src="/stackup-room.png" alt="" width={36} height={36} className="w-9 h-9 rounded-xl object-contain shrink-0" />
-        <span className="font-extrabold text-white tracking-tight">Stackup Room</span>
+        <img src="/stackup.png" alt="" width={28} height={28} className="w-7 h-7 object-contain shrink-0" />
+        <span className="text-[15px] font-semibold text-white">Stackup Room</span>
       </Link>
-      <div className="border-t border-zinc-900 mx-1 mb-3" />
+      <div className="border-t border-white/[0.06] mx-1 mb-3" />
 
       {/* Nav principale */}
-      <nav className="space-y-1 overflow-y-auto" aria-label="Room">
+      <nav className="space-y-0.5 overflow-y-auto" aria-label="Room">
         {LINKS.map((n) => {
           const active = (pathname || '') === n.match || (pathname || '').startsWith(`${n.match}/`);
           return (
@@ -59,13 +59,13 @@ export default function RoomSidebar() {
               key={n.href}
               href={n.href}
               aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-3.5 px-3 py-2.5 text-[15px] font-bold rounded-xl transition-all ${
+              className={`flex items-center gap-2.5 px-3 h-9 text-[14px] font-medium rounded-lg transition-colors ${
                 active
-                  ? 'bg-zinc-900 text-white'
-                  : 'text-zinc-400 hover:text-white hover:bg-zinc-900/60'
+                  ? 'bg-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.04]'
               }`}
             >
-              <n.icon size={18} className={active ? 'text-room' : 'text-zinc-500'} />
+              <n.icon size={16} strokeWidth={1.75} className={active ? 'text-room' : 'text-zinc-500'} />
               {n.label}
             </Link>
           );
@@ -75,13 +75,13 @@ export default function RoomSidebar() {
       <div className="flex-1" />
 
       {/* Support */}
-      <div className="border-t border-zinc-900 pt-3 mt-3">
-        <p className="px-3 mb-2 text-[10px] font-black uppercase tracking-[0.14em] text-zinc-600">Supporto</p>
+      <div className="border-t border-white/[0.06] pt-4 mt-3">
+        <p className="px-3 mb-1.5 text-xs font-medium text-zinc-600">Supporto</p>
         <nav className="space-y-0.5" aria-label="Supporto">
           {SUPPORT.map((s) => {
-            const cls = 'flex items-center gap-3.5 px-3 py-2 text-[14px] font-bold text-zinc-400 hover:text-white hover:bg-zinc-900/60 rounded-xl transition-all';
+            const cls = 'flex items-center gap-2.5 px-3 h-8 text-[13px] font-medium text-zinc-400 hover:text-white hover:bg-white/[0.04] rounded-lg transition-colors';
             const inner = (<>
-              <s.icon size={17} className={s.color || 'text-zinc-500'} />
+              <s.icon size={16} strokeWidth={1.75} className="text-zinc-500" />
               {s.label}
             </>);
             return s.external ? (
@@ -94,19 +94,19 @@ export default function RoomSidebar() {
       </div>
 
       {/* Utente in basso */}
-      <div className="border-t border-zinc-900 mt-3 pt-3 flex items-center gap-2.5 px-2">
+      <div className="border-t border-white/[0.06] mt-3 pt-3 flex items-center gap-2 px-1">
         <Link href="/room/settings" className="flex items-center gap-2.5 flex-1 min-w-0 py-1" title="Impostazioni">
           {avatar ? (
             // eslint-disable-next-line @next/next/no-img-element -- avatar da URL arbitrario
-            <img src={avatar} alt={name} onError={() => setImgErr(true)} className="w-9 h-9 rounded-full object-cover border border-zinc-700 shrink-0" />
+            <img src={avatar} alt={name} onError={() => setImgErr(true)} className="w-8 h-8 rounded-full object-cover border border-white/10 shrink-0" />
           ) : (
-            <span className="w-9 h-9 rounded-full flex items-center justify-center text-white font-black text-xs shrink-0" style={{ background: avatarGradient(handle || name) }} aria-hidden>
+            <span className="w-8 h-8 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0" style={{ background: avatarGradient(handle || name) }} aria-hidden>
               {initials(name)}
             </span>
           )}
           <span className="min-w-0">
-            <span className="block truncate text-[13px] font-bold text-white">{name}</span>
-            <span className="block truncate text-[11px] text-zinc-500">{handle ? `@${handle}` : 'Builder — gratis'}</span>
+            <span className="block truncate text-[13px] font-medium text-white">{name}</span>
+            <span className="block truncate font-mono text-[11px] text-zinc-500">{handle ? `@${handle}` : 'Piano gratuito'}</span>
           </span>
         </Link>
         <Link href="/room/settings" aria-label="Impostazioni" title="Impostazioni"

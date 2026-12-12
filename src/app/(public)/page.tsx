@@ -102,84 +102,56 @@ const Home: React.FC = () => {
       />
       {/* ===== HERO ===== */}
       <section className="relative pt-24 pb-8 lg:pt-32 lg:pb-16 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-orange-500/5 blur-[120px]" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-orange-500/8 blur-[100px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-orange-400/4 blur-[150px]" />
-        </div>
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <div className="flex flex-col items-center text-center gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="mb-5 inline-flex items-center rounded-full border border-orange-400/20 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-orange-200 md:text-sm"
-            >
-              <Sparkles size={12} className="text-orange-400 mr-1.5" />
-              Per i fondatori individuali che utilizzano l'IA per creare app redditizie
-            </motion.div>
+            <p className="text-sm font-medium text-orange-300/90">
+              Per chi costruisce app da solo, con l&apos;IA, e vuole che paghino
+            </p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="max-w-5xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl"
-            >
-              Smettila di creare app<br />
-              che non generano alcun profitto.
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-              className="text-lg sm:text-xl text-zinc-400 max-w-xl leading-relaxed font-medium"
-            >
-              Mentorship 1:1, progetti reali e una community che ti spinge
-              oltre. Non è un corso. È il metodo che trasforma principianti in
-              developer.
-            </motion.p>
+            <h1 className="max-w-4xl text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.025em] text-white sm:text-6xl md:text-[76px]">
+              Smettila di creare app che non generano alcun profitto
+            </h1>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+              transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+              className="flex flex-col items-center gap-8"
             >
-              <Link
-                href="/register"
-                className="px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all flex items-center justify-center gap-2"
-              >
-                Unisciti alla Community <ArrowRight size={16} />
-              </Link>
-              <Link
-                href="/courses"
-                className="px-8 py-3.5 bg-black border border-zinc-800 rounded-xl text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-all flex items-center justify-center gap-2"
-              >
-                Esplora i Corsi <BookOpen size={16} />
-              </Link>
-            </motion.div>
+              <p className="text-lg sm:text-xl text-zinc-400 max-w-xl leading-relaxed">
+                Mentorship 1:1, progetti reali e una community che ti spinge
+                oltre. Non è un corso: è un metodo per arrivare al primo
+                cliente pagante.
+              </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 pt-4 text-center"
-            >
-              {[
-                { n: "1:1", l: "Mentorship" },
-                { n: "100%", l: "Hands-on" },
-                { n: "24/7", l: "Community" },
-              ].map((s, i) => (
-                <div key={i}>
-                  <div className="text-xl sm:text-2xl font-black text-white">
-                    {s.n}
+              <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                <Link
+                  href="/register"
+                  className="h-12 px-6 bg-white text-black rounded-xl font-semibold text-[15px] hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2"
+                >
+                  Unisciti alla community <ArrowRight size={16} />
+                </Link>
+                <Link
+                  href="/courses"
+                  className="h-12 px-6 bg-white/[0.03] border border-white/10 rounded-xl text-zinc-200 font-medium text-[15px] hover:bg-white/[0.06] transition-colors flex items-center justify-center gap-2"
+                >
+                  Esplora i corsi
+                </Link>
+              </div>
+
+              <dl className="grid grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08] text-center">
+                {[
+                  { n: "1:1", l: "Mentorship" },
+                  { n: "100%", l: "Pratica su progetti" },
+                  { n: "24/7", l: "Community" },
+                ].map((s) => (
+                  <div key={s.l} className="px-5 sm:px-8 py-3">
+                    <dt className="sr-only">{s.l}</dt>
+                    <dd className="font-mono text-lg sm:text-xl font-medium text-white tabular-nums">{s.n}</dd>
+                    <dd className="text-xs sm:text-[13px] text-zinc-500 mt-0.5">{s.l}</dd>
                   </div>
-                  <div className="text-xs font-bold text-zinc-500 uppercase tracking-[0.2em]">
-                    {s.l}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </dl>
             </motion.div>
 
             {/* Guide rapide rettangolari */}
@@ -210,14 +182,14 @@ const Home: React.FC = () => {
                 <Link
                   key={i}
                   href={g.href}
-                  className="flex items-center gap-4 p-5 bg-[#111] border border-zinc-800 rounded-xl hover:border-orange-300/30 hover:bg-black/80 transition-all duration-500 group"
+                  className="flex items-center gap-4 p-5 bg-[#111] border border-zinc-800 rounded-xl hover:border-orange-300/30 hover:bg-black/80 transition-colors group"
                 >
                   <Lock
                     size={24}
                     className="text-orange-400/40 group-hover:text-orange-300 transition-colors shrink-0"
                   />
                   <div className="min-w-0 text-left">
-                    <h4 className="text-sm font-black text-white group-hover:text-orange-300 transition-colors truncate">
+                    <h4 className="text-sm font-semibold text-white group-hover:text-orange-300 transition-colors truncate">
                       {g.title}
                     </h4>
                     <p className="text-xs text-zinc-400 font-medium leading-relaxed mt-0.5">
@@ -233,7 +205,6 @@ const Home: React.FC = () => {
 
       {/* ===== RESOURCE ROADMAP ===== */}
       <section className="py-20 lg:py-28 relative overflow-hidden">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-orange-500/3 blur-[150px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -243,15 +214,15 @@ const Home: React.FC = () => {
             className="text-center mb-14"
           >
             <Badge small textOnly>Resource Roadmap</Badge>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-black text-white tracking-tight">
-              Strumenti e <span className="text-orange-400">Risorse.</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
+              Strumenti e Risorse
             </h2>
             <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4">
               Link diretti a strumenti e documentazione che userai ogni giorno.
             </p>
             <Link
               href="/resources"
-              className="inline-flex items-center gap-1.5 mt-5 text-sm font-black text-orange-400 hover:text-orange-300 transition-colors"
+              className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-orange-400 hover:text-orange-300 transition-colors"
             >
               Vedi tutte le risorse →
             </Link>
@@ -270,17 +241,17 @@ const Home: React.FC = () => {
                       : ""
                   }`}
                 >
-                  <span className="w-9 h-9 border border-zinc-700 text-zinc-400 text-[11px] font-black flex items-center justify-center shrink-0 mt-1 rounded-xl">
+                  <span className="w-9 h-9 border border-zinc-700 text-zinc-400 text-[11px] font-semibold flex items-center justify-center shrink-0 mt-1 rounded-xl">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="w-10 h-10 bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0 mt-0.5 rounded-xl">
                     <Icon size={18} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-orange-400 font-mono text-[9px] font-black uppercase tracking-[0.2em] mb-1">
+                    <p className="text-orange-400 font-mono text-[9px] font-semibold mb-1">
                       {res.category}
                     </p>
-                    <h3 className="text-base font-black text-white font-mono leading-snug mb-2">
+                    <h3 className="text-base font-semibold text-white font-mono leading-snug mb-2">
                       {res.title}
                     </h3>
                     <p className="text-sm text-zinc-400 font-medium leading-relaxed">
@@ -292,7 +263,7 @@ const Home: React.FC = () => {
                       <Lock size={11} className="shrink-0 mt-0.5" />
                       {res.memberNote}
                     </p>
-                    <span className="text-sm font-black text-white group-hover:text-orange-300 transition-colors whitespace-nowrap">
+                    <span className="text-sm font-semibold text-white group-hover:text-orange-300 transition-colors whitespace-nowrap">
                       Visualizza l'anteprima →
                     </span>
                   </div>
@@ -308,7 +279,6 @@ const Home: React.FC = () => {
         id="metodo"
         className="pt-10 lg:pt-16 pb-20 lg:pb-28 relative overflow-hidden"
       >
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-orange-500/3 blur-[150px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -363,9 +333,9 @@ const Home: React.FC = () => {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ scale: 1.02 }}
-                  className="p-5 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 flex flex-col"
+                  className="p-5 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors flex flex-col"
                 >
-                  <span className="inline-block px-2 py-0.5 rounded-lg bg-orange-500/10 text-orange-400 text-[9px] font-black uppercase tracking-widest mb-2 self-start">
+                  <span className="inline-block px-2 py-0.5 rounded-lg bg-orange-500/10 text-orange-400 text-[9px] font-semibold mb-2 self-start">
                     {card.category}
                   </span>
                   <div className="flex items-start gap-3 mb-2">
@@ -373,13 +343,13 @@ const Home: React.FC = () => {
                       <Icon size={18} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-sm font-black text-white">{card.title}</h3>
+                      <h3 className="text-sm font-semibold text-white">{card.title}</h3>
                       <p className="text-xs text-zinc-400 font-medium leading-relaxed">{card.desc}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1 mb-2">
                     {card.tags.map((t, j) => (
-                      <span key={j} className="inline-flex items-center gap-1 px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[8px] font-bold uppercase tracking-wider rounded-md">
+                      <span key={j} className="inline-flex items-center gap-1 px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[8px] font-bold rounded-md">
                         {t}
                       </span>
                     ))}
@@ -391,7 +361,7 @@ const Home: React.FC = () => {
                     </span>
                     <Link
                       href={card.href}
-                      className="text-xs font-black text-white hover:text-orange-400 transition-colors inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-white hover:text-orange-400 transition-colors inline-flex items-center gap-1"
                     >
                       Anteprima →
                     </Link>
@@ -405,7 +375,6 @@ const Home: React.FC = () => {
 
       {/* ===== CORSI ===== */}
       <section className="py-20 lg:py-28 bg-black/30 border-y border-zinc-900 relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-orange-500/3 blur-[150px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -415,15 +384,15 @@ const Home: React.FC = () => {
             className="text-center mb-14"
           >
             <Badge small textOnly>I Nostri Corsi</Badge>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-black text-white tracking-tight">
-              Corsi <span className="text-orange-400">professionali.</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
+              Corsi professionali
             </h2>
             <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4">
               Dal frontend al backend, dall'AI al mobile: il percorso giusto per ogni developer.
             </p>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-1.5 mt-5 text-sm font-black text-orange-400 hover:text-orange-300 transition-colors"
+              className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-orange-400 hover:text-orange-300 transition-colors"
             >
               Vedi tutti i corsi →
             </Link>
@@ -444,7 +413,7 @@ const Home: React.FC = () => {
               >
                 <Link
                   href={`/courses/${course.id}`}
-                    className="flex flex-col h-full bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 overflow-hidden group no-underline"
+                    className="flex flex-col h-full bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors overflow-hidden group no-underline"
                 >
                   <div className="p-5 flex flex-col flex-1 gap-3">
                     <div className="flex items-start justify-between">
@@ -453,15 +422,15 @@ const Home: React.FC = () => {
                           className="w-3 h-3 rounded-full"
                           style={{ backgroundColor: course.color || '#f97316' }}
                         />
-                        <span className="text-[10px] font-black text-zinc-400 uppercase tracking-wider">
+                        <span className="text-[10px] font-semibold text-zinc-400">
                           {course.tag}
                         </span>
                       </div>
-                      <span className="px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[9px] font-black rounded-md">
+                      <span className="px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[9px] font-semibold rounded-md">
                         {course.level}
                       </span>
                     </div>
-                    <h3 className="text-sm font-black text-white leading-snug group-hover:text-orange-300 transition-colors">
+                    <h3 className="text-sm font-semibold text-white leading-snug group-hover:text-orange-300 transition-colors">
                       {course.title}
                     </h3>
                     <p className="text-xs text-zinc-500 font-medium leading-relaxed line-clamp-2 flex-1">
@@ -482,7 +451,7 @@ const Home: React.FC = () => {
                     </div>
                   </div>
                   <div className="px-5 py-3 bg-zinc-900/50 border-t border-zinc-800/50 flex items-center justify-between">
-                    <span className="text-xs font-black text-white group-hover:text-orange-300 transition-colors flex items-center gap-1">
+                    <span className="text-xs font-semibold text-white group-hover:text-orange-300 transition-colors flex items-center gap-1">
                       Scopri il corso <ArrowRight size={12} />
                     </span>
                   </div>
@@ -496,7 +465,6 @@ const Home: React.FC = () => {
       {/* ===== JOIN STACKUP ROOM ===== */}
       <section id="prezzi" className="py-20 lg:py-28 relative overflow-hidden">
         <div className="absolute inset-0 bg-linear-to-b from-orange-500/5 to-transparent -z-10" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-orange-500/5 blur-[150px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -518,9 +486,9 @@ const Home: React.FC = () => {
               whileHover={{ scale: 1.02 }}
               className="p-12 bg-[#111] border border-zinc-800 hover:border-orange-300/60 rounded-2xl relative flex flex-col transition-colors hover:shadow-[0_0_30px_oklch(.837_.128_66.29/.15)]"
             >
-              <h3 className="text-2xl font-black text-white mb-3">Gratuito</h3>
+              <h3 className="text-2xl font-semibold text-white mb-3">Gratuito</h3>
               <div className="mb-5">
-                <span className="text-5xl font-black text-white">€0</span>
+                <span className="text-5xl font-semibold text-white">€0</span>
                 <span className="text-zinc-400 text-base font-medium ml-2">
                   per sempre
                 </span>
@@ -554,7 +522,7 @@ const Home: React.FC = () => {
               </ul>
               <Link
                 href={pricingHref}
-                className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-all text-center block"
+                className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-colors text-center block"
               >
                 {user ? "Vai ai corsi" : "Inizia Gratis"}
               </Link>
@@ -572,12 +540,12 @@ const Home: React.FC = () => {
               whileHover={{ scale: 1.02 }}
               className="p-12 bg-[#111] border-2 border-orange-300 rounded-2xl relative flex flex-col shadow-[0_0_30px_oklch(.837_.128_66.29/.25)]"
             >
-              <div className="absolute -top-3 right-6 px-3 py-1 rounded-lg bg-orange-300 text-black text-[10px] font-black uppercase tracking-widest">
+              <div className="absolute -top-3 right-6 px-3 py-1 rounded-lg bg-orange-300 text-black text-[10px] font-semibold">
                 Miglior Offerta
               </div>
-              <h3 className="text-2xl font-black text-white mb-3">Annuale</h3>
+              <h3 className="text-2xl font-semibold text-white mb-3">Annuale</h3>
               <div className="mb-5">
-                <span className="text-5xl font-black text-white">€297</span>
+                <span className="text-5xl font-semibold text-white">€297</span>
                 <span className="text-zinc-400 text-base font-medium ml-2">
                   / anno
                 </span>
@@ -621,7 +589,7 @@ const Home: React.FC = () => {
               </ul>
               <Link
                 href={pricingHref}
-                className="w-full py-4 bg-orange-300 text-black rounded-xl font-bold text-base hover:bg-orange-200 transition-all text-center block"
+                className="w-full py-4 bg-orange-300 text-black rounded-xl font-bold text-base hover:bg-orange-200 transition-colors text-center block"
               >
                 {pricingLabel}
               </Link>
@@ -636,9 +604,9 @@ const Home: React.FC = () => {
               whileHover={{ scale: 1.02 }}
               className="p-12 bg-[#111] border border-zinc-800 hover:border-orange-300/60 rounded-2xl relative flex flex-col transition-colors hover:shadow-[0_0_30px_oklch(.837_.128_66.29/.15)]"
             >
-              <h3 className="text-2xl font-black text-white mb-3">6 Mesi</h3>
+              <h3 className="text-2xl font-semibold text-white mb-3">6 Mesi</h3>
               <div className="mb-5">
-                <span className="text-5xl font-black text-white">€147</span>
+                <span className="text-5xl font-semibold text-white">€147</span>
                 <span className="text-zinc-400 text-base font-medium ml-2">
                   / 6 mesi
                 </span>
@@ -681,7 +649,7 @@ const Home: React.FC = () => {
               </ul>
               <Link
                 href={pricingHref}
-                className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-all text-center block"
+                className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-colors text-center block"
               >
                 {pricingLabel}
               </Link>
@@ -696,9 +664,9 @@ const Home: React.FC = () => {
               whileHover={{ scale: 1.02 }}
               className="p-12 bg-[#111] border border-zinc-800 hover:border-orange-300/60 rounded-2xl relative flex flex-col transition-colors hover:shadow-[0_0_30px_oklch(.837_.128_66.29/.15)]"
             >
-              <h3 className="text-2xl font-black text-white mb-3">3 Mesi</h3>
+              <h3 className="text-2xl font-semibold text-white mb-3">3 Mesi</h3>
               <div className="mb-5">
-                <span className="text-5xl font-black text-white">€74</span>
+                <span className="text-5xl font-semibold text-white">€74</span>
               <span className="text-zinc-400 text-base font-medium ml-2">
                 / 3 mesi
               </span>
@@ -741,7 +709,7 @@ const Home: React.FC = () => {
             </ul>
             <Link
               href={pricingHref}
-              className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-all text-center block"
+              className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-colors text-center block"
             >
               {pricingLabel}
             </Link>
@@ -756,7 +724,6 @@ const Home: React.FC = () => {
 
       {/* ===== HO UNA DOMANDA ===== */}
       <section id="faq" className="py-20 relative overflow-hidden">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-orange-500/3 blur-[150px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -798,7 +765,7 @@ const Home: React.FC = () => {
           >
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors"
             >
               Unisciti alla Community <ArrowRight size={16} />
             </Link>
@@ -811,7 +778,6 @@ const Home: React.FC = () => {
         id="per-chi"
         className="py-20 lg:py-28 bg-black/30 border-y border-zinc-900 relative overflow-hidden"
       >
-        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-orange-500/3 blur-[120px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -858,14 +824,14 @@ const Home: React.FC = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   whileHover={{ scale: 1.02 }}
-                  className="p-8 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 flex flex-col items-center text-center aspect-square justify-center"
+                  className="p-8 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors flex flex-col items-center text-center aspect-square justify-center"
                 >
                   <div
                     className={`w-14 h-14 flex items-center justify-center mb-4 rounded-xl ${colors[item.color as keyof typeof colors]}`}
                   >
                     <item.icon size={28} />
                   </div>
-                <h3 className="text-lg font-black text-white mb-3">
+                <h3 className="text-lg font-semibold text-white mb-3">
                   {item.chi}
                 </h3>
                 <p className="text-sm text-zinc-400 font-medium leading-relaxed">
@@ -889,7 +855,7 @@ const Home: React.FC = () => {
                  <Check size={24} className="text-emerald-400" />
             </div>
             <div>
-              <h4 className="text-base font-black text-emerald-400 mb-1">
+              <h4 className="text-base font-semibold text-emerald-400 mb-1">
                 Perfetto per te se:
               </h4>
               <p className="text-sm text-zinc-300 font-medium leading-relaxed">
@@ -905,8 +871,6 @@ const Home: React.FC = () => {
 
       {/* ===== ABOUT ME ===== */}
       <section className="py-20 lg:py-28 bg-black/30 border-y border-zinc-900 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-orange-500/3 blur-[120px] -z-10" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-orange-500/3 blur-[100px] -z-10" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -916,7 +880,7 @@ const Home: React.FC = () => {
             className="flex flex-col items-center text-center mb-10"
           >
             <Badge className="mx-auto">
-              Gabriele <span className="text-orange-400">Forestieri</span>
+              Gabriele Forestieri
             </Badge>
           </motion.div>
 
@@ -930,7 +894,7 @@ const Home: React.FC = () => {
             <div className="w-72 h-72 sm:w-80 sm:h-80 bg-linear-to-br from-orange-500/10 to-orange-600/5 border border-orange-500/10 rounded-2xl flex items-center justify-center overflow-hidden relative">
               <div className="absolute inset-0 bg-linear-to-br from-orange-500/5 to-transparent" />
               <div className="text-center relative z-10">
-                <div className="w-24 h-24 mx-auto mb-4 bg-linear-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+                <div className="w-24 h-24 mx-auto mb-4 bg-linear-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center">
                   <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
@@ -1012,13 +976,13 @@ const Home: React.FC = () => {
           >
             <Link
               href="/register"
-              className="px-8 py-3.5 bg-orange-600 text-white font-bold text-sm hover:bg-orange-500 transition-all rounded-xl shadow-lg shadow-orange-500/20 inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-orange-600 text-white font-bold text-sm hover:bg-orange-500 transition-colors rounded-xl inline-flex items-center gap-2"
             >
               Inizia il percorso <ArrowRight size={16} />
             </Link>
             <Link
               href="/courses"
-              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-all rounded-xl inline-flex items-center gap-2"
+              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl inline-flex items-center gap-2"
             >
               Esplora i corsi
             </Link>
@@ -1028,7 +992,6 @@ const Home: React.FC = () => {
 
       {/* ===== COSA OTTERRAI ===== */}
       <section className="py-20 lg:py-28 relative overflow-hidden">
-        <div className="absolute top-1/2 left-0 w-[300px] h-[300px] bg-orange-500/3 blur-[100px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1039,7 +1002,7 @@ const Home: React.FC = () => {
           >
             <Badge className="mx-auto">
               Cosa ottieni entrando in{" "}
-              <span className="text-orange-400">Stackup Room</span>
+              Stackup Room
             </Badge>
           </motion.div>
 
@@ -1096,7 +1059,7 @@ const Home: React.FC = () => {
                   </motion.div>
                 </div>
                 <div className="p-6">
-                  <h3 className="text-lg font-black text-white mb-2">
+                  <h3 className="text-lg font-semibold text-white mb-2">
                     {benefit.title}
                   </h3>
                   <p className="text-sm text-zinc-400 font-medium leading-relaxed">
@@ -1111,7 +1074,6 @@ const Home: React.FC = () => {
 
       {/* ===== GUIDES ===== */}
       <section className="py-20 lg:py-28 bg-black/30 border-y border-zinc-900 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-500/3 blur-[150px] -z-10" />
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -1121,9 +1083,9 @@ const Home: React.FC = () => {
             className="text-center mb-14"
           >
             <Badge small textOnly>Guide</Badge>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
               Guide pratiche per{" "}
-              <span className="text-orange-400">sviluppare.</span>
+              sviluppare
             </h2>
             <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4">
               Dalla teoria al codice: guide pratiche per costruire, lanciare e monetizzare la tua idea.
@@ -1141,15 +1103,15 @@ const Home: React.FC = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   whileHover={{ scale: 1.02 }}
-                  className="p-6 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 flex flex-col"
+                  className="p-6 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors flex flex-col"
                 >
                   <div className="w-10 h-10 bg-orange-500/10 text-orange-400 rounded-xl flex items-center justify-center mb-4">
                     <Icon size={20} />
                   </div>
-                  <span className="inline-block px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[9px] font-black uppercase tracking-widest rounded-lg mb-3 self-start">
+                  <span className="inline-block px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[9px] font-semibold rounded-lg mb-3 self-start">
                     {guide.tag}
                   </span>
-                  <h3 className="text-base font-black text-white mb-2">
+                  <h3 className="text-base font-semibold text-white mb-2">
                     {guide.title}
                   </h3>
                   <p className="text-sm text-zinc-400 font-medium leading-relaxed flex-1">
@@ -1157,7 +1119,7 @@ const Home: React.FC = () => {
                   </p>
                   <Link
                     href={guide.href}
-                    className="mt-4 text-sm font-black text-orange-400 hover:text-orange-300 transition-colors inline-flex items-center gap-1"
+                    className="mt-4 text-sm font-semibold text-orange-400 hover:text-orange-300 transition-colors inline-flex items-center gap-1"
                   >
                     Leggi →
                   </Link>
@@ -1172,7 +1134,7 @@ const Home: React.FC = () => {
               <div className="w-full border-t border-zinc-800" />
             </div>
             <div className="relative flex justify-center">
-              <span className="px-6 py-2 bg-black text-zinc-500 text-[10px] font-black uppercase tracking-[0.25em] border border-zinc-800 rounded-full">
+              <span className="px-6 py-2 bg-black text-zinc-500 text-[10px] font-semibold border border-zinc-800 rounded-full">
                 Oppure segui un percorso
               </span>
             </div>
@@ -1186,9 +1148,9 @@ const Home: React.FC = () => {
             className="text-center mb-12"
           >
             <Badge small textOnly>Percorsi di Carriera</Badge>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-black text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
               Percorsi di{" "}
-              <span className="text-orange-400">carriera.</span>
+              carriera
             </h2>
             <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4">
               Scegli il tuo percorso e diventa membro per sbloccare tutto.
@@ -1219,18 +1181,18 @@ const Home: React.FC = () => {
                 >
                   <Link
                     href={path.href}
-                  className="flex flex-col h-full bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 overflow-hidden group no-underline"
+                  className="flex flex-col h-full bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors overflow-hidden group no-underline"
                   >
                     <div className="p-5 flex flex-col flex-1 gap-3">
                       <div className="flex items-start justify-between">
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${colorMap[path.color] || colorMap.orange}`}>
                           {iconMap[path.color] || <Code size={18} />}
                         </div>
-                        <span className="px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[10px] font-black rounded-lg">
+                        <span className="px-2.5 py-1 bg-zinc-900 text-zinc-400 text-[10px] font-semibold rounded-lg">
                           {path.duration}
                         </span>
                       </div>
-                      <h3 className="text-sm font-black text-white leading-snug group-hover:text-orange-300 transition-colors">
+                      <h3 className="text-sm font-semibold text-white leading-snug group-hover:text-orange-300 transition-colors">
                         {path.title}
                       </h3>
                       <p className="text-xs text-zinc-500 font-medium leading-relaxed line-clamp-2">
@@ -1247,7 +1209,7 @@ const Home: React.FC = () => {
                     </div>
                     <div className="px-5 py-3 bg-zinc-900/50 border-t border-zinc-800/50 flex items-center justify-between">
                       <span className="flex items-center gap-1 text-[10px] text-zinc-500 font-bold"><Lock size={11} />Membri</span>
-                      <span className="text-xs font-black text-white group-hover:text-orange-300 transition-colors flex items-center gap-1">Scopri <ArrowRight size={12} /></span>
+                      <span className="text-xs font-semibold text-white group-hover:text-orange-300 transition-colors flex items-center gap-1">Scopri <ArrowRight size={12} /></span>
                     </div>
                   </Link>
                 </motion.div>
@@ -1268,14 +1230,14 @@ const Home: React.FC = () => {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/paths"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all group"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors group"
               >
                 Vedi tutti i percorsi{" "}
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
               </Link>
               <Link
                 href="/guide"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 rounded-xl font-bold text-sm hover:border-zinc-600 transition-all group"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 rounded-xl font-bold text-sm hover:border-zinc-600 transition-colors group"
               >
                 Vai alla Guida Founder{" "}
                 <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />

@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin, getAuthUser } from '../../../../lib/supabase-admin';
+import { supabaseAdmin, getAuthUser, freshAuthClient } from '../../../../lib/supabase-admin';
 import { rateLimit, rateLimitKey } from '../../../../lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
 
   try {
     // Verifica password attuale con un sign-in "usa e getta"
-    const { error: signInError } = await supabaseAdmin.auth.signInWithPassword({
+    const { error: signInError } = await freshAuthClient().auth.signInWithPassword({
       email: authUser.email || '',
       password: currentPassword,
     });

@@ -52,7 +52,7 @@ const ResourcesPage: React.FC = () => {
         >
           <Badge small>Resource Hub</Badge>
           <h1 className="max-w-5xl text-balance text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tight text-white mb-6">
-            Centro <span className="text-orange-400">Risorse.</span>
+            Centro Risorse
           </h1>
           <p className="text-lg text-zinc-400 font-medium leading-relaxed max-w-lg">
             Template, guide, checklist e strumenti organizzati per macro-argomento.
@@ -74,8 +74,8 @@ const ResourcesPage: React.FC = () => {
             { value: '5-30', label: 'Minuti per risorsa' },
           ].map((stat, i) => (
             <div key={i} className="p-5 bg-black/40 border border-zinc-800 rounded-xl text-center">
-              <div className="text-xl sm:text-2xl font-black text-white">{stat.value}</div>
-              <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] mt-1">{stat.label}</div>
+              <div className="text-xl sm:text-2xl font-semibold text-white">{stat.value}</div>
+              <div className="text-[10px] font-bold text-zinc-500 mt-1">{stat.label}</div>
             </div>
           ))}
         </motion.div>
@@ -92,10 +92,10 @@ const ResourcesPage: React.FC = () => {
               >
               <Link
                 href="/guide"
-                className="block p-6 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 h-full group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60"
+                className="block p-6 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors h-full group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60"
               >
                 <ArrowRight size={16} className="absolute top-5 right-5 text-orange-300/40 group-hover:text-orange-300 transition-colors" />
-                <h3 className="text-lg font-black text-white pr-8 mb-2 group-hover:text-orange-300 transition-colors">{hub.title}</h3>
+                <h3 className="text-lg font-semibold text-white pr-8 mb-2 group-hover:text-orange-300 transition-colors">{hub.title}</h3>
                 <p className="text-sm text-zinc-400 font-medium leading-relaxed line-clamp-3">{hub.desc}</p>
               </Link>
               </motion.div>
@@ -114,8 +114,8 @@ const ResourcesPage: React.FC = () => {
           className="text-center mb-12"
         >
           <Badge small>AI Skills</Badge>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-black text-white tracking-tight">
-            Agent Skills <span className="text-orange-400">Installabili.</span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
+            Agent Skills Installabili
           </h2>
           <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4 max-w-xl mx-auto">
             Skill AI pronte all'uso per automatizzare il tuo workflow.
@@ -165,19 +165,19 @@ const ResourcesPage: React.FC = () => {
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ scale: 1.02 }}
-              className="p-8 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 flex flex-col"
+              className="p-8 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors flex flex-col"
               >
                   <div className="w-12 h-12 bg-orange-500/10 text-orange-300 rounded-xl flex items-center justify-center mb-6">
                   <Icon size={22} />
                 </div>
-                    <span className="inline-block px-3 py-1 rounded-lg bg-orange-500/10 text-orange-300 text-[10px] font-black uppercase tracking-widest mb-4 self-start">
+                    <span className="inline-block px-3 py-1 rounded-lg bg-orange-500/10 text-orange-300 text-[10px] font-semibold mb-4 self-start">
                   {card.category}
                 </span>
-                <h3 className="text-lg font-black text-white mb-3">{card.title}</h3>
+                <h3 className="text-lg font-semibold text-white mb-3">{card.title}</h3>
                 <p className="text-sm text-zinc-400 font-medium leading-relaxed flex-1">{card.desc}</p>
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {card.tags.map((t, j) => (
-                    <span key={j} className="inline-flex items-center gap-1 px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[9px] font-bold uppercase tracking-wider rounded-md">
+                    <span key={j} className="inline-flex items-center gap-1 px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[9px] font-bold rounded-md">
                       {t}
                     </span>
                   ))}
@@ -189,7 +189,7 @@ const ResourcesPage: React.FC = () => {
                   </span>
                   <Link
                     href={card.href}
-                    className="text-sm font-black text-white hover:text-orange-400 transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60 rounded-lg"
+                    className="text-sm font-semibold text-white hover:text-orange-400 transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60 rounded-lg"
                   >
                     Anteprima →
                   </Link>
@@ -210,8 +210,8 @@ const ResourcesPage: React.FC = () => {
           className="text-center mb-12"
         >
           <Badge small>Tutte le Risorse</Badge>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-black text-white tracking-tight">
-            Toolkit <span className="text-orange-400">completo.</span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-jakarta font-semibold text-white tracking-tight">
+            Toolkit completo
           </h2>
           <p className="text-zinc-400 font-medium text-base sm:text-lg mt-4 max-w-xl mx-auto">
             {ALL_RESOURCES.length} risorse pronte all'uso. Filtra per quello che ti serve.
@@ -231,20 +231,20 @@ const ResourcesPage: React.FC = () => {
               >
               <Link
                 href={res.href}
-                className="p-5 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 flex flex-col group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60"
+                className="p-5 bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors flex flex-col group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/60"
               >
                   <div className="w-11 h-11 bg-orange-500/10 text-orange-300 rounded-xl flex items-center justify-center mb-4">
                   <Icon size={20} />
                 </div>
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {res.tags.slice(0, 3).map((t, j) => (
-                    <span key={j} className="inline-flex items-center gap-1 px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[9px] font-bold uppercase tracking-wider rounded-md">
+                    <span key={j} className="inline-flex items-center gap-1 px-2 py-0.5 bg-zinc-900 text-zinc-400 text-[9px] font-bold rounded-md">
                       <Tag size={9} />
                       {t}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-base font-black text-white mb-1.5 leading-snug group-hover:text-orange-300 transition-colors">{res.title}</h3>
+                <h3 className="text-base font-semibold text-white mb-1.5 leading-snug group-hover:text-orange-300 transition-colors">{res.title}</h3>
                 <p className="text-sm text-zinc-400 font-medium leading-relaxed flex-1">{res.desc}</p>
                 <div className="flex items-center justify-between mt-4 pt-4 border-t border-zinc-800">
                   <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 font-bold">
@@ -252,9 +252,9 @@ const ResourcesPage: React.FC = () => {
                     {res.minutes} min
                   </span>
                   {res.free ? (
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">Gratuita</span>
+                    <span className="text-[10px] font-semibold text-emerald-400">Gratuita</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-zinc-500">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-zinc-500">
                       <Lock size={10} />
                       Anteprima riservata
                     </span>

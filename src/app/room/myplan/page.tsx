@@ -2,7 +2,7 @@
 
 import { useEffect, useState, FormEvent } from 'react';
 import { roomAuthHeaders } from '@/lib/auth-token';
-import { Loader2, Plus, Trash2, Flame, Check } from 'lucide-react';
+import { Loader2, Plus, Trash2, Flame, Check, Sparkles } from 'lucide-react';
 import { roomInput as input } from '../ui';
 
 type Startup = { id: string; name: string };
@@ -132,7 +132,7 @@ export default function MyPlanPage() {
 
   const section = 'bg-black border border-zinc-800 rounded-2xl p-4';
   const h2 = 'font-bold text-white mb-3';
-  const kicker = 'text-[11px] font-mono font-black uppercase tracking-[0.18em] text-zinc-500';
+  const kicker = 'text-[11px] font-mono font-semibold text-zinc-500';
 
   return (
     <div className="max-w-3xl mx-auto space-y-4">
@@ -140,10 +140,10 @@ export default function MyPlanPage() {
       <div className="flex items-center gap-3">
         <button onClick={() => { if (typeof window !== 'undefined' && window.history.length > 1) window.history.back(); else window.location.href = '/room/planner'; }}
           aria-label="Indietro" title="Indietro"
-          className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-all">
+          className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-colors">
           ←
         </button>
-        <h1 className="text-xl font-extrabold tracking-tight text-white flex-1">Il mio piano</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-white flex-1">Il mio piano</h1>
         <select aria-label="Startup attiva" className="px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-xs font-bold text-zinc-300 max-w-[160px]" value={sid} onChange={(e) => setSid(e.target.value)}>
           {startups.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
@@ -154,12 +154,12 @@ export default function MyPlanPage() {
         <p className={`${kicker} mb-3`}>Piano di oggi</p>
         {blocks.length === 0 ? (
           <>
-            <h2 className="text-lg font-extrabold text-white">Nessun piano per oggi</h2>
+            <h2 className="text-lg font-semibold text-white">Nessun piano per oggi</h2>
             <p className="text-sm text-zinc-500 mt-1.5 mb-4">
               Lascia che il coach trasformi i tuoi task in uno schedule reale, oppure costruiscilo a mano qui.
             </p>
-            <a href="/room/coach?plan=1" className="w-full flex items-center justify-center gap-2 py-3.5 bg-zinc-900 border border-zinc-700 hover:border-room text-white font-bold rounded-xl transition-all">
-              ✨ Pianifica la mia giornata con il Coach
+            <a href="/room/coach?plan=1" className="w-full flex items-center justify-center gap-2 py-3.5 bg-zinc-900 border border-zinc-700 hover:border-room/60 text-white font-medium rounded-xl transition-colors">
+              <Sparkles size={16} strokeWidth={1.75} className="text-room" aria-hidden /> Pianifica la mia giornata con il Coach
             </a>
           </>
         ) : (
@@ -175,8 +175,8 @@ export default function MyPlanPage() {
               </li>
             ))}
             <li>
-              <a href="/room/coach?plan=1" className="w-full flex items-center justify-center gap-2 py-3 bg-zinc-900 border border-zinc-700 hover:border-room text-white text-sm font-bold rounded-xl transition-all">
-                ✨ Pianifica di nuovo con il Coach
+              <a href="/room/coach?plan=1" className="w-full flex items-center justify-center gap-2 py-3 bg-zinc-900 border border-zinc-700 hover:border-room/60 text-white text-sm font-medium rounded-xl transition-colors">
+                <Sparkles size={16} strokeWidth={1.75} className="text-room" aria-hidden /> Pianifica di nuovo con il Coach
               </a>
             </li>
           </ul>
@@ -206,7 +206,7 @@ export default function MyPlanPage() {
         <div className="flex items-center gap-3 mb-3">
           <p className={`${kicker} flex-1`}>Le mie milestone</p>
           <button onClick={() => setAddGoalOpen(!addGoalOpen)}
-            className="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-xl text-xs font-bold text-zinc-200 hover:border-room transition-all flex items-center gap-1.5">
+            className="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-xl text-xs font-bold text-zinc-200 hover:border-room transition-colors flex items-center gap-1.5">
             📅 Milestone
           </button>
         </div>
@@ -218,7 +218,7 @@ export default function MyPlanPage() {
         )}
         {goals.length === 0 ? (
           <div className="py-10 text-center">
-            <p className="text-lg font-extrabold text-white">Niente di programmate ancora</p>
+            <p className="text-lg font-semibold text-white">Niente di programmate ancora</p>
             <p className="text-sm text-zinc-500 mt-2 max-w-md mx-auto">
               Aggiungi una data di lancio, un rilascio feature o una scadenza privata silenziosa — quelle pubbliche finiscono sul calendario della room.
             </p>
@@ -274,7 +274,7 @@ export default function MyPlanPage() {
             <Flame size={22} />
           </div>
           <div className="flex-1">
-            <p className="font-extrabold text-white">{streak.current} giorni di fila {streak.todayDone ? '· oggi fatto ✓' : '· oggi da fare'}</p>
+            <p className="font-semibold text-white">{streak.current} giorni di fila {streak.todayDone ? '· oggi fatto ✓' : '· oggi da fare'}</p>
             <p className="text-xs text-zinc-500">Record: {streak.longest}</p>
           </div>
           {!streak.todayDone && (

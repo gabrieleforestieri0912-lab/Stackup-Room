@@ -2,7 +2,7 @@
 
 import { useEffect, useState, FormEvent, useRef } from 'react';
 import { roomAuthHeaders } from '@/lib/auth-token';
-import { Loader2, Send, Trash2 } from 'lucide-react';
+import { Loader2, Send, Trash2, Lightbulb, Megaphone, Tag, Rocket, Handshake, Compass, MessageSquare, type LucideIcon } from 'lucide-react';
 import { roomInput as input } from '../ui';
 
 type Mode = 'standup' | 'planner' | 'advisor' | 'ask';
@@ -16,21 +16,21 @@ const MODES: Array<{ id: Mode; label: string; hint: string }> = [
   { id: 'ask', label: 'Chiedi alla room', hint: 'Bozza domanda forum pronta da pubblicare.' },
 ];
 
-const ADVISORS: Array<{ id: string; emoji: string; title: string; desc: string; prompt: string }> = [
-  { id: 'validation', emoji: '💡', title: 'Validazione idea', desc: 'Uccidi subito le idee deboli, raddoppia sul segnale', prompt: 'Valuta la mia idea: ti dico cos\'ho in testa e cosa ho già provato.' },
-  { id: 'marketing', emoji: '📣', title: 'Marketing', desc: 'Distribuzione, contenuti e canali che si moltiplicano', prompt: 'Aiutami sul go-to-market: canali, contenuti e distribuzione.' },
-  { id: 'pricing', emoji: '🏷', title: 'Prezzi', desc: 'Alza i prezzi, struttura i piani, elimina lo sconto automatico', prompt: 'Voglio rivedere pricing e piani: come strutturarli?' },
-  { id: 'launch', emoji: '🚀', title: 'Lancio', desc: 'Playbook per Product Hunt, App Store e settimana di lancio', prompt: 'Prepara il playbook di lancio per la mia startup.' },
-  { id: 'exit', emoji: '🐙', title: 'Uscita e acquisizione', desc: 'Valutazioni, acquirenti e vendita del prodotto', prompt: 'Parliamo di valutazione, acquirenti e vendita del prodotto.' },
+const ADVISORS: Array<{ id: string; icon: LucideIcon; title: string; desc: string; prompt: string }> = [
+  { id: 'validation', icon: Lightbulb, title: 'Validazione idea', desc: 'Uccidi subito le idee deboli, raddoppia sul segnale', prompt: 'Valuta la mia idea: ti dico cos\'ho in testa e cosa ho già provato.' },
+  { id: 'marketing', icon: Megaphone, title: 'Marketing', desc: 'Distribuzione, contenuti e canali che si moltiplicano', prompt: 'Aiutami sul go-to-market: canali, contenuti e distribuzione.' },
+  { id: 'pricing', icon: Tag, title: 'Prezzi', desc: 'Alza i prezzi, struttura i piani, elimina lo sconto automatico', prompt: 'Voglio rivedere pricing e piani: come strutturarli?' },
+  { id: 'launch', icon: Rocket, title: 'Lancio', desc: 'Playbook per Product Hunt, App Store e settimana di lancio', prompt: 'Prepara il playbook di lancio per la mia startup.' },
+  { id: 'exit', icon: Handshake, title: 'Uscita e acquisizione', desc: 'Valutazioni, acquirenti e vendita del prodotto', prompt: 'Parliamo di valutazione, acquirenti e vendita del prodotto.' },
 ];
 
 
-function Row({ emoji, title, desc, locked, onClick }: { emoji: string; title: string; desc: string; locked: boolean; onClick: () => void }) {
+function Row({ icon: Icon, title, desc, locked, onClick }: { icon: LucideIcon; title: string; desc: string; locked: boolean; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="w-full flex items-center gap-3.5 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 py-3.5 text-left hover:border-zinc-600 transition-all">
-      <span className="text-xl shrink-0" aria-hidden>{emoji}</span>
+    <button onClick={onClick} className="w-full flex items-center gap-3.5 bg-zinc-950 border border-zinc-800 rounded-2xl px-4 py-3.5 text-left hover:border-zinc-600 transition-colors">
+      <span className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-zinc-400 shrink-0" aria-hidden><Icon size={16} strokeWidth={1.75} /></span>
       <span className="flex-1 min-w-0">
-        <span className="block font-extrabold text-[15px] text-white">{title}</span>
+        <span className="block font-semibold text-[15px] text-white">{title}</span>
         <span className="block text-[13px] text-zinc-500 truncate">{desc}</span>
       </span>
       {locked && <span className="text-zinc-600 shrink-0" aria-label="Riservato ai membri">🔒</span>}
@@ -171,8 +171,8 @@ export default function CoachPage() {
   // Senza consenso: schermata esplicita + fallback offline (nessun AI coinvolto).
   const consentScreen = (
       <div>
-        <p className="text-room-bright text-xs font-semibold uppercase tracking-[0.12em] mb-2">Coach AI</p>
-        <h1 className="text-xl font-extrabold tracking-tight mb-4">Prima il consenso.</h1>
+        <p className="text-room-bright text-xs font-semibold mb-2">Coach AI</p>
+        <h1 className="text-xl font-semibold tracking-tight mb-4">Prima il consenso.</h1>
         <div className="border border-room/40 bg-room/5 rounded-2xl p-5 text-sm space-y-3">
           <p className="font-bold text-white">Cosa viene inviato e a chi:</p>
           <ul className="list-disc pl-5 text-zinc-300 space-y-1">
@@ -204,8 +204,8 @@ export default function CoachPage() {
     <div>
       <div className="flex items-center gap-2 mb-1">
         <button onClick={() => setView('home')} aria-label="Torna alla home del coach"
-          className="px-2.5 py-1.5 bg-zinc-900 border border-zinc-700 rounded-lg text-xs font-bold text-zinc-300 hover:border-room transition-all">←</button>
-        <h1 className="text-xl font-extrabold tracking-tight flex-1">Coach.</h1>
+          className="px-2.5 py-1.5 bg-zinc-900 border border-zinc-700 rounded-lg text-xs font-bold text-zinc-300 hover:border-room transition-colors">←</button>
+        <h1 className="text-xl font-semibold tracking-tight flex-1">Coach.</h1>
         <span className="text-[11px] text-zinc-500 font-mono">{ctx.usage.used}/{ctx.usage.limit} oggi</span>
       </div>
       <p className="text-xs text-zinc-500 mb-4">Legge già startup, task, standup e background: vai dritto al punto.</p>
@@ -277,14 +277,14 @@ export default function CoachPage() {
   return (
     <div>
       <div className="flex items-center gap-3 mb-5">
-        <h1 className="text-2xl font-extrabold tracking-tight text-white flex-1">Coach</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-white flex-1">Coach</h1>
         <span className="text-[11px] text-zinc-500 font-mono">{ctx.usage.used}/{ctx.usage.limit} oggi</span>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-5 items-start">
         {/* Day planner */}
         <section className="border border-violet-500/40 bg-violet-500/5 rounded-2xl p-5">
-          <p className="text-[11px] font-mono font-black uppercase tracking-[0.16em] text-violet-400 flex items-center gap-2 mb-3">
+          <p className="text-[11px] font-mono font-semibold text-violet-400 flex items-center gap-2 mb-3">
             <span aria-hidden>🗓</span> Pianificatore
           </p>
           <p className="text-sm text-zinc-300 leading-relaxed mb-4">
@@ -307,18 +307,18 @@ export default function CoachPage() {
 
         {/* Advisors */}
         <div>
-          <p className="text-[11px] font-mono font-black uppercase tracking-[0.18em] text-zinc-500 mb-3">Consulenti · Solo membri</p>
+          <p className="text-[11px] font-mono font-semibold text-zinc-500 mb-3">Consulenti · Solo membri</p>
           <div className="space-y-2.5">
             {ADVISORS.map((a) => (
-              <Row key={a.id} emoji={a.emoji} title={a.title} desc={a.desc} locked={!member}
+              <Row key={a.id} icon={a.icon} title={a.title} desc={a.desc} locked={!member}
                 onClick={() => (member ? openCoach('advisor', a.prompt) : window.location.assign('/room/settings'))} />
             ))}
           </div>
 
-          <p className="text-[11px] font-mono font-black uppercase tracking-[0.18em] text-zinc-500 mt-5 mb-3">Strumenti · Gratis</p>
+          <p className="text-[11px] font-mono font-semibold text-zinc-500 mt-5 mb-3">Strumenti · Gratis</p>
           <div className="space-y-2.5">
-            <Row emoji="🧭" title="Standup" desc="Collo di bottiglia + 3 priorità da oggi" locked={false} onClick={() => openCoach('standup')} />
-            <Row emoji="💬" title="Ask the room" desc="Bozza domanda forum pronta da pubblicare" locked={false} onClick={() => openCoach('ask')} />
+            <Row icon={Compass} title="Standup" desc="Collo di bottiglia + 3 priorità da oggi" locked={false} onClick={() => openCoach('standup')} />
+            <Row icon={MessageSquare} title="Chiedi alla room" desc="Bozza domanda forum pronta da pubblicare" locked={false} onClick={() => openCoach('ask')} />
           </div>
         </div>
       </div>

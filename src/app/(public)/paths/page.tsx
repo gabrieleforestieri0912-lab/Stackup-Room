@@ -55,10 +55,6 @@ const PathsPage = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pathsItemList).replace(/</g, '\\u003c') }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pathsBreadcrumb).replace(/</g, '\\u003c') }} />
       <section className="pt-28 pb-20 lg:pb-28 relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-orange-500/5 blur-[120px]" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-orange-500/8 blur-[100px]" />
-        </div>
 
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
@@ -70,7 +66,7 @@ const PathsPage = () => {
             <Badge small>Percorsi di Carriera</Badge>
             <h1 className="max-w-5xl text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl mt-4 mb-4 mx-auto">
               Scegli il tuo{" "}
-              <span className="text-orange-400">percorso.</span>
+              percorso
             </h1>
             <p className="text-zinc-400 font-medium text-base sm:text-lg max-w-xl mx-auto">
               Ogni percorso include lezioni gratuite per iniziare subito. Sblocca tutto diventando membro di Stackup Room.
@@ -91,7 +87,7 @@ const PathsPage = () => {
                 >
                   <Link
                     href={path.href}
-                    className="flex flex-col h-full bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-all duration-500 overflow-hidden group no-underline"
+                    className="flex flex-col h-full bg-[#111] border border-zinc-800 rounded-2xl hover:border-orange-300/30 transition-colors overflow-hidden group no-underline"
                   >
                     {/* Tech image header */}
                     <div className={`relative h-20 ${c.subtle} flex items-center justify-center overflow-hidden`}>
@@ -109,14 +105,14 @@ const PathsPage = () => {
                         <Icon size={18} />
                       </div>
                       <div className="absolute bottom-2 right-3">
-                        <span className="px-2 py-1 bg-[#111] text-zinc-400 text-[9px] font-black rounded-lg backdrop-blur-sm">
+                        <span className="px-2 py-1 bg-[#111] text-zinc-400 text-[9px] font-semibold rounded-lg backdrop-blur-sm">
                           {path.duration}
                         </span>
                       </div>
                     </div>
 
                     <div className="p-5 flex flex-col flex-1 gap-3">
-                      <h3 className="text-sm font-black text-white leading-snug group-hover:text-orange-300 transition-colors">
+                      <h3 className="text-sm font-semibold text-white leading-snug group-hover:text-orange-300 transition-colors">
                         {path.title}
                       </h3>
                       <p className="text-xs text-zinc-500 font-medium leading-relaxed line-clamp-2">
@@ -153,7 +149,7 @@ const PathsPage = () => {
                         <Lock size={11} />
                         Membri
                       </span>
-                      <span className="text-xs font-black text-white group-hover:text-orange-300 transition-colors flex items-center gap-1">
+                      <span className="text-xs font-semibold text-white group-hover:text-orange-300 transition-colors flex items-center gap-1">
                         Scopri <ArrowRight size={12} />
                       </span>
                     </div>
@@ -178,8 +174,8 @@ const PathsPage = () => {
               { value: '1:1', label: 'Mentoring' },
             ].map((stat, i) => (
               <div key={i} className="p-6 bg-black/40 border border-zinc-800 rounded-xl text-center">
-                <div className="text-2xl sm:text-3xl font-black text-white">{stat.value}</div>
-                <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] mt-1">{stat.label}</div>
+                <div className="text-2xl sm:text-3xl font-semibold text-white">{stat.value}</div>
+                <div className="text-[10px] font-bold text-zinc-500 mt-1">{stat.label}</div>
               </div>
             ))}
           </motion.div>
@@ -192,8 +188,8 @@ const PathsPage = () => {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="mt-16"
           >
-            <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight text-center mb-8">
-              Perché scegliere un percorso <span className="text-orange-400">Stackup</span>
+            <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight text-center mb-8">
+              Perché scegliere un percorso Stackup
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
               {[
@@ -207,7 +203,7 @@ const PathsPage = () => {
                     <div className="w-10 h-10 bg-orange-500/10 text-orange-400 rounded-xl flex items-center justify-center mx-auto mb-4">
                       <Icon size={20} />
                     </div>
-                    <h3 className="text-sm font-black text-white mb-2">{feat.title}</h3>
+                    <h3 className="text-sm font-semibold text-white mb-2">{feat.title}</h3>
                     <p className="text-xs text-zinc-400 font-medium leading-relaxed">{feat.desc}</p>
                   </div>
                 );
@@ -223,7 +219,7 @@ const PathsPage = () => {
           >
             <Link
               href="/register"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors"
             >
               Diventa membro e sblocca tutti i percorsi <ArrowRight size={16} />
             </Link>

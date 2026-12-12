@@ -28,7 +28,7 @@ const Footer = () => {
           <nav aria-label="Link del footer" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-12">
           <div className="md:col-span-2">
             <Link href="/" className="inline-block mb-4">
-              <span className="text-xl font-black text-white tracking-tight">
+              <span className="text-xl font-semibold text-white tracking-tight">
                 Stack<span className="text-orange-500">Up</span>
               </span>
             </Link>
@@ -38,7 +38,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-zinc-400 text-[10px] font-black uppercase tracking-[0.25em] mb-5">Sezioni</h4>
+            <h4 className="text-zinc-400 text-[10px] font-semibold mb-5">Sezioni</h4>
             <ul className="space-y-3">
               {landingSections.map((link) => (
                 <li key={link.name}>
@@ -54,7 +54,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-zinc-400 text-[10px] font-black uppercase tracking-[0.25em] mb-5">Guide per Fondatori</h4>
+            <h4 className="text-zinc-400 text-[10px] font-semibold mb-5">Guide per Fondatori</h4>
             <ul className="space-y-3">
               {guideLinks.map((link) => (
                 <li key={link.path}>
@@ -70,7 +70,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-zinc-400 text-[10px] font-black uppercase tracking-[0.25em] mb-5">Risorse</h4>
+            <h4 className="text-zinc-400 text-[10px] font-semibold mb-5">Risorse</h4>
             <ul className="space-y-3">
               {resourceLinks.map((link) => (
                 <li key={link.name}>

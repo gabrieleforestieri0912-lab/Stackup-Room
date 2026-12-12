@@ -49,16 +49,7 @@ class _YouScreenState extends State<YouScreen> {
         children: [
           Row(
             children: [
-              const Expanded(
-                child: Text(
-                  'Tu',
-                  style: TextStyle(
-                    color: RoomTheme.text,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ),
+              const Expanded(child: PageTitle('Tu')),
               IconButton(
                 icon: const Icon(Icons.settings_outlined,
                     color: RoomTheme.textDim),
@@ -86,14 +77,14 @@ class _YouScreenState extends State<YouScreen> {
                         style: const TextStyle(
                           color: RoomTheme.text,
                           fontSize: 16,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       if (p['handle'] != null)
                         Text(
                           '@${p['handle']}',
                           style: const TextStyle(
-                              color: RoomTheme.room, fontSize: 12),
+                              color: RoomTheme.textFaint, fontSize: 12),
                         ),
                       if (p['locality'] != null)
                         Text(
@@ -116,7 +107,7 @@ class _YouScreenState extends State<YouScreen> {
               children: [
                 _StatRow(
                   icon: Icons.local_fire_department,
-                  label: 'Streak di shipping',
+                  label: 'Streak attuale',
                   value: '${state.streak.current} giorni',
                 ),
                 _StatRow(
@@ -126,7 +117,7 @@ class _YouScreenState extends State<YouScreen> {
                 ),
                 _StatRow(
                   icon: Icons.code,
-                  label: 'Contributi GitHub (365 gg)',
+                  label: 'Contributi · ultimo anno',
                   value: _ghTotal > 0 ? '$_ghTotal' : '—',
                 ),
               ],
@@ -176,11 +167,11 @@ class _YouScreenState extends State<YouScreen> {
                                 ),
                               ),
                               Text(
-                                s.stage.toUpperCase(),
+                                s.stage,
                                 style: const TextStyle(
-                                  color: RoomTheme.room,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
+                                  color: RoomTheme.textFaint,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -221,7 +212,7 @@ class _StatRow extends StatelessWidget {
             value,
             style: const TextStyle(
               color: RoomTheme.text,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               fontSize: 14,
             ),
           ),
@@ -250,9 +241,9 @@ class _Avatar extends StatelessWidget {
       radius: 26,
       backgroundColor: RoomTheme.room.withValues(alpha: 0.2),
       child: Text(
-        name.isNotEmpty ? name[0].toUpperCase() : '?',
+        initialsOf(name),
         style: const TextStyle(
-            color: RoomTheme.room, fontWeight: FontWeight.w900),
+            color: RoomTheme.room, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -291,7 +282,7 @@ class _StartupLogo extends StatelessWidget {
         child: Text(
           name.isNotEmpty ? name[0].toUpperCase() : '?',
           style: const TextStyle(
-              color: RoomTheme.room, fontWeight: FontWeight.w900),
+              color: RoomTheme.room, fontWeight: FontWeight.w600),
         ),
       );
 }

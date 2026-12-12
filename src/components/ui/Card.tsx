@@ -52,12 +52,12 @@ const Card = ({ children, className = '', type = '', background = null, index = 
   >
    <div className="relative z-10 flex justify-between items-start mb-6">
      {label && (
-      <span className="inline-block px-4 py-1.5 bg-black text-white font-mono text-[11px] rounded-lg font-black tracking-widest uppercase group-hover:bg-orange-600 transition-colors duration-500">
+      <span className="inline-block px-4 py-1.5 bg-black text-white font-mono text-[11px] rounded-lg font-semibold group-hover:bg-orange-600 transition-colors duration-500">
        {label}
       </span>
      )}
      {Icon && (
-       <div className="w-14 h-14 bg-black border border-zinc-800 rounded-xl flex items-center justify-center text-zinc-400 group-hover:text-orange-600 group-hover:border-orange-200 group-hover:bg-zinc-900 transition-all duration-500">
+       <div className="w-14 h-14 bg-black border border-zinc-800 rounded-xl flex items-center justify-center text-zinc-400 group-hover:text-orange-600 group-hover:border-orange-200 group-hover:bg-zinc-900 transition-colors">
        <Icon size={26} strokeWidth={2.2} />
       </div>
      )}

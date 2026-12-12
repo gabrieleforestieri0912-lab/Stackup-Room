@@ -164,8 +164,8 @@ export default function ProfileTab() {
     return <div className="flex items-center justify-center py-20" role="status" aria-label="Caricamento"><Loader2 className="animate-spin text-room" /></div>;
   }
 
-  const input = 'w-full px-4 py-3 bg-black border border-zinc-800 focus:border-room outline-none transition-all text-zinc-100 text-sm rounded-xl';
-  const label = 'block text-[10px] font-mono font-black uppercase tracking-widest text-zinc-400 mb-1.5';
+  const input = 'w-full px-4 py-3 bg-black border border-zinc-800 focus:border-room outline-none transition-colors text-zinc-100 text-sm rounded-xl';
+  const label = 'block text-[10px] font-mono font-semibold text-zinc-400 mb-1.5';
   const socials = (profile.socials as Record<string, string>) || {};
   const providerAvatar = String(user?.avatar || '');
   const currentAvatar = String(profile.avatar_url || providerAvatar);
@@ -173,7 +173,7 @@ export default function ProfileTab() {
 
   return (
     <div>
-      <h2 className="text-[15px] font-extrabold tracking-tight mb-1">Profilo e impostazioni.</h2>
+      <h2 className="text-[15px] font-semibold tracking-tight mb-1">Profilo e impostazioni.</h2>
       <p className="text-sm text-zinc-400 mb-6">Profilo, privacy, consenso AI, export ed eliminazione.</p>
       {err && <div className="mb-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold rounded-xl" role="alert">{err}</div>}
       {msg && <div className="mb-4 p-3 bg-room/10 border border-room/20 text-room-bright text-xs font-bold rounded-xl" role="status">{msg}</div>}
@@ -229,11 +229,11 @@ export default function ProfileTab() {
               // eslint-disable-next-line @next/next/no-img-element -- avatar da URL arbitrario
               <img src={currentAvatar} alt="Anteprima avatar" className="w-14 h-14 rounded-full object-cover border border-room/40 shrink-0" />
             ) : (
-              <span className="w-14 h-14 rounded-full bg-room/20 border border-room/40 flex items-center justify-center text-room font-black shrink-0" aria-hidden>
+              <span className="w-14 h-14 rounded-full bg-room/20 border border-room/40 flex items-center justify-center text-room font-semibold shrink-0" aria-hidden>
                 {String(profile.name || 'Tu').slice(0, 2).toUpperCase()}
               </span>
             )}
-            <label htmlFor="s-av-file" className={`px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-xl text-xs font-bold text-zinc-200 hover:border-room transition-all cursor-pointer ${uploadingAvatar ? 'opacity-60 pointer-events-none' : ''}`}>
+            <label htmlFor="s-av-file" className={`px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-xl text-xs font-bold text-zinc-200 hover:border-room transition-colors cursor-pointer ${uploadingAvatar ? 'opacity-60 pointer-events-none' : ''}`}>
               {uploadingAvatar ? 'Caricamento…' : 'Scegli immagine'}
             </label>
             {fromProvider && (
@@ -273,7 +273,7 @@ export default function ProfileTab() {
             <span><strong className="text-white">Funzioni AI (xKiro · Claude)</strong><br /><span className="text-zinc-400 text-xs">Consenso esplicito e revocabile. Invia startup, task, standup e background al provider AI. La community non è mai inviata. Senza consenso: coach offline e vocali senza trascrizione.</span></span>
           </label>
         </div>
-        <button type="submit" disabled={saving} className="w-full py-3.5 bg-room text-[#0B0D12] font-bold hover:bg-room-bright transition-all shadow-lg shadow-room/20 disabled:opacity-60 rounded-xl flex items-center justify-center gap-2">
+        <button type="submit" disabled={saving} className="w-full py-3.5 bg-room text-[#0B0D12] font-bold hover:bg-room-bright transition-colors disabled:opacity-60 rounded-xl flex items-center justify-center gap-2">
           {saving && <Loader2 size={18} className="animate-spin" />}
           {saving ? 'Salvataggio...' : 'Salva profilo'}
         </button>
@@ -286,7 +286,7 @@ export default function ProfileTab() {
           <ul className="space-y-2">
             {certs.map((c) => (
               <li key={c.id}>
-                <Link href={`/certificates/${c.id}`} className="flex items-center gap-3 bg-black border border-zinc-800 rounded-2xl p-4 hover:border-room/40 transition-all">
+                <Link href={`/certificates/${c.id}`} className="flex items-center gap-3 bg-black border border-zinc-800 rounded-2xl p-4 hover:border-room/40 transition-colors">
                   <Trophy size={18} className="text-gold shrink-0" />
                   <span className="flex-1 min-w-0">
                     <span className="block font-bold text-sm text-white truncate">{c.courseTitle || 'Corso'}</span>
@@ -301,14 +301,14 @@ export default function ProfileTab() {
       </section>
 
       <div className="mt-8 space-y-4">
-        <button onClick={exportData} className="w-full py-3 bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm font-bold rounded-xl hover:border-room transition-all">
+        <button onClick={exportData} className="w-full py-3 bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm font-bold rounded-xl hover:border-room transition-colors">
           Esporta i miei dati (JSON)
         </button>
         <div className="border border-red-500/30 rounded-xl p-4">
           <h2 className="text-sm font-bold text-red-400 mb-2">Zona pericolosa</h2>
           <p className="text-xs text-zinc-400 mb-3">Cancellazione immediata e completa di account e dati. Scrivi DELETE e conferma.</p>
           <input aria-label="Conferma cancellazione" className={input} placeholder="DELETE" value={confirmDelete} onChange={(e) => setConfirmDelete(e.target.value)} />
-          <button onClick={deleteAccount} className="mt-3 w-full py-3 bg-red-600/20 border border-red-500/40 text-red-300 text-sm font-bold rounded-xl hover:bg-red-600/30 transition-all">
+          <button onClick={deleteAccount} className="mt-3 w-full py-3 bg-red-600/20 border border-red-500/40 text-red-300 text-sm font-bold rounded-xl hover:bg-red-600/30 transition-colors">
             Elimina account
           </button>
         </div>

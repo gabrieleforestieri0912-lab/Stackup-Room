@@ -1,9 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin } from '@/lib/supabase-admin';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
 import { EMAIL_RE } from '@/lib/room/validation';
-import { generateOtp, hashOtp, sendOtpEmail } from '@/lib/room/otp';
+import { issueEmailCode } from '@/lib/room/emailProof';
 
 export const runtime = 'nodejs';
 
@@ -21,19 +20,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    // Invalida codici precedenti ancora validi
-    await supabaseAdmin.from('otp_codes').update({ consumed_at: new Date().toISOString() }).eq('email', email).is('consumed_at', null);
-
-    const code = generateOtp();
-    const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
-    const { error } = await supabaseAdmin.from('otp_codes').insert({
-      email,
-      code_hash: hashOtp(code, email),
-      expires_at: expiresAt,
-    });
-    if (error) throw error;
-
-    await sendOtpEmail(email, code);
+    await issueEmailCode(email, 'login');
     return NextResponse.json({ message: 'Codice inviato. Controlla la tua email.' });
   } catch (e) {
     console.error('[otp/request] error:', e);

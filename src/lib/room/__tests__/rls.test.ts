@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { hashOtp } from '../otp';
 
 // Permessi/RLS: le policy vivono nelle migrazioni SQL (il service role bypassa,
 // il client è vincolato). Questo test di contratto garantisce che ogni tabella
 // Room abbia RLS + policy e che le risorse private non abbiano mai SELECT pubblica.
-const MIGRATIONS = ['003_room_auth_onboarding_profile.sql', '004_room_startups_planner_streak.sql', '005_room_verification_leaderboard.sql', '006_room_community.sql', '007_room_coach.sql', '008_room_feedback.sql', '009_room_custom_trackers.sql', '010_room_stripe_keys.sql', '015_room_security_hardening.sql'];
+const MIGRATIONS = ['003_room_auth_onboarding_profile.sql', '004_room_startups_planner_streak.sql', '005_room_verification_leaderboard.sql', '006_room_community.sql', '007_room_coach.sql', '008_room_feedback.sql', '009_room_custom_trackers.sql', '010_room_stripe_keys.sql', '015_room_security_hardening.sql', '016_room_client_read_only.sql'];
 
 const PRIVATE_TABLES = [
   'tasks', 'standups', 'time_blocks', 'goals', 'ship_days',
@@ -76,5 +76,37 @@ describe('RLS: i dati "verified" non sono scrivibili dal client', () => {
 
   it('gate membership attivo di default', () => {
     expect(hardening).toMatch(/requiresMembership', TRUE\)/);
+  });
+});
+
+describe('RLS: stato finale, il client non scrive mai direttamente', () => {
+  // Ricostruisce le policy attive applicando in ordine CREATE/DROP POLICY di
+  // tutte le migrazioni: il risultato è quello che gira in produzione.
+  const dir = join(__dirname, '..', '..', '..', '..', 'supabase', 'migrations');
+  const files = readdirSync(dir).filter((f) => f.endsWith('.sql')).sort();
+  const active = new Map<string, { table: string; cmd: string; using: string }>();
+  for (const f of files) {
+    const text = readFileSync(join(dir, f), 'utf8');
+    const re = /(DROP POLICY IF EXISTS\s+("?[\w]+"?)\s+ON\s+(\w+)\s*;)|(CREATE POLICY\s+("?[\w]+"?)\s+ON\s+(\w+)\s+FOR\s+(\w+)\s+USING\s*\(([^;]*?)\)\s*(?:WITH CHECK|;))/gi;
+    for (const m of text.matchAll(re)) {
+      if (m[1]) active.delete(`${m[3]}.${m[2].replace(/"/g, '')}`);
+      else active.set(`${m[6]}.${m[5].replace(/"/g, '')}`, { table: m[6], cmd: m[7].toUpperCase(), using: m[8].trim() });
+    }
+  }
+
+  it('profili e tabelle Room hanno solo policy SELECT (o USING FALSE)', () => {
+    const bad = [...active.values()]
+      .filter((p) => [...PRIVATE_TABLES, 'profiles', 'startups'].includes(p.table))
+      .filter((p) => p.cmd !== 'SELECT' && p.using.toUpperCase() !== 'FALSE')
+      .map((p) => `${p.table} FOR ${p.cmd}`);
+    expect(bad).toEqual([]);
+  });
+
+  it('i privilegi di scrittura del client sono revocati', () => {
+    const last = readFileSync(join(dir, '016_room_client_read_only.sql'), 'utf8');
+    expect(last).toMatch(/REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON profiles FROM anon, authenticated;/);
+    for (const t of ['tasks', 'ship_days', 'chat_messages', 'ai_usage', 'tracker_entries', 'startups']) {
+      expect(last, `revoke mancante su ${t}`).toMatch(new RegExp(`REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON[\\s\\S]*\\b${t}\\b[\\s\\S]*FROM anon, authenticated;`));
+    }
   });
 });

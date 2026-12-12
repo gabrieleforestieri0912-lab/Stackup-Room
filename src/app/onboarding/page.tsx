@@ -23,7 +23,7 @@ function deriveName(domain: string): string {
 }
 
 const LOC_INPUT = 'relative w-full';
-const LOC_FIELD = 'w-full px-3.5 py-2.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 outline-none transition-all text-zinc-100 text-sm rounded-xl';
+const LOC_FIELD = 'w-full px-3.5 py-2.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 outline-none transition-colors text-zinc-100 text-sm rounded-xl';
 
 type LocSug = { full: string; main: string; rest: string };
 
@@ -168,7 +168,7 @@ function LogoPreview({ url, name }: { url: string | null; name: string }) {
   const [err, setErr] = useState(false);
   if (!url || err) {
     return (
-      <div className="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center font-black shrink-0" aria-hidden>
+      <div className="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center font-semibold shrink-0" aria-hidden>
         {(name.charAt(0) || '?').toUpperCase()}
       </div>
     );
@@ -437,8 +437,8 @@ export default function OnboardingPage() {
     next();
   };
 
-  const input = 'w-full px-3.5 py-2.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 outline-none transition-all text-zinc-100 text-sm rounded-xl';
-  const label = 'block text-[10px] font-mono font-black uppercase tracking-widest text-zinc-400 mb-1';
+  const input = 'w-full px-3.5 py-2.5 bg-black border border-zinc-800 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 outline-none transition-colors text-zinc-100 text-sm rounded-xl';
+  const label = 'block text-[10px] font-mono font-semibold text-zinc-400 mb-1';
   const selectWrap = 'grid gap-2';
   const cardBase = 'block cursor-pointer rounded-xl border p-3 transition-colors';
 
@@ -447,7 +447,7 @@ export default function OnboardingPage() {
       <div className="w-full max-w-lg mx-auto">
         <div className="text-center mb-4">
           <Image src="/stackup.png" alt="Stackup Room" width={44} height={44} priority className="w-11 h-11 object-contain mx-auto mb-2" />
-          <h1 className="text-xl font-extrabold tracking-tight">Configura la Room.</h1>
+          <h1 className="text-xl font-semibold tracking-tight">Configura la Room.</h1>
         </div>
 
         {/* Pallini di avanzamento: uno per pagina, quello più chiaro = step corrente */}
@@ -456,7 +456,7 @@ export default function OnboardingPage() {
             <span
               key={s.id}
               aria-current={i === stepIdx ? 'step' : undefined}
-              className={`block h-2.5 w-2.5 rounded-full transition-all ${
+              className={`block h-2.5 w-2.5 rounded-full transition-colors ${
                 i === stepIdx ? 'bg-orange-300 scale-125 shadow-[0_0_10px_rgba(253,186,116,0.55)]'
                   : i < stepIdx ? 'bg-orange-600/70'
                     : 'bg-zinc-800'
@@ -464,7 +464,7 @@ export default function OnboardingPage() {
             />
           ))}
         </nav>
-        <p className="text-center text-[10px] font-mono font-black uppercase tracking-widest text-zinc-500 mb-5">
+        <p className="text-center text-[10px] font-mono font-semibold text-zinc-500 mb-5">
           Step {stepIdx + 1} di {visibleSteps.length} · {current.label}
         </p>
 
@@ -480,7 +480,7 @@ export default function OnboardingPage() {
                     <img src={avatarUrl} alt="Anteprima immagine profilo" className="w-16 h-16 rounded-full object-cover border border-orange-500/40" />
                   ) : (
                     <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-black"
+                      className="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-semibold"
                       style={{ background: avatarGradient(name || handle || 'stackup') }}
                     >
                       {initials(name)}
@@ -567,7 +567,7 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={logout}
-                  className="font-black uppercase tracking-widest text-zinc-400 hover:text-orange-400 transition-colors"
+                  className="font-semibold text-zinc-400 hover:text-orange-400 transition-colors"
                 >
                   Cambia account
                 </button>
@@ -692,7 +692,7 @@ export default function OnboardingPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={ghProfile.avatar_url} alt="" className="w-12 h-12 rounded-full object-cover border border-emerald-500/40 shrink-0" />
                     ) : (
-                      <div className="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-black shrink-0">
+                      <div className="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-semibold shrink-0">
                         {ghProfile.login.charAt(0).toUpperCase()}
                       </div>
                     )}
@@ -745,7 +745,7 @@ export default function OnboardingPage() {
                 <div className="flex flex-wrap gap-1.5">
                   {SKILL_PRESETS.map((s) => (
                     <button key={s} type="button" onClick={() => toggleSkill(s)} aria-pressed={skills.includes(s)}
-                      className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all ${skills.includes(s) ? 'bg-orange-600 border-orange-600 text-white' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}`}>
+                      className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-colors ${skills.includes(s) ? 'bg-orange-600 border-orange-600 text-white' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}`}>
                       {s}
                     </button>
                   ))}
@@ -823,7 +823,7 @@ export default function OnboardingPage() {
               </div>
 
               <div>
-                <h2 className="text-lg font-extrabold tracking-tight text-white">Startup Club — the streak starts now.</h2>
+                <h2 className="text-lg font-semibold tracking-tight text-white">Startup Club — the streak starts now.</h2>
                 <p className="text-sm text-zinc-400 mt-2">
                   Complete a task to make today count — the streak tracks days you ship, not days you plan to.
                 </p>
@@ -840,7 +840,7 @@ export default function OnboardingPage() {
                         : 'border-zinc-800 bg-black text-zinc-600'
                     }`}
                   >
-                    <span className="block text-[9px] font-black tracking-wider">DAY {d}</span>
+                    <span className="block text-[9px] font-semibold tracking-wider">DAY {d}</span>
                     <span className="mt-1 flex justify-center">
                       {d === 1
                         ? <Flame size={14} className="flame-anim text-ember" />
@@ -863,17 +863,17 @@ export default function OnboardingPage() {
               </button>
             )}
             {current.id === 'task' && hasStartups ? (
-              <button type="submit" disabled={loading} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-all shadow-lg shadow-orange-500/20 disabled:opacity-60 rounded-xl flex items-center justify-center gap-2">
+              <button type="submit" disabled={loading} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-colors disabled:opacity-60 rounded-xl flex items-center justify-center gap-2">
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <Check size={18} />}
                 {loading ? 'Creazione...' : `Inizia con queste ${taskCount} task`}
               </button>
             ) : current.id === 'streak' ? (
-              <button type="submit" disabled={loading} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-all shadow-lg shadow-orange-500/20 disabled:opacity-60 rounded-xl flex items-center justify-center gap-2">
+              <button type="submit" disabled={loading} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-colors disabled:opacity-60 rounded-xl flex items-center justify-center gap-2">
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <Flame size={18} className="flame-anim" />}
                 {loading ? 'Creazione...' : 'Entra nella Room'}
               </button>
             ) : (
-              <button type="submit" disabled={current.id === 'github' && ghStatus !== 'connected'} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-all shadow-lg shadow-orange-500/20 rounded-xl flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+              <button type="submit" disabled={current.id === 'github' && ghStatus !== 'connected'} className="flex-1 py-3 bg-orange-600 text-white text-sm font-bold hover:bg-orange-500 transition-colors rounded-xl flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                 Continua <ArrowRight size={16} />
               </button>
             )}

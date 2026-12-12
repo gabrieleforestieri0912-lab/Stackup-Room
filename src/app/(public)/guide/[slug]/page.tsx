@@ -30,11 +30,11 @@ const GuideSlugPage: React.FC = () => {
   if (!guide) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <h1 className="text-2xl font-black text-white mb-4">Guida non trovata</h1>
+        <h1 className="text-2xl font-semibold text-white mb-4">Guida non trovata</h1>
         <p className="text-zinc-400 font-medium mb-8">La guida che cerchi non esiste o &egrave; stata rimossa.</p>
         <Link
           href="/guide"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-xl font-bold text-sm hover:bg-zinc-200 transition-colors"
         >
           Torna alle guide <ArrowRight size={16} />
         </Link>
@@ -90,12 +90,12 @@ const GuideSlugPage: React.FC = () => {
       </section>
 
       <section className="mb-12">
-        <h2 className="text-xl font-black text-white mb-6">Cosa fare, passo passo</h2>
+        <h2 className="text-xl font-semibold text-white mb-6">Cosa fare, passo passo</h2>
         <ol className="space-y-4">
           {guide.steps.map((step, i) => (
             <li key={i} className="bg-black/40 border border-zinc-800 p-6 rounded-2xl">
               <div className="flex items-start gap-4">
-                <div className="w-8 h-8 bg-orange-500/10 text-orange-400 flex items-center justify-center shrink-0 rounded-lg text-base font-black">
+                <div className="w-8 h-8 bg-orange-500/10 text-orange-400 flex items-center justify-center shrink-0 rounded-lg text-base font-semibold">
                   {i + 1}
                 </div>
                 <div className="min-w-0">
@@ -114,13 +114,13 @@ const GuideSlugPage: React.FC = () => {
 
       <section className="mb-12">
         <div className="bg-red-500/5 border border-red-500/20 p-6 sm:p-8 rounded-2xl">
-          <h2 className="text-lg font-black text-white mb-5 flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-white mb-5 flex items-center gap-2">
             <AlertTriangle size={18} className="text-red-400" /> Errori che vedo sempre
           </h2>
           <ul className="space-y-2.5">
             {guide.mistakes.map((m, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                <span className="text-red-400 font-black shrink-0">×</span> {m}
+                <span className="text-red-400 font-semibold shrink-0">×</span> {m}
               </li>
             ))}
           </ul>
@@ -129,7 +129,7 @@ const GuideSlugPage: React.FC = () => {
 
       <section className="mb-16">
         <div className="bg-black/40 border border-zinc-800 p-6 sm:p-8 rounded-2xl">
-          <h2 className="text-lg font-black text-white mb-5 flex items-center gap-2">
+          <h2 className="text-lg font-semibold text-white mb-5 flex items-center gap-2">
             <ListChecks size={18} className="text-emerald-400" /> Checklist: hai finito quando…
           </h2>
           <ul className="space-y-2.5">
@@ -148,9 +148,8 @@ const GuideSlugPage: React.FC = () => {
       </section>
 
       <section className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 p-8 sm:p-10 text-center rounded-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-orange-500/8 blur-[100px] -z-10" />
         <div className="relative z-10 space-y-5">
-          <h2 className="text-xl sm:text-2xl font-jakarta font-black text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-jakarta font-semibold text-white tracking-tight">
             Mettila in pratica nella Room.
           </h2>
           <p className="text-zinc-400 font-medium text-base leading-relaxed max-w-lg mx-auto">
@@ -159,13 +158,13 @@ const GuideSlugPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href="/register"
-              className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-all shadow-lg shadow-orange-500/20 inline-flex items-center gap-2 rounded-xl"
+              className="px-8 py-3.5 bg-orange-500 text-white font-bold text-sm hover:bg-orange-400 transition-colors inline-flex items-center gap-2 rounded-xl"
             >
               Entra in Stackup Room <ArrowRight size={16} />
             </Link>
             <Link
               href="/guide"
-              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-all rounded-xl"
+              className="px-8 py-3.5 bg-black border border-zinc-800 text-zinc-200 font-bold text-sm hover:border-orange-400 hover:text-orange-400 transition-colors rounded-xl"
             >
               Altre guide
             </Link>

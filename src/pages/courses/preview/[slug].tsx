@@ -295,7 +295,7 @@ const CoursePreview = () => {
    <p className="text-sm text-zinc-400 font-medium mb-5">Accesso continuativo &middot; Aggiornamenti inclusi</p>
   <Link
   href={`/courses/${slugStr}`}
-  className="block w-full py-4 bg-orange-600 text-white font-bold text-base hover:bg-orange-700 rounded-xl transition-all shadow-lg shadow-orange-600/20 mb-3"
+  className="block w-full py-4 bg-orange-600 text-white font-bold text-base hover:bg-orange-700 rounded-xl transition-all mb-3"
   >
   Acquista ora
   </Link>

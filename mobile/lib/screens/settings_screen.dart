@@ -66,7 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         foregroundColor: RoomTheme.text,
         title: const Text(
           'Impostazioni',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
         ),
       ),
       body: ListView(

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono } from 'next/font/google';
+import { Hanken_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
@@ -9,11 +9,19 @@ import ErrorBoundary from '@/components/ui/ErrorBoundary';
 import JsonLd from '@/components/ui/JsonLd';
 import { SITE_NAME, SITE_TAGLINE, organizationJsonLd, websiteJsonLd, siteUrl, absUrl } from '@/lib/seo';
 
+// Interfaccia in grotesk; il mono resta per cifre, handle, codice e meta.
+const hanken = Hanken_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-ui',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600'],
 });
 
 const baseUrl = siteUrl();
@@ -54,9 +62,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  icons: {
-    icon: [{ url: '/stackup.png', type: 'image/png' }],
-  },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
@@ -75,14 +80,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ea580c',
+  themeColor: '#0a0a0b',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="it"
-      className={`${jetbrainsMono.variable}`}
+      className={`${hanken.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <JsonLd data={organizationJsonLd()} />

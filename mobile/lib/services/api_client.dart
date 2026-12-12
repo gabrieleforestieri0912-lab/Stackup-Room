@@ -18,6 +18,10 @@ class ApiException implements Exception {
 class ApiClient {
   String? token;
 
+  /// Chiamato quando il server risponde 401 con un token presente:
+  /// la sessione è scaduta o revocata e l'app deve tornare al login.
+  void Function()? onUnauthorized;
+
   Map<String, String> _headers() => {
         'Content-Type': 'application/json',
         if (token != null && token!.isNotEmpty) 'Authorization': 'Bearer $token',
@@ -56,6 +60,7 @@ class ApiClient {
     } catch (_) {
       json = <String, dynamic>{};
     }
+    if (res.statusCode == 401 && token != null) onUnauthorized?.call();
     if (res.statusCode >= 400) {
       throw ApiException(
         json['message']?.toString() ?? 'Errore ${res.statusCode}',
@@ -65,11 +70,28 @@ class ApiClient {
     return json;
   }
 
-  /// Richiesta in streaming (SSE) usata dal coach.
+  /// Richiesta in streaming (SSE) usata dal coach. Gli errori HTTP (401,
+  /// 403, 429…) arrivano come JSON, non come stream: li trasforma in
+  /// [ApiException] con il messaggio del server.
   Future<http.StreamedResponse> postStream(String path, Object body) async {
     final req = http.Request('POST', _uri(path));
     req.headers.addAll(_headers());
     req.body = jsonEncode(body);
-    return http.Client().send(req);
+    final http.StreamedResponse res;
+    try {
+      res = await http.Client().send(req).timeout(const Duration(seconds: 25));
+    } on Exception {
+      throw ApiException('Connessione fallita. Controlla la rete.');
+    }
+    if (res.statusCode >= 400) {
+      if (res.statusCode == 401 && token != null) onUnauthorized?.call();
+      final raw = await res.stream.bytesToString().catchError((Object _) => '');
+      String? msg;
+      try {
+        msg = (jsonDecode(raw) as Map<String, dynamic>)['message']?.toString();
+      } catch (_) {}
+      throw ApiException(msg ?? 'Errore ${res.statusCode}', status: res.statusCode);
+    }
+    return res;
   }
 }

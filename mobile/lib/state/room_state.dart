@@ -26,7 +26,13 @@ class RoomState extends ChangeNotifier {
   String get displayName {
     final n = profile['name']?.toString().trim() ?? '';
     if (n.isNotEmpty) return n;
-    return 'Founder';
+    return 'founder';
+  }
+
+  /// Primo nome, come il saluto del planner web.
+  String get firstName {
+    final n = displayName.split(RegExp(r'\s+')).first;
+    return n.isEmpty ? 'founder' : n;
   }
 
   Future<void> load() async {
@@ -38,6 +44,7 @@ class RoomState extends ChangeNotifier {
       startups = (s['startups'] as List? ?? [])
           .whereType<Map<String, dynamic>>()
           .map(Startup.fromJson)
+          .where((s) => !s.archived)
           .toList();
       if (startupId == null || !startups.any((x) => x.id == startupId)) {
         startupId = startups.isEmpty ? null : startups.first.id;

@@ -101,7 +101,7 @@ export default function StatsTab() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-[15px] font-extrabold tracking-tight mb-3">I tuoi numeri.</h2>
+        <h2 className="text-[15px] font-semibold tracking-tight mb-3">I tuoi numeri.</h2>
         {startups.length > 0 && (
           <select aria-label="Startup attiva" className={input} value={sid} onChange={(e) => setSid(e.target.value)}>
             {startups.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -115,7 +115,7 @@ export default function StatsTab() {
             <Flame size={22} />
           </div>
           <div className="flex-1">
-            <p className="font-extrabold text-white">{streak.current} giorni di fila {streak.todayDone ? '· oggi fatto ✓' : '· oggi da fare'}</p>
+            <p className="font-semibold text-white">{streak.current} giorni di fila {streak.todayDone ? '· oggi fatto ✓' : '· oggi da fare'}</p>
             <p className="text-xs text-zinc-500">Record: {streak.longest} · task, standup, goal o tracker alimentano lo streak</p>
           </div>
           {!streak.todayDone && (

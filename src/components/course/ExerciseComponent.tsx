@@ -334,21 +334,21 @@ const ExerciseComponent = ({ exercise, onComplete, onClose }: ExerciseComponentP
      {/* Left Panel - Instructions */}
      <div className="lg:w-1/3 p-6 border-r border-zinc-800 overflow-y-auto">
       {exercise.isCheckpoint && (
-       <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-orange-500/10 border border-orange-500/30 text-orange-300 text-[10px] font-black uppercase tracking-widest rounded-lg mb-4">
+       <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-orange-500/10 border border-orange-500/30 text-orange-300 text-[10px] font-semibold rounded-lg mb-4">
         <Trophy size={11} /> Checkpoint del modulo
        </span>
       )}
 
       {exercise.why && (
        <div className="mb-5">
-        <h4 className="text-xs font-black text-orange-400 uppercase tracking-widest mb-1.5">Perché</h4>
+        <h4 className="text-xs font-semibold text-orange-400 mb-1.5">Perché</h4>
         <p className="text-zinc-300 leading-relaxed text-sm">{exercise.why}</p>
        </div>
       )}
 
       {exercise.how && (
        <div className="mb-5">
-        <h4 className="text-xs font-black text-orange-400 uppercase tracking-widest mb-1.5">Come</h4>
+        <h4 className="text-xs font-semibold text-orange-400 mb-1.5">Come</h4>
         <p className="text-zinc-300 leading-relaxed text-sm whitespace-pre-line">{exercise.how}</p>
        </div>
       )}
@@ -362,14 +362,14 @@ const ExerciseComponent = ({ exercise, onComplete, onClose }: ExerciseComponentP
 
       {exercise.checkpoint && (
        <div className="mt-6 p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl">
-        <h4 className="text-xs font-black text-emerald-400 uppercase tracking-widest mb-1.5">Come capire se è giusto</h4>
+        <h4 className="text-xs font-semibold text-emerald-400 mb-1.5">Come capire se è giusto</h4>
         <p className="text-sm text-zinc-300 leading-relaxed">{exercise.checkpoint}</p>
        </div>
       )}
 
       {exercise.commonErrors && exercise.commonErrors.length > 0 && (
        <div className="mt-6">
-        <h4 className="text-xs font-black text-amber-400 uppercase tracking-widest mb-2">Errori comuni</h4>
+        <h4 className="text-xs font-semibold text-amber-400 mb-2">Errori comuni</h4>
         <div className="space-y-2">
          {exercise.commonErrors.map((err, index) => (
           <div key={index} className="p-3 bg-amber-500/5 border border-amber-500/20 rounded-xl">
@@ -463,7 +463,7 @@ const ExerciseComponent = ({ exercise, onComplete, onClose }: ExerciseComponentP
          <h3 className="text-lg font-bold text-zinc-100">Editor del codice</h3>
           <div className="flex items-center gap-1.5 px-3 py-1 text-xs rounded-lg font-bold bg-orange-50 text-orange-600 border border-orange-100">
           <span>Attivo:</span>
-          <span className="uppercase text-orange-700">
+          <span className=" text-orange-700">
            {SUPPORTED_LANGUAGES.find(l => l.id === activeLang)?.name || activeLang}
           </span>
          </div>
@@ -472,7 +472,7 @@ const ExerciseComponent = ({ exercise, onComplete, onClose }: ExerciseComponentP
          <select
           value={selectedLanguage}
           onChange={(e) => setSelectedLanguage(e.target.value)}
-           className="px-3 py-2 text-xs font-bold text-zinc-300 bg-black border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer shadow-sm hover:border-zinc-300 transition-all"
+           className="px-3 py-2 text-xs font-bold text-zinc-300 bg-black border border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer shadow-sm hover:border-zinc-300 transition-colors"
          >
           {SUPPORTED_LANGUAGES.map(lang => (
            <option key={lang.id} value={lang.id}>

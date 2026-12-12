@@ -34,7 +34,7 @@ function YouInner() {
         <div className="flex items-center gap-3 mb-4">
           <button onClick={() => router.replace('/room/you', { scroll: false })}
             aria-label="Torna alla panoramica" title="Torna alla panoramica"
-            className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-all">
+            className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-colors">
             ←
           </button>
           <p className="text-sm font-bold text-zinc-400">{TABS.find((t) => t.id === tab)?.label}</p>

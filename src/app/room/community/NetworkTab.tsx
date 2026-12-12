@@ -54,7 +54,7 @@ export default function NetworkTab() {
             {posts.map((p) => (
               <li key={p.id} className="border border-zinc-800 bg-black rounded-2xl p-4">
                 <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg ${p.kind === 'offro' ? 'bg-room/20 text-room-bright' : 'bg-zinc-900 text-zinc-300'}`}>{p.kind}</span>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-lg ${p.kind === 'offro' ? 'bg-room/20 text-room-bright' : 'bg-zinc-900 text-zinc-300'}`}>{p.kind}</span>
                   <span className="text-[11px] text-zinc-500">{p.author}</span>
                   <span className="ml-auto flex gap-1">
                     {!p.mine && (

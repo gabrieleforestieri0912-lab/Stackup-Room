@@ -21,7 +21,7 @@ const AREAS = [
   { id: 'other', label: 'Altro' },
 ] as const;
 
-const kicker = 'text-[11px] font-mono font-black uppercase tracking-[0.16em] text-zinc-500 mb-2';
+const kicker = 'text-[11px] font-mono font-semibold text-zinc-500 mb-2';
 
 export default function ReportBugPage() {
   const [title, setTitle] = useState('');
@@ -34,7 +34,7 @@ export default function ReportBugPage() {
   const [err, setErr] = useState('');
 
   const chip = (active: boolean) =>
-    `px-4 py-2 rounded-xl text-sm font-bold transition-all border ${
+    `px-4 py-2 rounded-xl text-sm font-bold transition-colors border ${
       active ? 'bg-room text-[#0B0D12] border-room' : 'bg-zinc-900 border-zinc-700 text-zinc-300 hover:border-zinc-500'
     }`;
 
@@ -72,10 +72,10 @@ export default function ReportBugPage() {
       <div className="flex items-center gap-3 mb-5">
         <button onClick={() => { if (typeof window !== 'undefined' && window.history.length > 1) window.history.back(); else window.location.href = '/room'; }}
           aria-label="Torna indietro" title="Torna indietro"
-          className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-all">
+          className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:border-room hover:text-white transition-colors">
           ←
         </button>
-        <h1 className="text-xl font-extrabold tracking-tight text-white">Segnala un bug</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-white">Segnala un bug</h1>
       </div>
 
       {done ? (
@@ -83,12 +83,12 @@ export default function ReportBugPage() {
           <div className="w-12 h-12 rounded-full bg-room/15 border border-room/40 flex items-center justify-center mx-auto mb-4">
             <Check size={24} className="text-room" />
           </div>
-          <h2 className="text-lg font-extrabold text-white">Grazie, ricevuto.</h2>
+          <h2 className="text-lg font-semibold text-white">Grazie, ricevuto.</h2>
           <p className="text-sm text-zinc-400 mt-1.5">
             Controlliamo il problema e ti scriviamo quando è risolto.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 mt-6">
-            <Link href="/room/planner" className="flex-1 py-3 bg-zinc-900 border border-zinc-700 hover:border-room text-white font-bold rounded-xl transition-all text-center">
+            <Link href="/room/planner" className="flex-1 py-3 bg-zinc-900 border border-zinc-700 hover:border-room text-white font-bold rounded-xl transition-colors text-center">
               Torna a Today
             </Link>
             <button onClick={() => { setDone(false); setTitle(''); setSteps(''); setSeverity(''); setArea(''); setShot(null); }}
@@ -152,7 +152,7 @@ export default function ReportBugPage() {
             <div>
               <p className={kicker}>Screenshot · facoltativo</p>
               <label htmlFor="rb-shot"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-xl text-sm font-bold text-zinc-200 hover:border-room transition-all cursor-pointer">
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-xl text-sm font-bold text-zinc-200 hover:border-room transition-colors cursor-pointer">
                 <ImagePlus size={16} aria-hidden />
                 {shot ? shot.name : 'Allega screenshot'}
               </label>
@@ -162,7 +162,7 @@ export default function ReportBugPage() {
           </fieldset>
 
           <button disabled={sending}
-            className={`w-full mt-5 py-4 rounded-2xl font-bold text-[15px] transition-all ${sending ? 'opacity-60' : ''} bg-room text-[#0B0D12] hover:bg-room-bright`}>
+            className={`w-full mt-5 py-4 rounded-2xl font-bold text-[15px] transition-colors ${sending ? 'opacity-60' : ''} bg-room text-[#0B0D12] hover:bg-room-bright`}>
             {sending ? <Loader2 size={18} className="animate-spin mx-auto" aria-label="Invio in corso" /> : 'Invia segnalazione'}
           </button>
         </form>

@@ -10,7 +10,7 @@ import { ExternalLink, Loader2, Mail, Lightbulb, Rocket, ChevronRight, Volume2, 
 // Impostazioni Room in stile card: Account, Supporto, Suoni, Movimento, Legale.
 // La modifica del profilo sta in "Tu" (scheda Profilo), non qui.
 const card = 'bg-zinc-950/70 border border-zinc-800 rounded-2xl p-4 sm:p-5';
-const kicker = 'text-[11px] font-black uppercase tracking-[0.16em] text-zinc-500 mb-1';
+const kicker = 'text-[11px] font-semibold text-zinc-500 mb-1';
 
 type Snd = { events: boolean; chat: boolean; activity: boolean; session: boolean; volume: number };
 const SND_KEY = 'room.snd';
@@ -21,7 +21,7 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
   return (
     <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)}
       className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${on ? 'bg-room' : 'bg-zinc-800'}`}>
-      <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
+      <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-colors ${on ? 'left-[22px]' : 'left-0.5'}`} />
     </button>
   );
 }
@@ -115,17 +115,17 @@ export default function RoomSettingsPage() {
   return (
     <div className={`space-y-4 ${roomNarrow}`}>
       <div className="flex items-center gap-3">
-        <h1 className="text-xl font-extrabold tracking-tight text-white flex-1">Impostazioni</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-white flex-1">Impostazioni</h1>
       </div>
 
       {/* ACCOUNT */}
       <section className={card} aria-label="Account">
         <p className={kicker}>Account</p>
         <div className="flex items-center gap-3.5 py-2">
-          <span className="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center text-room shrink-0">🚀</span>
+          <span className="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center text-zinc-400 shrink-0"><Rocket size={18} strokeWidth={1.75} /></span>
           <span className="flex-1 min-w-0">
             <span className="block font-bold text-[15px] text-white truncate">{name}</span>
-            <span className="block text-[13px] text-zinc-500">Builder — gratis</span>
+            <span className="block text-[13px] text-zinc-500">Piano gratuito</span>
           </span>
         </div>
         {email && <Row icon={<Mail size={17} className="text-zinc-400" />} title={email} desc="Email dell'account" />}
