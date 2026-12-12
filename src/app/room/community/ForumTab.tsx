@@ -11,7 +11,8 @@ type Topic = { id: string; title: string; body: string; tag: string; created_at:
 const fetchTopics = async (f: string): Promise<Topic[]> => {
   const r = await fetch(`/api/room/forum${f ? `?tag=${f}` : ''}`, { headers: await roomAuthHeaders() });
   if (!r.ok) return [];
-  return r.json().then((d) => d.topics);
+  const d = (await r.json().catch(() => ({}))) as { topics?: Topic[] };
+  return d.topics ?? [];
 };
 
 export default function ForumTab() {
@@ -24,10 +25,22 @@ export default function ForumTab() {
 
   const load = async (f = filter) => {
     setLoading(true);
-    setTopics(await fetchTopics(f));
-    setLoading(false);
+    try {
+      setTopics(await fetchTopics(f));
+    } finally {
+      setLoading(false);
+    }
   };
-  useEffect(() => { fetchTopics('').then(setTopics); }, []);
+  // Primo caricamento: lo stato di caricamento va spento anche qui, altrimenti
+  // la sezione Stanze resta sulla rotella finché non si clicca un filtro.
+  useEffect(() => {
+    let alive = true;
+    fetchTopics('')
+      .then((t) => { if (alive) setTopics(t); })
+      .catch(() => undefined)
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, []);
 
   const create = async (e: FormEvent) => {
     e.preventDefault();
@@ -45,7 +58,7 @@ export default function ForumTab() {
           <button key={t} role="tab" aria-selected={filter === t}
             onClick={() => { setFilter(t); load(t); }}
             className={`px-3 py-1.5 text-xs font-bold rounded-xl ${filter === t ? 'bg-room text-[#0B0D12]' : 'bg-zinc-900 text-zinc-400 border border-zinc-800'}`}>
-            {t === '' ? 'Tutti' : t === 'ask' ? 'Ask the room' : t === 'show' ? 'Show' : 'Discussioni'}
+            {t === '' ? 'Tutti' : t === 'ask' ? 'Chiedi alla room' : t === 'show' ? 'Show' : 'Discussioni'}
           </button>
         ))}
       </div>
@@ -65,7 +78,7 @@ export default function ForumTab() {
       </form>
 
       {loading ? <div className="flex justify-center py-10" role="status"><Loader2 className="animate-spin text-room" /></div> :
-        topics.length === 0 ? <p className="text-sm text-zinc-500 text-center py-8">Nessun topic. Aprine uno sopra 👆</p> : (
+        topics.length === 0 ? <p className="text-sm text-zinc-500 text-center py-8">Nessun topic. Aprine uno qui sopra</p> : (
           <ul className="space-y-2">
             {topics.map((t) => (
               <li key={t.id} className="border border-zinc-800 bg-black rounded-2xl p-4">
