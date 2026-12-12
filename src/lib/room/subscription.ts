@@ -19,10 +19,48 @@ export type RoomSubscription = {
 /** Stati Stripe che danno accesso. `past_due` no: il pagamento è fallito. */
 export const ACTIVE_STATUSES = ['active', 'trialing'] as const;
 
-/** Prezzo Stripe dell'abbonamento Room (env), null se non configurato. */
-export function roomPriceId(): string | null {
-  const id = process.env.STRIPE_ROOM_PRICE_ID?.trim();
-  return id ? id : null;
+/** Piani a pagamento, nello stesso ordine della landing (sezione prezzi). */
+export const ROOM_PLANS = ['annuale', '6mesi', '3mesi'] as const;
+export type RoomPlan = (typeof ROOM_PLANS)[number];
+export const PLAN_LABELS: Record<RoomPlan, string> = { annuale: 'Annuale', '6mesi': '6 mesi', '3mesi': '3 mesi' };
+
+export function isRoomPlan(v: unknown): v is RoomPlan {
+  return typeof v === 'string' && (ROOM_PLANS as readonly string[]).includes(v);
+}
+
+/**
+ * Prezzi Stripe per piano, dalle env:
+ *   STRIPE_ROOM_PRICES="annuale:price_…,6mesi:price_…,3mesi:price_…"
+ *   STRIPE_ROOM_PRICE_ID=price_…   (compatibilità: vale come piano annuale)
+ */
+export function roomPrices(): Partial<Record<RoomPlan, string>> {
+  const out: Partial<Record<RoomPlan, string>> = {};
+  for (const pair of (process.env.STRIPE_ROOM_PRICES || '').split(',')) {
+    const [plan, price] = pair.split(':').map((x) => x?.trim());
+    if (isRoomPlan(plan) && price) out[plan] = price;
+  }
+  const legacy = process.env.STRIPE_ROOM_PRICE_ID?.trim();
+  if (legacy && !out.annuale) out.annuale = legacy;
+  return out;
+}
+
+/** Piani acquistabili adesso (con prezzo configurato), in ordine. */
+export function availablePlans(): RoomPlan[] {
+  const prices = roomPrices();
+  return ROOM_PLANS.filter((p) => Boolean(prices[p]));
+}
+
+/** Prezzo Stripe del piano, o del primo piano disponibile. Null se nessuno. */
+export function roomPriceId(plan?: RoomPlan): string | null {
+  const prices = roomPrices();
+  if (plan) return prices[plan] ?? null;
+  const first = availablePlans()[0];
+  return first ? prices[first]! : null;
+}
+
+/** Il prezzo appartiene a uno dei piani Room? */
+export function isRoomPrice(priceId: string | null | undefined): boolean {
+  return Boolean(priceId) && Object.values(roomPrices()).includes(priceId as string);
 }
 
 /** Regola di accesso, pura e testabile. */
@@ -70,9 +108,8 @@ export async function upsertFromStripe(sub: Stripe.Subscription, fallbackUserId?
   if (!userId) return null;
 
   const priceId = sub.items?.data?.[0]?.price?.id ?? null;
-  const expected = roomPriceId();
   // Un abbonamento a un altro prodotto Stripe non dà accesso alla Room.
-  if (expected && priceId && priceId !== expected) return null;
+  if (availablePlans().length > 0 && priceId && !isRoomPrice(priceId)) return null;
 
   const { error } = await supabaseAdmin.from('room_subscriptions').upsert(
     {

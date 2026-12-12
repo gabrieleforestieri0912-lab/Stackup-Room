@@ -86,8 +86,10 @@ const Home: React.FC = () => {
   const { user } = useAuth();
   // Utenti loggati: le CTA pricing portano al catalogo corsi (acquisto),
   // non alla registrazione.
-  const pricingHref = user ? "/courses" : "/register";
-  const pricingLabel = user ? "Scegli un corso" : "Inizia Ora";
+  // Piani a pagamento: chi è loggato va al paywall della community con il
+  // piano scelto; chi non lo è si registra prima.
+  const planHref = (plan: string) => (user ? `/room/community?piano=${plan}` : "/register");
+  const pricingLabel = user ? "Abbonati" : "Inizia ora";
   return (
     <div className="bg-[#0a0a0a] min-h-screen overflow-x-hidden">
       {/* JSON-LD: FAQ (AEO/GEO) */}
@@ -497,13 +499,13 @@ const Home: React.FC = () => {
                 Per iniziare
               </p>
               <p className="text-base text-zinc-500 leading-relaxed mb-8">
-                Inizia senza costi: esplora i corsi gratuiti, la community
-                pubblica e le risorse open.
+                Inizia senza costi: corsi gratuiti, guide e risorse, e gli
+                strumenti della Room per lavorare ogni giorno.
               </p>
               <ul className="space-y-2 mb-6 flex-1">
                 {[
                   "Accesso ai corsi gratuiti",
-                  "Community pubblica",
+                  "Planner, streak e coach AI della Room",
                   "Guide e risorse gratuite",
                   "Profilo nel portfolio",
                   "Accesso al catalogo corsi",
@@ -520,11 +522,15 @@ const Home: React.FC = () => {
                   </li>
                 ))}
               </ul>
+              <p className="flex items-start gap-2 text-sm text-zinc-500 mb-6">
+                <Lock size={14} className="shrink-0 mt-0.5" aria-hidden />
+                Community e classifiche sono incluse solo nei piani a pagamento
+              </p>
               <Link
-                href={pricingHref}
+                href={user ? "/courses" : "/register"}
                 className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-colors text-center block"
               >
-                {user ? "Vai ai corsi" : "Inizia Gratis"}
+                {user ? "Vai ai corsi" : "Inizia gratis"}
               </Link>
             </motion.div>
 
@@ -564,7 +570,8 @@ const Home: React.FC = () => {
                 {[
                   "Accesso completo a tutti i corsi",
                   "Mentorship 1:1 settimanale",
-                  "Community Discord privata",
+                  "Community della Room: chat, stanze, rete ed eventi",
+                  "Classifiche verificate: ricavi, streak e contributi",
                   "Risorse, template ed esempi per membri",
                   "AI workflows e skill training",
                   "Feedback su progetti reali",
@@ -588,7 +595,7 @@ const Home: React.FC = () => {
                 ))}
               </ul>
               <Link
-                href={pricingHref}
+                href={planHref("annuale")}
                 className="w-full py-4 bg-orange-300 text-black rounded-xl font-bold text-base hover:bg-orange-200 transition-colors text-center block"
               >
                 {pricingLabel}
@@ -626,7 +633,8 @@ const Home: React.FC = () => {
                 {[
                   "Accesso completo a tutti i corsi",
                   "Mentorship 1:1 settimanale",
-                  "Community Discord privata",
+                  "Community della Room: chat, stanze, rete ed eventi",
+                  "Classifiche verificate: ricavi, streak e contributi",
                   "Risorse, template ed esempi per membri",
                   "AI workflows e skill training",
                   "Feedback su progetti reali",
@@ -648,7 +656,7 @@ const Home: React.FC = () => {
                 ))}
               </ul>
               <Link
-                href={pricingHref}
+                href={planHref("6mesi")}
                 className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-colors text-center block"
               >
                 {pricingLabel}
@@ -686,7 +694,8 @@ const Home: React.FC = () => {
               {[
                 "Accesso completo a tutti i corsi",
                 "Mentorship 1:1 settimanale",
-                "Community Discord privata",
+                "Community della Room: chat, stanze, rete ed eventi",
+                  "Classifiche verificate: ricavi, streak e contributi",
                 "Risorse, template ed esempi per membri",
                 "AI workflows e skill training",
                 "Feedback su progetti reali",
@@ -708,7 +717,7 @@ const Home: React.FC = () => {
               ))}
             </ul>
             <Link
-              href={pricingHref}
+              href={planHref("3mesi")}
               className="w-full py-4 bg-white text-black rounded-xl font-bold text-base hover:bg-zinc-200 transition-colors text-center block"
             >
               {pricingLabel}

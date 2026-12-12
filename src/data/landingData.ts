@@ -181,7 +181,7 @@ export const FAQ = [
   },
   {
     q: "Che supporto ho dopo l'iscrizione?",
-    a: "Hai accesso alla community privata, ai progetti guidati e al supporto del team. Pubblichiamo aggiornamenti regolari sui contenuti e sulle opportunità di confronto con altri studenti."
+    a: "Con i corsi hai i progetti guidati e il supporto del team. Con un piano a pagamento entri anche nella community privata della Room (chat, stanze, rete, eventi) e nelle classifiche. Pubblichiamo aggiornamenti regolari sui contenuti e sulle opportunità di confronto con altri founder."
   }
 ]
 

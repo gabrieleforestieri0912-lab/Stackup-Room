@@ -101,7 +101,7 @@ function CommunityInner() {
             <p className="text-sm text-zinc-500 mt-1">Di solito bastano pochi secondi.</p>
           </div>
         ) : (
-          <Paywall state={access} onRetry={checkAccess} />
+          <Paywall state={access} onRetry={checkAccess} initialPlan={searchParams?.get('piano')} />
         )
       ) : (
         <>

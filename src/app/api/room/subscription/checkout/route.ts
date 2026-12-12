@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { requireUser, unauthorized } from '@/lib/room/api';
 import { rateLimit, rateLimitKey } from '@/lib/rateLimit';
-import { getRoomSubscription, isActiveSubscription, roomPriceId } from '@/lib/room/subscription';
+import { getRoomSubscription, isActiveSubscription, isRoomPlan, roomPriceId } from '@/lib/room/subscription';
 
 export const runtime = 'nodejs';
 
@@ -16,10 +16,18 @@ export async function POST(req: NextRequest) {
   const rl = await rateLimit(rateLimitKey(req, `room-sub-checkout:${user.id}`), 5, 3600_000);
   if (!rl.allowed) return NextResponse.json({ message: 'Troppe richieste. Riprova più tardi.' }, { status: 429 });
 
-  const priceId = roomPriceId();
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  if (body.plan !== undefined && !isRoomPlan(body.plan)) {
+    return NextResponse.json({ message: 'Piano non valido.' }, { status: 400 });
+  }
+  const plan = isRoomPlan(body.plan) ? body.plan : undefined;
+  const priceId = roomPriceId(plan);
   const stripeKey = process.env.STRIPE_SECRET_KEY;
   if (!priceId || !stripeKey) {
-    return NextResponse.json({ message: 'Gli abbonamenti non sono ancora attivi.' }, { status: 503 });
+    return NextResponse.json(
+      { message: plan ? 'Questo piano non è ancora disponibile.' : 'Gli abbonamenti non sono ancora attivi.' },
+      { status: 503 },
+    );
   }
 
   const current = await getRoomSubscription(user.id);
@@ -37,8 +45,8 @@ export async function POST(req: NextRequest) {
       ...(current?.stripe_customer_id
         ? { customer: current.stripe_customer_id }
         : { customer_email: user.email || undefined }),
-      metadata: { user_id: user.id },
-      subscription_data: { metadata: { user_id: user.id } },
+      metadata: { user_id: user.id, plan: plan ?? '' },
+      subscription_data: { metadata: { user_id: user.id, plan: plan ?? '' } },
       allow_promotion_codes: true,
       success_url: `${baseUrl}/room/community?abbonamento=ok`,
       cancel_url: `${baseUrl}/room/community?abbonamento=annullato`,

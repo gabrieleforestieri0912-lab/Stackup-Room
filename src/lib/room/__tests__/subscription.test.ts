@@ -28,7 +28,7 @@ vi.mock('@/lib/room/api', () => ({
 }));
 vi.mock('@/lib/room/flags', () => ({ requiresMembershipEnabled: async () => true }));
 
-const { isActiveSubscription, upsertFromStripe } = await import('../subscription');
+const { isActiveSubscription, upsertFromStripe, roomPrices, availablePlans, roomPriceId, isRoomPrice } = await import('../subscription');
 const { requireSubscriber } = await import('../community');
 
 const req = () => new Request('http://localhost/api/room/chat') as unknown as Parameters<typeof requireSubscriber>[0];
@@ -111,5 +111,38 @@ describe('upsertFromStripe', () => {
   it('senza metadata ritrova l’utente dal customer già registrato', async () => {
     h.row = { user_id: 'u1' };
     expect(await upsertFromStripe(sub({ metadata: {} }))).toBe('u1');
+  });
+});
+
+describe('piani a pagamento', () => {
+  it('legge STRIPE_ROOM_PRICES per piano, nell\'ordine della landing', () => {
+    vi.stubEnv('STRIPE_ROOM_PRICE_ID', '');
+    vi.stubEnv('STRIPE_ROOM_PRICES', '3mesi:price_3m, annuale:price_1y,6mesi:price_6m,sconosciuto:price_x');
+    expect(roomPrices()).toEqual({ annuale: 'price_1y', '6mesi': 'price_6m', '3mesi': 'price_3m' });
+    expect(availablePlans()).toEqual(['annuale', '6mesi', '3mesi']);
+    expect(roomPriceId('6mesi')).toBe('price_6m');
+    expect(roomPriceId()).toBe('price_1y');
+    expect(isRoomPrice('price_3m')).toBe(true);
+    expect(isRoomPrice('price_x')).toBe(false);
+  });
+  it('STRIPE_ROOM_PRICE_ID da solo vale come piano annuale', () => {
+    vi.stubEnv('STRIPE_ROOM_PRICES', '');
+    vi.stubEnv('STRIPE_ROOM_PRICE_ID', 'price_room');
+    expect(availablePlans()).toEqual(['annuale']);
+    expect(roomPriceId('3mesi')).toBeNull();
+  });
+  it('nessun prezzo: nessun piano acquistabile', () => {
+    vi.stubEnv('STRIPE_ROOM_PRICES', '');
+    vi.stubEnv('STRIPE_ROOM_PRICE_ID', '');
+    expect(availablePlans()).toEqual([]);
+    expect(roomPriceId()).toBeNull();
+  });
+  it('accetta abbonamenti a qualsiasi piano Room configurato', async () => {
+    vi.stubEnv('STRIPE_ROOM_PRICES', 'annuale:price_1y,3mesi:price_3m');
+    const sub = {
+      id: 'sub_2', status: 'active', customer: 'cus_2', cancel_at_period_end: false,
+      metadata: { user_id: 'u1' }, items: { data: [{ price: { id: 'price_3m' }, current_period_end: 1893456000 }] },
+    } as unknown as Stripe.Subscription;
+    expect(await upsertFromStripe(sub)).toBe('u1');
   });
 });

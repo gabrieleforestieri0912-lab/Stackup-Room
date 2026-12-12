@@ -11,7 +11,10 @@ export type SubscriptionState = {
   available: boolean;
   status: string | null;
   can_manage: boolean;
+  plans?: string[];
 };
+
+const PLAN_LABELS: Record<string, string> = { annuale: 'Annuale', '6mesi': '6 mesi', '3mesi': '3 mesi' };
 
 const INCLUDED = [
   { icon: Hash, title: 'Chat della Room', desc: 'Founder che shippano ogni giorno, in tempo reale.' },
@@ -23,15 +26,21 @@ const INCLUDED = [
 
 // Paywall della community: chi non è abbonato vede cosa include e può
 // abbonarsi con Stripe Checkout. Il controllo vero è lato server.
-export default function Paywall({ state, onRetry }: { state: SubscriptionState | null; onRetry: () => void }) {
+export default function Paywall({ state, onRetry, initialPlan }: { state: SubscriptionState | null; onRetry: () => void; initialPlan?: string | null }) {
   const [busy, setBusy] = useState(false);
+  const plans = state?.plans ?? [];
+  const [plan, setPlan] = useState<string | null>(initialPlan && plans.includes(initialPlan) ? initialPlan : plans[0] ?? null);
   const pastDue = state?.status === 'past_due' || state?.status === 'unpaid';
 
   const subscribe = async () => {
     setBusy(true);
     try {
       const path = pastDue && state?.can_manage ? '/api/room/subscription/portal' : '/api/room/subscription/checkout';
-      const r = await fetch(path, { method: 'POST', headers: await roomAuthHeaders() });
+      const r = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(await roomAuthHeaders()) },
+        body: JSON.stringify(plan ? { plan } : {}),
+      });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) {
         window.location.assign(d.url);
@@ -68,7 +77,23 @@ export default function Paywall({ state, onRetry }: { state: SubscriptionState |
         ))}
       </ul>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
+      {!pastDue && plans.length > 1 && (
+        <div className="mt-8" role="radiogroup" aria-label="Scegli il piano">
+          <p className="text-[13px] text-zinc-500 mb-2">Piano</p>
+          <div className="flex flex-wrap gap-2">
+            {plans.map((p) => (
+              <button key={p} type="button" role="radio" aria-checked={plan === p} onClick={() => setPlan(p)}
+                className={`h-9 px-4 rounded-lg border text-[14px] font-medium transition-colors ${
+                  plan === p ? 'bg-room/10 border-room/60 text-white' : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                }`}>
+                {PLAN_LABELS[p] ?? p}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className={`${!pastDue && plans.length > 1 ? 'mt-5' : 'mt-8'} flex flex-wrap items-center gap-3`}>
         {state?.available || pastDue ? (
           <button onClick={subscribe} disabled={busy}
             className="h-11 px-5 rounded-xl bg-room text-[#0B0D12] font-semibold hover:bg-room-bright transition-colors disabled:opacity-60 inline-flex items-center gap-2">
