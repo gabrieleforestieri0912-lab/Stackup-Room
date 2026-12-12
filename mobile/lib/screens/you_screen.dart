@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../services/api_client.dart';
@@ -234,7 +234,7 @@ class _Avatar extends StatelessWidget {
         radius: 26,
         backgroundColor: RoomTheme.surface,
         foregroundImage: NetworkImage(url!),
-        onForegroundImageError: (_, __) {},
+        onForegroundImageError: (_, _) {},
       );
     }
     return CircleAvatar(
@@ -264,7 +264,7 @@ class _StartupLogo extends StatelessWidget {
           width: 40,
           height: 40,
           fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => _letter(),
+          errorBuilder: (_, _, _) => _letter(),
         ),
       );
     }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tema scuro della Room, allineato ai token web (src/app/globals.css e
 /// src/app/room/ui.tsx): teal per azioni e navigazione, ember/gold solo per
